@@ -70,6 +70,7 @@
   .svarsetning { margin-top: 8px; padding: 8px 10px; background: #fff; border-left: 4px solid #2eaa6e; border-radius: 6px; }
   .knapperad { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .skjult { display: none; }
+  summary { cursor: pointer; font-size: 18px; }
   .feiring { text-align: center; font-size: 40px; }
   table.data { border-collapse: collapse; margin: 8px auto; }
   table.data td, table.data th { border: 1px solid #cfc5e8; padding: 6px 12px; text-align: center; }
@@ -86,10 +87,15 @@
   <div id="forside">
     <div class="kort">
       <h1>🎯 Tentamen 1P – mot en 2-er</h1>
-      <p>Velg et tema. Hvert tema starter lett 🟢, blir litt vanskeligere 🟡, og slutter med en <b>ekte eksamensoppgave</b> 🔴.</p>
+      <p>Temaene er de samme som på målarket fra læreren. De viktigste står øverst.</p>
+      <p>Hvert tema starter lett 🟢, blir som på prøven 🟡, og slutter med en litt vanskeligere oppgave 🔴.</p>
       <p class="liten">Fremgangen lagres på denne telefonen.</p>
     </div>
     <div id="temaliste"></div>
+    <details class="kort">
+      <summary><b>Ekstra</b> <span class="liten">(står ikke på lista, men kan komme)</span></summary>
+      <div id="ekstraliste" style="margin-top:10px"></div>
+    </details>
     <div class="kort">
       <h2>⭐ Slik får du poeng på tentamen</h2>
       <ol>
@@ -159,108 +165,472 @@ const treGrafer = `<div style="display:grid;grid-template-columns:repeat(3,1fr);
 </div>`;
 
 // ---------- Oppgavene ----------
-// nivaa: 1 = lett, 2 = eksamenslik, 3 = ekte eksamensoppgave
-// sporsmal-typer: "tall" (svar), "valg" (alternativer, riktig), "std" (standardform: a, n)
+// ---------- Graf for lineære funksjoner ----------
+// a = stigningstall, b = konstantledd. Tegner fra x = 0 til xMaks.
+function linjeGraf(a, b, xMaks, yMaks, ySteg, xTekst, yTekst) {
+  const V = 46, H = 330, T = 14, B = 250;
+  const px = x => V + x * (H - V) / xMaks;
+  const py = y => B - y * (B - T) / yMaks;
+  let s = `<svg viewBox="0 0 345 285">`;
+  for (let x = 0; x <= xMaks; x++) {
+    s += `<line x1="${px(x)}" y1="${T}" x2="${px(x)}" y2="${B}" stroke="#e4def3"/>`;
+    s += `<text x="${px(x)}" y="${B + 15}" font-size="11" text-anchor="middle" fill="#555">${x}</text>`;
+  }
+  for (let y = 0; y <= yMaks; y += ySteg) {
+    s += `<line x1="${V}" y1="${py(y)}" x2="${H}" y2="${py(y)}" stroke="#e4def3"/>`;
+    s += `<text x="${V - 5}" y="${py(y) + 4}" font-size="11" text-anchor="end" fill="#555">${y}</text>`;
+  }
+  s += `<line x1="${V}" y1="${B}" x2="${H}" y2="${B}" stroke="#555" stroke-width="1.5"/>`;
+  s += `<line x1="${V}" y1="${B}" x2="${V}" y2="${T}" stroke="#555" stroke-width="1.5"/>`;
+  const xSlutt = a < 0 ? Math.min(xMaks, -b / a) : Math.min(xMaks, (yMaks - b) / a);
+  s += `<line x1="${px(0)}" y1="${py(b)}" x2="${px(xSlutt)}" y2="${py(a * xSlutt + b)}" stroke="#7c5cd6" stroke-width="3"/>`;
+  s += `<text x="${(V + H) / 2}" y="${B + 32}" font-size="12" text-anchor="middle" fill="#2b2340">${xTekst}</text>`;
+  s += `<text x="12" y="${(T + B) / 2}" font-size="12" text-anchor="middle" fill="#2b2340" transform="rotate(-90 12 ${(T + B) / 2})">${yTekst}</text>`;
+  return s + `</svg>`;
+}
+
+const PROSENTVALG = ["0,25", "1,25", "0,75", "1,025"];
+
 const temaer = [
+  // ===================== PROSENT =====================
   {
-    id: "prosent", navn: "Prosent", ikon: "🏷️",
-    regel: `<b>Prosent av noe:</b> gjør prosenten om til desimaltall og gang.<br>25 % av 400 → 0,25 · 400 = 100<br>
-            <b>Hvor mange prosent?</b> del ÷ hele · 100<br>
-            <b>Prosentvis endring:</b> endring ÷ <u>gammel</u> pris · 100`,
+    id: "prosent", navn: "Prosent: av, øker, minker", ikon: "🏷️",
+    regel: `<b>Prosent → desimaltall:</b> del på 100 (kommaet <b>2</b> plasser til venstre).<br>
+            12 % = <b>0,12</b> &nbsp; 5 % = <b>0,05</b> &nbsp; 50 % = <b>0,5</b> &nbsp; <span class="rod">(12 % er IKKE 0,012)</span><br><br>
+            <b>Tre ulike ting – se på ordet!</b><br>
+            «25 % <b>av</b> 400» → 0,25 · 400<br>
+            «<b>øker</b> med 25 %» → 1,25 · 400<br>
+            «<b>minker</b> med 25 %» → 0,75 · 400`,
     oppgaver: [
-      { nivaa: 1, tittel: "Rabatt på genser",
-        tekst: "En genser koster 400 kr. Du får 25 % rabatt.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange kroner sparer du?", svar: 0.25 * 400, enhet: "kr" }],
-        hint: ["10 % av 400 er 40 (flytt kommaet én plass).", "25 % = 0,25. Regn ut 0,25 · 400.", "Tips: 25 % er det samme som en fjerdedel. 400 ÷ 4 = ?"],
-        losning: "0,25 · 400 = 100", svarsetning: "Jeg sparer 100 kr." },
-      { nivaa: 1, tittel: "Elever på tur",
-        tekst: "30 av 120 elever skal på tur.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange prosent skal på tur?", svar: 30 / 120 * 100, enhet: "%" }],
-        hint: ["Del ÷ hele: 30 ÷ 120", "30 ÷ 120 = 0,25", "0,25 · 100 = ?"],
-        losning: "30 ÷ 120 = 0,25 = 25 %", svarsetning: "25 % av elevene skal på tur." },
-      { nivaa: 2, tittel: "Prisøkning",
-        tekst: "Prisen på en vare øker fra 200 kr til 250 kr.",
+      { nivaa: 1, tittel: "Prosent til desimaltall",
+        tekst: "Skriv som desimaltall. Del på 100: flytt kommaet <b>to</b> plasser til venstre.",
         sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange kroner øker prisen?", svar: 50, enhet: "kr" },
-          { type: "tall", tekst: "b) Hvor mange prosent øker prisen?", svar: 50 / 200 * 100, enhet: "%" }],
-        hint: ["Endring = ny pris − gammel pris = 250 − 200.", "Prosent: endring ÷ <b>gammel</b> pris → 50 ÷ 200.", "50 ÷ 200 = 0,25. Gang med 100."],
-        losning: "Endring: 250 − 200 = 50 kr<br>50 ÷ 200 = 0,25 = 25 %", svarsetning: "Prisen øker med 25 %." },
+          { type: "tall", tekst: "a) 12 % =", svar: 0.12 },
+          { type: "tall", tekst: "b) 5 % =", svar: 0.05 },
+          { type: "tall", tekst: "c) 40 % =", svar: 0.4 },
+          { type: "tall", tekst: "d) 3,5 % =", svar: 0.035 }],
+        hint: ["12 % betyr 12 hundredeler: 12 ÷ 100.", "12 → 1,2 → 0,12 (to hopp med kommaet).", "5 % → 0,05. Husk nullen! 5 ÷ 100 = 0,05.", "3,5 % → 0,35 → 0,035"],
+        losning: "12 % = 0,12<br>5 % = 0,05<br>40 % = 0,4<br>3,5 % = 0,035", svarsetning: "" },
+      { nivaa: 1, tittel: "Av, øker eller minker?",
+        tekst: "Hvilket tall skal du gange med? Les ordet nøye.",
+        sporsmal: [
+          { type: "valg", tekst: "a) Finn 25 % <b>av</b> 400 kr", alternativer: PROSENTVALG, riktig: 0 },
+          { type: "valg", tekst: "b) 400 kr <b>øker</b> med 25 %", alternativer: PROSENTVALG, riktig: 1 },
+          { type: "valg", tekst: "c) 400 kr <b>settes ned</b> med 25 %", alternativer: PROSENTVALG, riktig: 2 }],
+        hint: ["«av» = bare en del. 25 % = 0,25.", "«øker» = 100 % + 25 % = 125 % = 1,25.", "«ned» = 100 % − 25 % = 75 % = 0,75.", "1,025 er feil i alle tre! Det er 2,5 % økning."],
+        losning: "25 % av 400 → 0,25 · 400 = 100 kr<br>Øker 25 % → 1,25 · 400 = 500 kr<br>Ned 25 % → 0,75 · 400 = 300 kr", svarsetning: "" },
+      { nivaa: 1, tittel: "Finn prosenten av",
+        tekst: "Regn ut uten kalkulator. Tips: 10 % er lett – flytt kommaet én plass.",
+        sporsmal: [
+          { type: "tall", tekst: "a) 10 % av 600 kr", svar: 60, enhet: "kr" },
+          { type: "tall", tekst: "b) 25 % av 400 kr", svar: 100, enhet: "kr" },
+          { type: "tall", tekst: "c) 20 % av 350 kr", svar: 70, enhet: "kr" }],
+        hint: ["10 % av 600 = 600 ÷ 10 = 60.", "25 % er en fjerdedel: 400 ÷ 4.", "20 % = 2 · 10 %. 10 % av 350 = 35. 2 · 35 = ?"],
+        losning: "10 % av 600 = 60 kr<br>25 % av 400 = 0,25 · 400 = 100 kr<br>20 % av 350 = 2 · 35 = 70 kr", svarsetning: "20 % av 350 kr er 70 kr." },
+      { nivaa: 2, tittel: "Hvor mange prosent?",
+        tekst: "<b>Del ÷ hele · 100</b>",
+        sporsmal: [
+          { type: "tall", tekst: "a) 12 av 24 elever har hund. Hvor mange prosent?", svar: 50, enhet: "%" },
+          { type: "tall", tekst: "b) 9 av 36 elever sykler. Hvor mange prosent?", svar: 25, enhet: "%" },
+          { type: "tall", tekst: "c) 120 av 150 elever vil på tur (kalkulator). Hvor mange prosent?", svar: 80, enhet: "%" }],
+        hint: ["12 ÷ 24 = 0,5. 0,5 · 100 = ?", "9 ÷ 36 = 1 ÷ 4 = 0,25.", "120 ÷ 150 = 0,8."],
+        losning: "12 ÷ 24 · 100 = 50 %<br>9 ÷ 36 · 100 = 25 %<br>120 ÷ 150 · 100 = 80 %", svarsetning: "80 % av elevene vil på tur." },
+      { nivaa: 2, tittel: "Prosent eller prosentpoeng?",
+        tekst: "Renten i banken går opp fra <b>3 %</b> til <b>5 %</b>.",
+        sporsmal: [
+          { type: "tall", tekst: "a) Hvor mange prosentpoeng har renten økt?", svar: 2, enhet: "prosentpoeng" },
+          { type: "valg", tekst: "b) Hvilken setning er riktig?", alternativer: ["Renten har økt med 2 %", "Renten har økt med 2 prosentpoeng", "Renten har økt med 5 %"], riktig: 1 }],
+        hint: ["Prosentpoeng = forskjellen mellom to prosenttall: 5 − 3.", "Når du trekker to prosenttall fra hverandre, heter svaret <b>prosentpoeng</b>."],
+        losning: "5 % − 3 % = 2 prosentpoeng", svarsetning: "Renten har økt med 2 prosentpoeng." },
       { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 1",
         tekst: "Prisen for en vare A øker fra 120 kroner til 180 kroner.<br>Prisen for en vare B øker fra 16 kroner til 26 kroner.<br><b>Hvilken pris øker prosentvis mest?</b> Husk å begrunne svaret ditt.",
         sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange prosent øker vare A?", svar: 60 / 120 * 100, enhet: "%" },
-          { type: "tall", tekst: "b) Hvor mange prosent øker vare B?", svar: 10 / 16 * 100, enhet: "%" },
+          { type: "tall", tekst: "a) Hvor mange prosent øker vare A?", svar: 50, enhet: "%" },
+          { type: "tall", tekst: "b) Hvor mange prosent øker vare B?", svar: 62.5, enhet: "%" },
           { type: "valg", tekst: "c) Hvilken øker prosentvis mest?", alternativer: ["Vare A", "Vare B", "Like mye"], riktig: 1 }],
-        hint: ["Vare A: endring = 180 − 120 = 60. Prosent = 60 ÷ 120.", "60 ÷ 120 = en halv = 50 %.", "Vare B: endring = 26 − 16 = 10. Prosent = 10 ÷ 16.", "Uten kalkulator: 10 ÷ 16 = 5 ÷ 8. Halvparten av 16 er 8, så 10 er <b>mer</b> enn halvparten → mer enn 50 %. (Nøyaktig: 62,5 %)"],
+        hint: ["Vare A: endring = 180 − 120 = 60. Prosent = 60 ÷ 120.", "60 ÷ 120 = en halv = 50 %.", "Vare B: endring = 26 − 16 = 10. Prosent = 10 ÷ 16.", "Halvparten av 16 er 8. 10 er <b>mer</b> enn 8 → mer enn 50 %. (Nøyaktig: 62,5 %)"],
         losning: "A: (180 − 120) ÷ 120 = 60 ÷ 120 = 0,5 = 50 %<br>B: (26 − 16) ÷ 16 = 10 ÷ 16 = 0,625 = 62,5 %",
         svarsetning: "Prisen på vare B øker prosentvis mest, fordi den øker med 62,5 % og vare A bare med 50 %." }
     ]
   },
+  // ===================== VEKSTFAKTOR =====================
   {
-    id: "vekstfaktor", navn: "Vekstfaktor", ikon: "📈",
-    regel: `<b>Øker</b> med p % → vekstfaktor = 1 + p/100 &nbsp; (20 % opp → <b>1,20</b>)<br>
-            <b>Minker</b> med p % → vekstfaktor = 1 − p/100 &nbsp; (30 % ned → <b>0,70</b>)<br>
+    id: "vekstfaktor", navn: "Vekstfaktor og renter", ikon: "📈",
+    regel: `<b>Øker</b> med p % → 1 + p/100 &nbsp; (22 % opp → <b>1,22</b>)<br>
+            <b>Minker</b> med p % → 1 − p/100 &nbsp; (10 % ned → <b>0,90</b>)<br>
             <b>Ny verdi = gammel verdi · vekstfaktor</b><br>
-            Flere endringer etter hverandre? <b>Gang vekstfaktorene sammen.</b>`,
+            <b>Flere år på rad:</b> 5000 · 1,08<sup>3</sup> → 5000 er start, 1,08 er 8 % økning, 3 er antall år.`,
     oppgaver: [
       { nivaa: 1, tittel: "Finn vekstfaktoren",
         tekst: "Velg riktig vekstfaktor.",
         sporsmal: [
-          { type: "valg", tekst: "a) Prisen øker med 20 %", alternativer: ["0,20", "1,20", "0,80", "20"], riktig: 1 },
-          { type: "valg", tekst: "b) Prisen settes ned med 30 %", alternativer: ["1,30", "0,30", "0,70", "−30"], riktig: 2 },
-          { type: "valg", tekst: "c) Prisen øker med 5 %", alternativer: ["1,5", "1,05", "0,95", "1,50"], riktig: 1 }],
-        hint: ["Start alltid med 1 (= 100 %).", "Øker: 1 + 0,20 = 1,20. Minker: 1 − 0,30 = 0,70.", "5 % = 0,05. Altså 1 + 0,05 = 1,05 (ikke 1,5!)."],
-        losning: "20 % opp → 1,20<br>30 % ned → 0,70<br>5 % opp → 1,05", svarsetning: "" },
+          { type: "valg", tekst: "a) Øker med 22 %", alternativer: ["0,22", "1,022", "1,22", "0,78"], riktig: 2 },
+          { type: "valg", tekst: "b) Minker med 30 %", alternativer: ["1,30", "0,70", "0,30", "1,030"], riktig: 1 },
+          { type: "valg", tekst: "c) Minker med 10 %", alternativer: ["1,010", "0,10", "1,10", "0,90"], riktig: 3 },
+          { type: "valg", tekst: "d) Øker med 5 %", alternativer: ["1,5", "1,05", "0,95", "1,005"], riktig: 1 }],
+        hint: ["Start alltid med 1 (= 100 %).", "Øker 22 %: 1 + 0,22 = 1,22.", "Minker 10 %: 1 − 0,10 = 0,90.", "5 % = 0,05 → 1 + 0,05 = 1,05 (ikke 1,5!)."],
+        losning: "22 % opp → 1,22<br>30 % ned → 0,70<br>10 % ned → 0,90<br>5 % opp → 1,05", svarsetning: "" },
       { nivaa: 1, tittel: "Ny pris",
         tekst: "En sykkel koster 500 kr. Prisen øker med 20 %.",
-        sporsmal: [{ type: "tall", tekst: "Hva er den nye prisen?", svar: 500 * 1.2, enhet: "kr" }],
+        sporsmal: [{ type: "tall", tekst: "Hva er den nye prisen?", svar: 600, enhet: "kr" }],
         hint: ["Vekstfaktor: 1,20.", "500 · 1,20 = ?", "500 · 1 = 500 og 500 · 0,2 = 100. Legg sammen."],
         losning: "500 · 1,20 = 600", svarsetning: "Den nye prisen er 600 kr." },
       { nivaa: 2, tittel: "Salg",
         tekst: "En jakke koster 800 kr. Den settes ned med 25 %.",
         sporsmal: [
-          { type: "valg", tekst: "a) Hva er vekstfaktoren?", alternativer: ["1,25", "0,25", "0,75"], riktig: 2 },
-          { type: "tall", tekst: "b) Hva er den nye prisen?", svar: 800 * 0.75, enhet: "kr" }],
+          { type: "valg", tekst: "a) Hva er vekstfaktoren?", alternativer: ["1,25", "0,25", "0,75", "1,025"], riktig: 2 },
+          { type: "tall", tekst: "b) Hva er den nye prisen?", svar: 600, enhet: "kr" }],
         hint: ["Ned 25 % → 1 − 0,25 = 0,75.", "800 · 0,75 = ?", "Tips: 25 % av 800 er 200. 800 − 200 = ?"],
         losning: "800 · 0,75 = 600", svarsetning: "Jakken koster 600 kr etter salget." },
-      { nivaa: 2, tittel: "Penger i banken (Eksamen vår 2024, Del 1)",
-        tekst: "Ada bruker funksjonen <b>f(x) = 20 000 · 1,0485<sup>x</sup></b> for å regne ut hvor mye penger hun har i banken om x år.",
+      { nivaa: 2, tittel: "Opp og ned – blir det likt?",
+        tekst: "Et par bukser koster 200 kr. Prisen øker med 50 %, og etterpå settes den ned med 50 %. Sara mener buksene koster 200 kr igjen.",
         sporsmal: [
-          { type: "valg", tekst: "a) Hva betyr 20 000?", alternativer: ["Hun setter inn 20 000 kr hvert år", "Hun har 20 000 kr i banken når hun starter", "Hun har 20 000 kr etter x år"], riktig: 1 },
-          { type: "valg", tekst: "b) Hva betyr 1,0485?", alternativer: ["Pengene øker med 1,0485 % per år", "Pengene øker med 48,5 % per år", "Pengene øker med 4,85 % per år", "Pengene minker med 4,85 % per år"], riktig: 2 }],
-        hint: ["Tallet foran er alltid <b>startverdien</b> (når x = 0).", "Vekstfaktor 1,0485 = 1 + 0,0485.", "0,0485 = 4,85 %. Det er større enn 1, så pengene <b>øker</b>."],
-        losning: "20 000 er startbeløpet. 1,0485 er vekstfaktoren: 1,0485 − 1 = 0,0485 = 4,85 %.",
-        svarsetning: "Ada har 20 000 kr i banken når hun starter, og pengene øker med 4,85 % hvert år." },
+          { type: "tall", tekst: "a) Pris etter at den øker med 50 %", svar: 300, enhet: "kr" },
+          { type: "tall", tekst: "b) Pris etter at den så settes ned med 50 %", svar: 150, enhet: "kr" },
+          { type: "valg", tekst: "c) Har Sara rett?", alternativer: ["Ja", "Nei"], riktig: 1 }],
+        hint: ["200 · 1,5 = 300.", "Nå er det 300 kr som settes ned: 300 · 0,5.", "Nedgangen regnes av et <b>større</b> tall enn økningen. Derfor blir det ikke likt."],
+        losning: "200 · 1,5 = 300 kr<br>300 · 0,5 = 150 kr<br>Eller: 1,5 · 0,5 = 0,75 → prisen er 25 % lavere enn før.",
+        svarsetning: "Sara har ikke rett. Buksene koster 150 kr, fordi de 50 % i nedgangen regnes av 300 kr, ikke av 200 kr." },
+      { nivaa: 2, tittel: "Hva betyr tallene?",
+        tekst: "En by har 8000 innbyggere. Vi regner ut folketallet med <b>8000 · 1,04<sup>5</sup></b>.",
+        sporsmal: [
+          { type: "valg", tekst: "a) Hva forteller 1,04?", alternativer: ["Folketallet øker med 1,04 % per år", "Folketallet øker med 4 % per år", "Folketallet øker med 40 % per år"], riktig: 1 },
+          { type: "valg", tekst: "b) Hva forteller 5?", alternativer: ["Folketallet øker med 5 %", "Det går 5 år", "Det kommer 5 nye innbyggere"], riktig: 1 }],
+        hint: ["1,04 = 1 + 0,04. 0,04 = 4 %.", "Eksponenten (det lille tallet oppe) forteller hvor mange ganger vi ganger med 1,04 – altså antall år."],
+        losning: "1,04 er vekstfaktoren: 4 % økning hvert år. 5 er antall år.",
+        svarsetning: "1,04 betyr at folketallet øker med 4 % hvert år, og 5 betyr at det går 5 år." },
+      { nivaa: 2, tittel: "Renter flere år (kalkulator)",
+        tekst: "Du setter 10 000 kr i banken med 5 % rente per år. Pengene står i 3 år.",
+        sporsmal: [
+          { type: "valg", tekst: "a) Hvilket regnestykke er riktig?", alternativer: ["10 000 · 1,05 · 3", "10 000 · 1,05<sup>3</sup>", "10 000 · 1,15"], riktig: 1 },
+          { type: "tall", tekst: "b) Hvor mye har du etter 3 år? (Rund av til hele kroner)", svar: 10000 * Math.pow(1.05, 3), enhet: "kr", toleranse: 1 },
+          { type: "valg", tekst: "c) Har pengene økt med 15 %?", alternativer: ["Ja, 3 · 5 % = 15 %", "Nei, de har økt litt mer enn 15 %"], riktig: 1 }],
+        hint: ["Hvert år ganger du med 1,05. Tre år → 1,05 · 1,05 · 1,05 = 1,05<sup>3</sup>.", "Kalkulator: 10000 × 1,05 ^ 3", "1,05<sup>3</sup> ≈ 1,158 → 15,8 % økning, ikke 15 %. Renten regnes også av rentene."],
+        losning: "10 000 · 1,05<sup>3</sup> = 11 576,25 ≈ 11 576 kr<br>1,05<sup>3</sup> ≈ 1,158 → økt med ca. 15,8 %",
+        svarsetning: "Etter 3 år har jeg 11 576 kr. Det er mer enn 15 % økning, fordi jeg også får rente på rentene." },
       { nivaa: 3, tittel: "Eksamen høst 2024 – Del 2, oppgave 3 (kalkulator)",
         tekst: "Prisen for en vare ble satt opp med 10 % i juni og med 20 % i august. I oktober ble prisen satt ned med 30 %.<br><b>Vil varen nå koste mer, mindre eller like mye som før?</b> Husk å begrunne svaret.",
         sporsmal: [
-          { type: "tall", tekst: "a) Hva blir den samlede vekstfaktoren? (Gang de tre sammen)", svar: 1.1 * 1.2 * 0.7, toleranse: 0.0005 },
+          { type: "tall", tekst: "a) Samlet vekstfaktor (gang de tre sammen)", svar: 1.1 * 1.2 * 0.7, toleranse: 0.0005 },
           { type: "valg", tekst: "b) Koster varen nå …", alternativer: ["mer enn før", "mindre enn før", "like mye som før"], riktig: 1 }],
-        hint: ["Vekstfaktorer: opp 10 % → 1,10. Opp 20 % → 1,20. Ned 30 % → 0,70.", "1,10 · 1,20 · 0,70 = ? (bruk kalkulator)", "Svaret er mindre enn 1. Det betyr at prisen har gått <b>ned</b>.", "Tips: Prøv med en pris på 100 kr. 100 · 0,924 = 92,40 kr."],
-        losning: "1,10 · 1,20 · 0,70 = 0,924<br>0,924 er mindre enn 1. Prisen er 7,6 % lavere enn før.<br>Eksempel: 100 kr → 92,40 kr",
+        hint: ["Opp 10 % → 1,10. Opp 20 % → 1,20. Ned 30 % → 0,70.", "1,10 · 1,20 · 0,70 = ? (kalkulator)", "Svaret er mindre enn 1 → prisen har gått <b>ned</b>.", "Prøv med 100 kr: 100 · 0,924 = 92,40 kr."],
+        losning: "1,10 · 1,20 · 0,70 = 0,924<br>0,924 er mindre enn 1. Prisen er 7,6 % lavere enn før.",
         svarsetning: "Varen koster nå mindre enn før, fordi den samlede vekstfaktoren er 0,924, som er mindre enn 1." }
     ]
   },
+  // ===================== FUNKSJONER =====================
+  {
+    id: "funksjoner", navn: "Lineære funksjoner", ikon: "📊",
+    regel: `<b>f(x) = ax + b</b><br>
+            <b>a = stigningstall</b> (tallet foran x): hvor mye det øker for hver ekstra x.<br>
+            <b>b = konstantledd</b> (tallet alene): startverdien / fast pris.<br>
+            <b>Finn f(4):</b> sett inn 4 for x. Graf: gå bort til 4, opp til linjen, så bort til y-aksen.<br>
+            <b>Løs f(x) = 230:</b> finn x. Graf: start på 230 på y-aksen, bort til linjen, ned.<br>
+            <b>Definisjonsområde:</b> hvilke x-verdier som gir mening (f.eks. 0 ≤ x ≤ 10).<br>
+            <b>Svarsetning:</b> skriv hva tallet betyr, med enhet!`,
+    oppgaver: [
+      { nivaa: 1, tittel: "Sykkelutleie – hva betyr tallene?",
+        tekst: "Prisen for å leie en el-sykkel er <b>f(x) = 30x + 50</b>.<br>x er antall timer. f(x) er samlet pris i kroner.",
+        sporsmal: [
+          { type: "tall", tekst: "a) Hva er stigningstallet?", svar: 30 },
+          { type: "tall", tekst: "b) Hva er konstantleddet?", svar: 50 },
+          { type: "valg", tekst: "c) Hva forteller 50?", alternativer: ["Det koster 50 kr per time", "Du betaler 50 kr i fast pris, uansett hvor lenge du sykler", "Du kan sykle i 50 timer"], riktig: 1 },
+          { type: "valg", tekst: "d) Hva forteller 30?", alternativer: ["Prisen øker med 30 kr for hver ekstra time", "Det koster 30 kr i fast pris", "Du sykler 30 km"], riktig: 0 }],
+        hint: ["Stigningstallet står foran x.", "Konstantleddet står alene, uten x.", "Det som står alene betaler du uansett – det er startprisen.", "Tallet foran x ganges med antall timer → pris per time."],
+        losning: "Stigningstall 30: 30 kr per time.<br>Konstantledd 50: fast pris 50 kr.",
+        svarsetning: "50 betyr at det koster 50 kr i fast pris. 30 betyr at prisen øker med 30 kr for hver time." },
+      { nivaa: 2, tittel: "Sykkelutleie – bruk grafen",
+        tekst: "Grafen viser <b>f(x) = 30x + 50</b>. x er timer, f(x) er pris i kroner." + linjeGraf(30, 50, 10, 350, 50, "Antall timer", "Pris (kr)"),
+        sporsmal: [
+          { type: "tall", tekst: "a) Finn f(4) ved hjelp av grafen.", svar: 170, enhet: "kr" },
+          { type: "valg", tekst: "b) Hvilken setning er best om svaret i a)?", alternativer: ["170", "f(4) = 170", "Det koster 170 kr å leie sykkelen i 4 timer", "Han sykler 170 km på 4 timer"], riktig: 2 },
+          { type: "tall", tekst: "c) Finn f(10) ved regning.", svar: 350, enhet: "kr" },
+          { type: "tall", tekst: "d) Løs f(x) = 230 ved hjelp av grafen. x =", svar: 6, enhet: "timer" },
+          { type: "valg", tekst: "e) Hvilken setning er best om svaret i d)?", alternativer: ["x = 6", "Hvis du betaler 230 kr, har du leid sykkelen i 6 timer", "Det koster 6 kr"], riktig: 1 }],
+        hint: ["a) Gå bort til 4 på x-aksen, rett opp til linjen, så bort til y-aksen.", "Sjekk med regning: 30 · 4 + 50 = 120 + 50.", "c) 30 · 10 + 50 = 300 + 50.", "d) Start på 230 på y-aksen, gå bort til linjen, så rett ned.", "En god setning har <b>tall + enhet + hva det betyr</b>."],
+        losning: "f(4) = 30 · 4 + 50 = 170<br>f(10) = 30 · 10 + 50 = 350<br>f(x) = 230 → x = 6 (sjekk: 30 · 6 + 50 = 230)",
+        svarsetning: "Det koster 170 kr å leie sykkelen i 4 timer. Betaler du 230 kr, har du leid den i 6 timer." },
+      { nivaa: 2, tittel: "Løs ved regning",
+        tekst: "Samme funksjon: <b>f(x) = 30x + 50</b>.<br>Løs f(x) = 290 ved regning:<br>30x + 50 = 290",
+        sporsmal: [
+          { type: "tall", tekst: "a) Trekk fra 50 på begge sider: 30x =", svar: 240 },
+          { type: "tall", tekst: "b) Del på 30: x =", svar: 8, enhet: "timer" }],
+        hint: ["290 − 50 = 240.", "240 ÷ 30 = 24 ÷ 3."],
+        losning: "30x + 50 = 290<br>30x = 240<br>x = 8", svarsetning: "Betaler du 290 kr, har du leid sykkelen i 8 timer." },
+      { nivaa: 2, tittel: "Fra tekst til funksjon",
+        tekst: "Et basseng har 200 liter vann. Det fylles på med 50 liter hvert minutt.",
+        sporsmal: [
+          { type: "valg", tekst: "a) Hvilket funksjonsuttrykk passer? (x = minutter)", alternativer: ["f(x) = 200x + 50", "f(x) = 50x + 200", "f(x) = 250x"], riktig: 1 },
+          { type: "tall", tekst: "b) Fyll ut tabellen: f(1) =", svar: 250, enhet: "liter" },
+          { type: "tall", tekst: "c) f(2) =", svar: 300, enhet: "liter" },
+          { type: "tall", tekst: "d) f(6) =", svar: 500, enhet: "liter" }],
+        hint: ["Det som skjer <b>hvert minutt</b> står foran x. Det som er der fra start står alene.", "f(1) = 50 · 1 + 200", "f(6) = 50 · 6 + 200 = 300 + 200"],
+        losning: "f(x) = 50x + 200<br>f(1) = 250, f(2) = 300, f(6) = 500", svarsetning: "Etter 6 minutter er det 500 liter vann i bassenget." },
+      { nivaa: 3, tittel: "Fra tabell til funksjon",
+        tekst: `Et treningssenter har innmeldingsavgift og en fast pris per måned.
+          <table class="data"><tr><th>x (måneder)</th><td>1</td><td>2</td><td>4</td></tr><tr><th>f(x) (kr totalt)</th><td>650</td><td>950</td><td>1550</td></tr></table>`,
+        sporsmal: [
+          { type: "tall", tekst: "a) Hvor mye koster det per måned?", svar: 300, enhet: "kr" },
+          { type: "tall", tekst: "b) Hvor stor er innmeldingsavgiften (fastbeløpet)?", svar: 350, enhet: "kr" },
+          { type: "valg", tekst: "c) Hvilket funksjonsuttrykk passer?", alternativer: ["f(x) = 350x + 300", "f(x) = 300x + 350", "f(x) = 650x"], riktig: 1 },
+          { type: "tall", tekst: "d) Løs f(x) = 2150. Hvor mange måneder?", svar: 6, enhet: "måneder" }],
+        hint: ["Fra 1 til 2 måneder øker prisen fra 650 til 950. Forskjellen er prisen per måned.", "Fastbeløp: 650 − 300 = ? (trekk fra én måned)", "f(x) = (per måned) · x + (fast)", "300x + 350 = 2150 → 300x = 1800 → x = ?"],
+        losning: "Per måned: 950 − 650 = 300 kr<br>Fast: 650 − 300 = 350 kr<br>f(x) = 300x + 350<br>300x + 350 = 2150 → 300x = 1800 → x = 6",
+        svarsetning: "Det koster 300 kr per måned og 350 kr i innmelding. Betaler du 2150 kr til sammen, har du trent i 6 måneder." },
+      { nivaa: 3, tittel: "Vanntanken – synkende linje",
+        tekst: "En tank har 4000 liter vann. En pumpe tar ut 250 liter vann hvert minutt." + linjeGraf(-250, 4000, 16, 4000, 500, "Minutter", "Liter i tanken"),
+        sporsmal: [
+          { type: "valg", tekst: "a) Hvilket funksjonsuttrykk passer?", alternativer: ["f(x) = 250x + 4000", "f(x) = −250x + 4000", "f(x) = 4000x − 250"], riktig: 1 },
+          { type: "tall", tekst: "b) Hvor mye vann er det igjen etter 6 minutter?", svar: 2500, enhet: "liter" },
+          { type: "tall", tekst: "c) Løs f(x) = 0. Når er tanken tom?", svar: 16, enhet: "minutter" },
+          { type: "tall", tekst: "d) Hva er stigningstallet?", svar: -250 },
+          { type: "valg", tekst: "e) Hva er definisjonsområdet?", alternativer: ["0 ≤ x ≤ 16", "0 ≤ x ≤ 4000", "x kan være alle tall"], riktig: 0 }],
+        hint: ["Vannet <b>minker</b> → stigningstallet er negativt.", "f(6) = −250 · 6 + 4000 = −1500 + 4000", "Tanken er tom når 250 · x = 4000. 4000 ÷ 250 = 16.", "Definisjonsområdet er x-verdiene som gir mening: fra start (0) til tanken er tom."],
+        losning: "f(x) = −250x + 4000<br>f(6) = 2500 liter<br>Tom: 4000 ÷ 250 = 16 minutter<br>Stigningstall: −250<br>Definisjonsområde: 0 ≤ x ≤ 16",
+        svarsetning: "Etter 6 minutter er det 2500 liter igjen. Tanken er tom etter 16 minutter, så definisjonsområdet er 0 ≤ x ≤ 16." }
+    ]
+  },
+  // ===================== MÅLEENHETER =====================
+  {
+    id: "enheter", navn: "Måleenheter", ikon: "📏",
+    regel: `<b>k · h · da · [m / g / L] · d · c · m</b><br>
+            Hvert steg er <b>· 10</b>. Til mindre enhet: gang. Til større enhet: del.<br>
+            1 km = 1000 m &nbsp; 1 m = 100 cm &nbsp; 1 L = 100 cl = 1000 ml &nbsp; <b>1 L = 1 dm³</b><br>
+            <b>Volum av boks:</b> V = lengde · bredde · høyde (<b>gange</b>, ikke pluss!)<br>
+            <b>Fart:</b> km/h = km ÷ timer. &nbsp; m/s → km/h: <b>gang med 3,6</b><br>
+            <b>Strøm:</b> W → kW (del på 1000) · timer = kWh · pris per kWh<br>
+            <b>Gå veien om 1:</b> finn først hva <b>én</b> koster/trenger.`,
+    oppgaver: [
+      { nivaa: 1, tittel: "Gjør om",
+        tekst: "Gjør om til enheten bak streken.",
+        sporsmal: [
+          { type: "tall", tekst: "a) 4500 m =", svar: 4.5, enhet: "km" },
+          { type: "tall", tekst: "b) 60 cl =", svar: 600, enhet: "ml" },
+          { type: "tall", tekst: "c) 2,3 m =", svar: 230, enhet: "cm" },
+          { type: "tall", tekst: "d) 1500 g =", svar: 1.5, enhet: "kg" },
+          { type: "tall", tekst: "e) 3,5 L =", svar: 3.5, enhet: "dm³" }],
+        hint: ["m → km: 3 steg til større enhet → del på 1000.", "cl → ml: 1 steg til mindre enhet → gang med 10.", "m → cm: 2 steg → gang med 100.", "g → kg: del på 1000.", "1 L er nøyaktig 1 dm³."],
+        losning: "4500 m = 4,5 km<br>60 cl = 600 ml<br>2,3 m = 230 cm<br>1500 g = 1,5 kg<br>3,5 L = 3,5 dm³", svarsetning: "" },
+      { nivaa: 1, tittel: "Tid",
+        tekst: "1 time = 60 minutter.",
+        sporsmal: [
+          { type: "tall", tekst: "a) 2 timer og 15 minutter =", svar: 135, enhet: "minutter" },
+          { type: "tall", tekst: "b) 90 minutter =", svar: 1.5, enhet: "timer" },
+          { type: "tall", tekst: "c) 30 minutter =", svar: 0.5, enhet: "timer" }],
+        hint: ["2 timer = 120 min. 120 + 15 = ?", "90 min = 60 + 30 = 1 time og en halv.", "En halv time = 0,5."],
+        losning: "2 t 15 min = 135 min<br>90 min = 1,5 t<br>30 min = 0,5 t", svarsetning: "" },
+      { nivaa: 2, tittel: "Gå veien om 1",
+        tekst: "Finn først hva <b>én</b> trenger eller koster.",
+        sporsmal: [
+          { type: "tall", tekst: "a) 800 g kjøttdeig holder til 4 personer. Hvor mye trenger 1 person?", svar: 200, enhet: "g" },
+          { type: "tall", tekst: "b) Hvor mye trenger 6 personer?", svar: 1200, enhet: "g" },
+          { type: "tall", tekst: "c) 250 g druer koster 10 kr. Hva koster 1 kg?", svar: 40, enhet: "kr" },
+          { type: "tall", tekst: "d) Hva koster 3 kg druer?", svar: 120, enhet: "kr" }],
+        hint: ["800 ÷ 4 = 200 g per person.", "200 · 6 = ?", "1 kg = 1000 g = 4 · 250 g. Så 1 kg koster 4 · 10 kr.", "3 · 40 = ?"],
+        losning: "800 ÷ 4 = 200 g → 6 · 200 = 1200 g<br>1 kg = 4 · 250 g → 4 · 10 = 40 kr → 3 kg = 120 kr",
+        svarsetning: "6 personer trenger 1200 g kjøttdeig. 3 kg druer koster 120 kr." },
+      { nivaa: 2, tittel: "Volum av en boks",
+        tekst: "En boks er 5 dm lang, 2 dm bred og 3 dm høy.",
+        sporsmal: [
+          { type: "tall", tekst: "a) Volum =", svar: 30, enhet: "dm³" },
+          { type: "tall", tekst: "b) Hvor mange liter er det?", svar: 30, enhet: "L" }],
+        hint: ["V = lengde · bredde · høyde. <b>Gange</b>, ikke pluss!", "5 · 2 · 3 = 10 · 3", "1 dm³ = 1 L."],
+        losning: "V = 5 · 2 · 3 = 30 dm³ = 30 L", svarsetning: "Boksen har et volum på 30 liter." },
+      { nivaa: 2, tittel: "Fart",
+        tekst: "Fart = strekning ÷ tid.",
+        sporsmal: [
+          { type: "tall", tekst: "a) Du sykler 6 km på 30 minutter. Farten er", svar: 12, enhet: "km/h" },
+          { type: "tall", tekst: "b) 5 m/s = ? km/h (gang med 3,6)", svar: 18, enhet: "km/h" },
+          { type: "valg", tekst: "c) Ola sykler 20 km/h. Per sykler 5 m/s. Hvem sykler fortest?", alternativer: ["Ola", "Per", "Like fort"], riktig: 0 }],
+        hint: ["30 minutter = 0,5 time. 6 ÷ 0,5 = 12. (Eller: på en hel time rekker du dobbelt så langt.)", "5 · 3,6 = 18.", "Gjør om til samme enhet: Per = 18 km/h. Ola = 20 km/h."],
+        losning: "6 km ÷ 0,5 t = 12 km/h<br>5 m/s · 3,6 = 18 km/h<br>20 km/h > 18 km/h",
+        svarsetning: "Ola sykler fortest, fordi 5 m/s er 18 km/h, og det er mindre enn 20 km/h." },
+      { nivaa: 3, tittel: "Strømpris (kalkulator)",
+        tekst: "En panelovn på <b>1000 W</b> står på i <b>4 timer</b> hver dag i <b>30 dager</b>. Strømmen koster <b>1,20 kr per kWh</b>.",
+        sporsmal: [
+          { type: "tall", tekst: "a) 1000 W = ? kW", svar: 1, enhet: "kW" },
+          { type: "tall", tekst: "b) Hvor mange timer står ovnen på til sammen?", svar: 120, enhet: "timer" },
+          { type: "tall", tekst: "c) Hvor mange kWh bruker ovnen?", svar: 120, enhet: "kWh" },
+          { type: "tall", tekst: "d) Hva koster strømmen?", svar: 144, enhet: "kr" }],
+        hint: ["1000 W = 1 kW (del på 1000).", "4 timer · 30 dager = 120 timer.", "kW · timer = kWh → 1 · 120.", "120 kWh · 1,20 kr = ?"],
+        losning: "1000 W = 1 kW<br>4 · 30 = 120 timer<br>1 kW · 120 t = 120 kWh<br>120 · 1,20 = 144 kr",
+        svarsetning: "Strømmen til ovnen koster 144 kr på 30 dager." },
+      { nivaa: 3, tittel: "Lagringsplass (enheter og prosent)",
+        tekst: "En sky-konto har 20 GB gratis plass. Du har brukt 75 % av plassen. 1 GB = 1000 MB.",
+        sporsmal: [
+          { type: "tall", tekst: "a) Hvor mange GB har du brukt?", svar: 15, enhet: "GB" },
+          { type: "tall", tekst: "b) Hvor mange GB er ledig?", svar: 5, enhet: "GB" },
+          { type: "tall", tekst: "c) Hvor mange MB er ledig?", svar: 5000, enhet: "MB" }],
+        hint: ["75 % av 20 = 0,75 · 20.", "20 − 15 = ?", "5 GB · 1000 = ? MB"],
+        losning: "0,75 · 20 = 15 GB brukt<br>20 − 15 = 5 GB ledig = 5000 MB", svarsetning: "Jeg kan lagre 5000 MB til før kontoen er full." }
+    ]
+  },
+  // ===================== REGNEREKKEFØLGE =====================
+  {
+    id: "regning", navn: "Regnerekkefølge og negative tall", ikon: "➖",
+    regel: `<b>Rekkefølge:</b> 1) Parenteser &nbsp; 2) Potenser &nbsp; 3) Gange og dele &nbsp; 4) Pluss og minus<br>
+            <b>Negative tall:</b> tenk tallinje. −8 − 3 → gå 3 til venstre → −11<br>
+            <b>(−3)² = (−3) · (−3) = 9</b> &nbsp; (minus · minus = pluss)<br>
+            Skriv <b>én linje per steg</b>.`,
+    oppgaver: [
+      { nivaa: 1, tittel: "Negative tall",
+        tekst: "Tenk deg en tallinje (eller et termometer).",
+        sporsmal: [
+          { type: "tall", tekst: "a) −6 − 4 =", svar: -10 },
+          { type: "tall", tekst: "b) −5 + 8 =", svar: 3 },
+          { type: "tall", tekst: "c) 3 − 9 =", svar: -6 },
+          { type: "tall", tekst: "d) −7 − 2 − 4 + 3 =", svar: -10 }],
+        hint: ["Det er −6 grader og det blir 4 grader kaldere.", "Det er −5 grader og det blir 8 grader varmere.", "d) Ta alle minusene først: −7 − 2 − 4 = −13. Så + 3."],
+        losning: "−6 − 4 = −10<br>−5 + 8 = 3<br>3 − 9 = −6<br>−7 − 2 − 4 + 3 = −13 + 3 = −10", svarsetning: "" },
+      { nivaa: 1, tittel: "Gange før pluss",
+        tekst: "Gange og dele kommer <b>før</b> pluss og minus.",
+        sporsmal: [
+          { type: "tall", tekst: "a) 2 + 3 · 4 =", svar: 14 },
+          { type: "tall", tekst: "b) 20 − 12 : 4 =", svar: 17 },
+          { type: "tall", tekst: "c) 18 : 3 − 4 · 2 =", svar: -2 }],
+        hint: ["3 · 4 = 12 først. Så 2 + 12.", "12 : 4 = 3 først. Så 20 − 3.", "18 : 3 = 6 og 4 · 2 = 8. Så 6 − 8."],
+        losning: "2 + 12 = 14<br>20 − 3 = 17<br>6 − 8 = −2", svarsetning: "" },
+      { nivaa: 2, tittel: "Potenser og parenteser",
+        tekst: "Husk: x² = x · x.",
+        sporsmal: [
+          { type: "tall", tekst: "a) (−3)² =", svar: 9 },
+          { type: "tall", tekst: "b) 4² + (−3)² =", svar: 25 },
+          { type: "tall", tekst: "c) 3 · (2 + 1)² =", svar: 27 },
+          { type: "tall", tekst: "d) (−5)² − 2³ =", svar: 17 }],
+        hint: ["(−3) · (−3): minus · minus = pluss → 9.", "16 + 9", "Parentes først: (3)² = 9. Så 3 · 9.", "(−5)² = 25. 2³ = 2 · 2 · 2 = 8. 25 − 8."],
+        losning: "(−3)² = 9<br>16 + 9 = 25<br>3 · 3² = 3 · 9 = 27<br>25 − 8 = 17", svarsetning: "" },
+      { nivaa: 3, tittel: "Som på prøven – steg for steg",
+        tekst: "Regn ut: <b>2(4 + 1)² − (3 − 2 · 4) + 2³</b>",
+        sporsmal: [
+          { type: "tall", tekst: "a) (4 + 1)² =", svar: 25 },
+          { type: "tall", tekst: "b) 2 · 25 =", svar: 50 },
+          { type: "tall", tekst: "c) (3 − 2 · 4) =", svar: -5 },
+          { type: "tall", tekst: "d) 2³ =", svar: 8 },
+          { type: "tall", tekst: "e) Svar: 50 − (−5) + 8 =", svar: 63 }],
+        hint: ["Parentes: 4 + 1 = 5. 5² = 25.", "Inni den andre parentesen: gange først. 2 · 4 = 8. 3 − 8 = −5.", "Minus minus blir pluss: 50 − (−5) = 50 + 5."],
+        losning: "2 · 5² − (3 − 8) + 8<br>= 2 · 25 − (−5) + 8<br>= 50 + 5 + 8 = 63", svarsetning: "" }
+    ]
+  },
+  // ===================== POTENSER OG RØTTER =====================
+  {
+    id: "potenser", navn: "Potenser og kvadratrøtter", ikon: "²",
+    regel: `2³ = 2 · 2 · 2 = 8 &nbsp; 10⁰ = 1 (alt opphøyd i 0 er 1)<br>
+            <b>Gange:</b> 2³ · 2⁴ = 2<sup>3+4</sup> = 2⁷ &nbsp; <b>Dele:</b> a⁸ / a⁵ = a<sup>8−5</sup> = a³<br>
+            <span class="rod">Pluss har ingen regel!</span> 2³ + 2³ = 8 + 8 = 16 (ikke 2⁶)<br>
+            <b>√9 = 3</b> fordi 3 · 3 = 9. &nbsp; <b>∛8 = 2</b> fordi 2 · 2 · 2 = 8`,
+    oppgaver: [
+      { nivaa: 1, tittel: "Regn ut",
+        tekst: "",
+        sporsmal: [
+          { type: "tall", tekst: "a) 2³ =", svar: 8 },
+          { type: "tall", tekst: "b) 10² =", svar: 100 },
+          { type: "tall", tekst: "c) 10⁰ =", svar: 1 },
+          { type: "tall", tekst: "d) √25 =", svar: 5 },
+          { type: "tall", tekst: "e) √49 =", svar: 7 }],
+        hint: ["2 · 2 · 2", "10 · 10", "Alt opphøyd i 0 er 1.", "Hvilket tall ganger seg selv blir 25?"],
+        losning: "2³ = 8, 10² = 100, 10⁰ = 1, √25 = 5, √49 = 7", svarsetning: "" },
+      { nivaa: 2, tittel: "Potensregler",
+        tekst: "Skriv bare eksponenten (det lille tallet).",
+        sporsmal: [
+          { type: "tall", tekst: "a) 2³ · 2⁴ = 2^?", svar: 7 },
+          { type: "tall", tekst: "b) 5² · 5⁶ · 5¹ = 5^?", svar: 9 },
+          { type: "tall", tekst: "c) a⁸ / a⁵ = a^?", svar: 3 },
+          { type: "tall", tekst: "d) 10⁵ · 10⁻³ = 10^?", svar: 2 }],
+        hint: ["Gange → legg sammen: 3 + 4.", "2 + 6 + 1", "Dele → trekk fra: 8 − 5.", "5 + (−3) = 5 − 3."],
+        losning: "2⁷, 5⁹, a³, 10²", svarsetning: "" },
+      { nivaa: 2, tittel: "Har Ola rett?",
+        tekst: "Ola regner slik: <b>3² + 3² = 3⁴</b>. Han sier: «Samme grunntall, da legger vi sammen eksponentene.»",
+        sporsmal: [
+          { type: "tall", tekst: "a) 3² + 3² =", svar: 18 },
+          { type: "tall", tekst: "b) 3⁴ =", svar: 81 },
+          { type: "valg", tekst: "c) Har Ola rett?", alternativer: ["Ja", "Nei – regelen gjelder bare ganging, ikke pluss"], riktig: 1 }],
+        hint: ["3² = 9. 9 + 9 = ?", "3 · 3 · 3 · 3 = 9 · 9", "18 og 81 er ikke like."],
+        losning: "3² + 3² = 9 + 9 = 18<br>3⁴ = 81<br>Regelen gjelder bare når vi ganger: 3² · 3² = 3⁴.",
+        svarsetning: "Ola har ikke rett. Regelen om å legge sammen eksponentene gjelder bare ganging. 3² + 3² = 18, mens 3⁴ = 81." },
+      { nivaa: 2, tittel: "Røtter og sortering",
+        tekst: "",
+        sporsmal: [
+          { type: "tall", tekst: "a) ∛8 =", svar: 2 },
+          { type: "tall", tekst: "b) √(4²) =", svar: 4 },
+          { type: "tall", tekst: "c) 2 · 10⁻² = (skriv som desimaltall)", svar: 0.02 },
+          { type: "valg", tekst: "d) Hvilket tall er minst?", alternativer: ["10⁰", "−3", "∛8", "2 · 10⁻²"], riktig: 1 }],
+        hint: ["2 · 2 · 2 = 8", "4² = 16, √16 = 4", "10⁻² = 0,01. 2 · 0,01 = 0,02", "Negative tall er alltid mindre enn positive."],
+        losning: "∛8 = 2, √(4²) = 4, 2 · 10⁻² = 0,02<br>Minst til størst: −3, 0,02, 1, 2, 4", svarsetning: "" }
+    ]
+  },
+  // ===================== STANDARDFORM =====================
+  {
+    id: "standardform", navn: "Standardform", ikon: "🔢",
+    regel: `<b>a · 10<sup>n</sup></b>, der a er mellom 1 og 10.<br>
+            hundre = 10² &nbsp; tusen = 10³ &nbsp; million = 10⁶ &nbsp; milliard = 10⁹<br>
+            <b>Store tall:</b> 45 000 → 4,5 · 10⁴ (kommaet flyttes 4 plasser til venstre → pluss)<br>
+            <b>Små tall:</b> 0,003 → 3 · 10⁻³ (kommaet flyttes 3 plasser til høyre → <b>minus</b>)<br>
+            <b>Gange:</b> (3 · 10⁴) · (2 · 10³) = 6 · 10⁷ (gang tallene, legg sammen eksponentene)`,
+    oppgaver: [
+      { nivaa: 1, tittel: "Ord og tierpotenser",
+        tekst: "Skriv som tierpotens. Skriv bare eksponenten.",
+        sporsmal: [
+          { type: "tall", tekst: "a) hundre = 10^?", svar: 2 },
+          { type: "tall", tekst: "b) tusen = 10^?", svar: 3 },
+          { type: "tall", tekst: "c) en million = 10^?", svar: 6 },
+          { type: "tall", tekst: "d) en milliard = 10^?", svar: 9 }],
+        hint: ["Tell nullene! 100 har 2 nuller.", "1 000 000 har 6 nuller.", "1 000 000 000 har 9 nuller."],
+        losning: "100 = 10², 1000 = 10³, 1 000 000 = 10⁶, 1 000 000 000 = 10⁹", svarsetning: "" },
+      { nivaa: 1, tittel: "Store tall",
+        tekst: "Skriv på standardform.",
+        sporsmal: [
+          { type: "std", tekst: "a) 3000", a: 3, n: 3 },
+          { type: "std", tekst: "b) 45 000", a: 4.5, n: 4 },
+          { type: "std", tekst: "c) 720 000 000", a: 7.2, n: 8 }],
+        hint: ["3000 = 3 · 1000 = 3 · 10³.", "Sett kommaet etter første siffer: 4,5. Tell hvor mange plasser du flyttet.", "720 000 000 → 7,2. Etter 7 kommer 8 sifre."],
+        losning: "3 · 10³<br>4,5 · 10⁴<br>7,2 · 10⁸", svarsetning: "" },
+      { nivaa: 2, tittel: "Små tall – minus i eksponenten",
+        tekst: "Når tallet er <b>mindre enn 1</b>, blir eksponenten <b>negativ</b>.",
+        sporsmal: [
+          { type: "std", tekst: "a) 0,003", a: 3, n: -3 },
+          { type: "std", tekst: "b) 0,000 05", a: 5, n: -5 },
+          { type: "std", tekst: "c) 0,000 000 051", a: 5.1, n: -8 },
+          { type: "tall", tekst: "d) Skriv 10⁻³ som desimaltall:", svar: 0.001 }],
+        hint: ["0,003 → 3: kommaet flyttes 3 plasser til <b>høyre</b> → −3.", "0,000 05: tell plassene til du kommer forbi 5: 5 plasser.", "Lite tall → <b>minus</b>. 0,000 000 051 → 5,1 er 8 plasser.", "10⁻³ = 1 ÷ 1000 = 0,001"],
+        losning: "3 · 10⁻³<br>5 · 10⁻⁵<br>5,1 · 10⁻⁸<br>10⁻³ = 0,001", svarsetning: "" },
+      { nivaa: 2, tittel: "Mennesker på jorda",
+        tekst: "Det er omtrent 8 milliarder mennesker på jorda.",
+        sporsmal: [
+          { type: "tall", tekst: "a) Hvor mange millioner er det?", svar: 8000, enhet: "millioner" },
+          { type: "std", tekst: "b) Skriv 8 milliarder på standardform:", a: 8, n: 9 }],
+        hint: ["1 milliard = 1000 millioner.", "8 · 1000 = 8000 millioner.", "Milliard = 10⁹."],
+        losning: "8 milliarder = 8000 millioner = 8 · 10⁹", svarsetning: "Det er omtrent 8000 millioner, altså 8 · 10⁹, mennesker på jorda." },
+      { nivaa: 3, tittel: "Regn ut på standardform",
+        tekst: "Gang (eller del) tallene foran. Legg sammen (eller trekk fra) eksponentene.",
+        sporsmal: [
+          { type: "std", tekst: "a) 3 · 10⁴ · 2 · 10³ =", a: 6, n: 7 },
+          { type: "std", tekst: "b) (8 · 10⁸) / (4 · 10⁴) =", a: 2, n: 4 },
+          { type: "std", tekst: "c) 30 000 000 · 200 =", a: 6, n: 9 }],
+        hint: ["3 · 2 = 6. 4 + 3 = 7.", "8 / 4 = 2. 8 − 4 = 4.", "30 000 000 = 3 · 10⁷. 200 = 2 · 10². 3 · 2 = 6, 7 + 2 = 9."],
+        losning: "6 · 10⁷<br>2 · 10⁴<br>3 · 10⁷ · 2 · 10² = 6 · 10⁹", svarsetning: "" },
+      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 2a",
+        tekst: "Forskere har kommet fram til at det er omtrent 20 billiarder maur på jorden. En billiard er tusen millioner millioner.<br><b>Skriv 20 billiarder på standardform.</b>",
+        sporsmal: [{ type: "std", tekst: "20 billiarder =", a: 2, n: 16 }],
+        hint: ["Tusen = 10³. Million = 10⁶.", "Billiard = 10³ · 10⁶ · 10⁶ = 10¹⁵.", "20 = 2 · 10¹. Så 20 billiarder = 2 · 10¹ · 10¹⁵."],
+        losning: "1 billiard = 10¹⁵<br>20 billiarder = 2 · 10 · 10¹⁵ = 2 · 10¹⁶", svarsetning: "20 billiarder = 2 · 10¹⁶" }
+    ]
+  },
+  // ===================== PROMILLE =====================
   {
     id: "promille", navn: "Promille", ikon: "‰",
     regel: `<b>Prosent</b> = av hundre. <b>Promille (‰)</b> = av tusen.<br>
             5 ‰ av 2000 → 5 ÷ 1000 · 2000 = 10<br>
             Lurt triks: finn først hva <b>1 ‰</b> er.`,
     oppgaver: [
-      { nivaa: 1, tittel: "Promille av 1000",
-        tekst: "Det er 1000 elever på en skole. 5 ‰ av dem er venstrehendte fotballkeepere.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange elever er det?", svar: 5, enhet: "elever" }],
-        hint: ["Promille betyr «av tusen».", "5 ‰ av 1000 betyr 5 av 1000."],
-        losning: "5 ‰ av 1000 = 5", svarsetning: "Det er 5 elever." },
       { nivaa: 1, tittel: "Promille av 2000",
         tekst: "En fabrikk lager 2000 mobiler. 3 ‰ av dem er ødelagt.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange mobiler er ødelagt?", svar: 3 / 1000 * 2000, enhet: "mobiler" }],
+        sporsmal: [{ type: "tall", tekst: "Hvor mange mobiler er ødelagt?", svar: 6, enhet: "mobiler" }],
         hint: ["1 ‰ av 2000 = 2000 ÷ 1000 = 2.", "3 ‰ er tre ganger så mye: 3 · 2 = ?"],
         losning: "1 ‰ av 2000 = 2. 3 ‰ = 3 · 2 = 6", svarsetning: "6 mobiler er ødelagt." },
       { nivaa: 2, tittel: "Hvor mange promille?",
-        tekst: "4 av 2000 billetter er vinnerlodd.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange promille er vinnerlodd?", svar: 4 / 2000 * 1000, enhet: "‰" }],
-        hint: ["Del ÷ hele · 1000.", "4 ÷ 2000 · 1000 = 4 · 1000 ÷ 2000 = 4 ÷ 2"],
+        tekst: "4 av 2000 lodd er vinnerlodd.",
+        sporsmal: [{ type: "tall", tekst: "Hvor mange promille er vinnerlodd?", svar: 2, enhet: "‰" }],
+        hint: ["Del ÷ hele · 1000.", "4 ÷ 2000 · 1000 = 4 ÷ 2"],
         losning: "4 ÷ 2000 · 1000 = 2 ‰", svarsetning: "2 ‰ av loddene er vinnerlodd." },
       { nivaa: 3, tittel: "Eksamen vår 2024 – Del 1, oppgave 1",
         tekst: "Anta at det på et tidspunkt vil bo 18 millioner mennesker i et land, og at dette vil tilsvare 2 promille av verdens befolkning.<br><b>Hvor stor vil verdens befolkning være?</b>",
@@ -269,50 +639,13 @@ const temaer = [
           { type: "tall", tekst: "b) Hvor mange millioner er 1000 ‰ (hele verden)?", svar: 9000, enhet: "millioner" },
           { type: "tall", tekst: "c) Skriv svaret i milliarder:", svar: 9, enhet: "milliarder" }],
         hint: ["2 ‰ = 18 millioner. Del på 2 for å finne 1 ‰.", "1 ‰ = 9 millioner. Hele verden er 1000 ‰.", "9 millioner · 1000 = 9000 millioner.", "1000 millioner = 1 milliard."],
-        losning: "2 ‰ → 18 millioner<br>1 ‰ → 9 millioner<br>1000 ‰ → 9 · 1000 = 9000 millioner = 9 milliarder",
+        losning: "2 ‰ → 18 millioner<br>1 ‰ → 9 millioner<br>1000 ‰ → 9000 millioner = 9 milliarder",
         svarsetning: "Verdens befolkning vil være 9 milliarder mennesker." }
     ]
   },
+  // ===================== EKSTRA (ikke på lærerens liste) =====================
   {
-    id: "standardform", navn: "Standardform", ikon: "🔢",
-    regel: `Standardform: <b>a · 10<sup>n</sup></b>, der a er mellom 1 og 10.<br>
-            45 000 → 4,5 · 10<sup>4</sup> (kommaet flyttes <b>4</b> plasser til venstre)<br>
-            0,003 → 3 · 10<sup>−3</sup> (kommaet flyttes 3 plasser til høyre → minus)<br>
-            Ganging: 10<sup>3</sup> · 10<sup>4</sup> = 10<sup>7</sup> (legg sammen eksponentene)`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Store tall",
-        tekst: "Skriv tallene på standardform.",
-        sporsmal: [
-          { type: "std", tekst: "a) 3000", a: 3, n: 3 },
-          { type: "std", tekst: "b) 45 000", a: 4.5, n: 4 }],
-        hint: ["3000 = 3 · 1000. Hvor mange nuller har 1000?", "45 000: sett kommaet etter første siffer → 4,5. Tell hvor mange plasser du flyttet."],
-        losning: "3000 = 3 · 10<sup>3</sup><br>45 000 = 4,5 · 10<sup>4</sup>", svarsetning: "" },
-      { nivaa: 2, tittel: "Enda større og veldig små",
-        tekst: "Skriv tallene på standardform.",
-        sporsmal: [
-          { type: "std", tekst: "a) 2 500 000", a: 2.5, n: 6 },
-          { type: "std", tekst: "b) 0,003", a: 3, n: -3 },
-          { type: "std", tekst: "c) 1 million · 1000", a: 1, n: 9 }],
-        hint: ["2 500 000: kommaet flyttes fra slutten til etter 2. Tell sifrene etter 2.", "0,003: kommaet flyttes 3 plasser til høyre → eksponenten blir −3.", "1 million = 10<sup>6</sup>, 1000 = 10<sup>3</sup>. 6 + 3 = ?"],
-        losning: "2 500 000 = 2,5 · 10<sup>6</sup><br>0,003 = 3 · 10<sup>−3</sup><br>10<sup>6</sup> · 10<sup>3</sup> = 10<sup>9</sup> = 1 · 10<sup>9</sup>", svarsetning: "" },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 2a",
-        tekst: "Forskere har kommet fram til at det er omtrent 20 billiarder maur på jorden. En billiard er tusen millioner millioner.<br><b>Skriv 20 billiarder på standardform.</b>",
-        sporsmal: [{ type: "std", tekst: "20 billiarder =", a: 2, n: 16 }],
-        hint: ["Tusen = 10<sup>3</sup>. Million = 10<sup>6</sup>.", "Billiard = 10<sup>3</sup> · 10<sup>6</sup> · 10<sup>6</sup> = 10<sup>15</sup>.", "20 = 2 · 10<sup>1</sup>. Så 20 billiarder = 2 · 10<sup>1</sup> · 10<sup>15</sup>."],
-        losning: "1 billiard = 10<sup>3</sup> · 10<sup>6</sup> · 10<sup>6</sup> = 10<sup>15</sup><br>20 billiarder = 2 · 10 · 10<sup>15</sup> = 2 · 10<sup>16</sup>",
-        svarsetning: "20 billiarder = 2 · 10<sup>16</sup>" },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 2b",
-        tekst: "I en normalt stor maurtue er det mellom 200 000 og 300 000 maur. Anta at en maur veier mellom 7 mg og 9 mg.<br><b>Omtrent hvor mange kilogram veier alle maurene i en maurtue til sammen?</b><br><span class='liten'>1 kg = 1 000 000 mg</span>",
-        sporsmal: [
-          { type: "tall", tekst: "a) Minst: 200 000 maur · 7 mg = ? kg", svar: 1.4, enhet: "kg", toleranse: 0.01 },
-          { type: "tall", tekst: "b) Mest: 300 000 maur · 9 mg = ? kg", svar: 2.7, enhet: "kg", toleranse: 0.01 }],
-        hint: ["200 000 · 7 = 1 400 000 mg.", "1 kg = 1 000 000 mg. Så del på 1 000 000.", "1 400 000 mg = 1,4 kg. Gjør det samme for 300 000 · 9."],
-        losning: "200 000 · 7 mg = 1 400 000 mg = 1,4 kg<br>300 000 · 9 mg = 2 700 000 mg = 2,7 kg",
-        svarsetning: "Maurene i en maurtue veier til sammen mellom 1,4 kg og 2,7 kg, altså omtrent 2 kg." }
-    ]
-  },
-  {
-    id: "formler", navn: "Sette inn i formler", ikon: "🧮",
+    id: "formler", ekstra: true, navn: "Sette inn i formler", ikon: "🧮",
     regel: `<b>Bytt ut bokstaven med tallet</b>, og regn ut.<br>
             Rekkefølge: 1) potens (x²) &nbsp; 2) gange og dele &nbsp; 3) pluss og minus<br>
             x² betyr x · x. &nbsp; 7² = 7 · 7 = 49`,
@@ -361,7 +694,7 @@ const temaer = [
     ]
   },
   {
-    id: "proporsjonal", navn: "Proporsjonalitet", ikon: "⚖️",
+    id: "proporsjonal", ekstra: true, navn: "Proporsjonalitet", ikon: "⚖️",
     regel: `<b>Proporsjonale:</b> dobbelt så mye x → dobbelt så mye y.<br>
             y ÷ x er alltid det samme. Graf: rett linje <b>gjennom (0, 0)</b>.<br>
             <b>Omvendt proporsjonale:</b> dobbelt så mye x → <b>halvparten</b> så mye y.<br>
@@ -407,40 +740,6 @@ const temaer = [
         losning: "A: personer · pris = 2200 hele tiden → omvendt proporsjonale.<br>B: 3 flasker koster det samme som 2 → prisen følger ikke antallet jevnt → verken eller.<br>C: dobbelt porsjon → dobbelt mel → proporsjonale.",
         svarsetning: "A er omvendt proporsjonale fordi personer · pris alltid er 2200 kr. B er verken eller fordi den tredje flasken er gratis. C er proporsjonale fordi dobbelt så mange porsjoner trenger dobbelt så mye mel." }
     ]
-  },
-  {
-    id: "del2", navn: "Del 2 med kalkulator", ikon: "🧑‍💻",
-    regel: `I del 2 kan du bruke kalkulator og GeoGebra.<br>
-            <b>Del opp</b> oppgaven i små steg. Skriv hvert steg med benevning.<br>
-            Les oppgaven to ganger og <b>streke under tallene</b>.`,
-    oppgaver: [
-      { nivaa: 2, tittel: "Følgere på Snapchat (Eksamen høst 2024, Del 2, oppgave 5a)",
-        tekst: "For 8 måneder siden hadde Isabel 290 000 følgere. I dag har hun 340 000 følgere. Anta at antallet har økt like mye hver måned.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange følgere fikk hun til sammen?", svar: 50000, enhet: "følgere" },
-          { type: "tall", tekst: "b) Hvor mange nye følgere per måned?", svar: 50000 / 8, enhet: "følgere" },
-          { type: "valg", tekst: "c) Hvilken funksjon beskriver dette? (x = måneder)", alternativer: ["f(x) = 290 000 · 6250<sup>x</sup>", "f(x) = 6250x + 290 000", "f(x) = 290 000x + 6250"], riktig: 1 }],
-        hint: ["340 000 − 290 000 = ?", "Fordel på 8 måneder: 50 000 ÷ 8.", "Lik økning hver måned → lineær funksjon: f(x) = (økning per måned) · x + (start)."],
-        losning: "340 000 − 290 000 = 50 000<br>50 000 ÷ 8 = 6250 per måned<br>f(x) = 6250x + 290 000",
-        svarsetning: "Jeg velger en lineær funksjon fordi antallet øker med like mange hver måned: f(x) = 6250x + 290 000." },
-      { nivaa: 3, tittel: "Medisin (Eksamen høst 2024, Del 2, oppgave 2)",
-        tekst: "En lege rører ut et pulver i vann. Han bruker <b>6 mg pulver per milliliter vann</b>.<br>Pasienten veier <b>75 kg</b> og skal ha <b>15 mg pulver per kg kroppsvekt</b> hvert døgn, fordelt på <b>tre</b> like store doser.<br><b>Hvor mange milliliter medisin skal pasienten ha i hver dose?</b>",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange mg pulver per døgn?", svar: 75 * 15, enhet: "mg" },
-          { type: "tall", tekst: "b) Hvor mange mg i hver dose?", svar: 75 * 15 / 3, enhet: "mg" },
-          { type: "tall", tekst: "c) Hvor mange ml i hver dose?", svar: 75 * 15 / 3 / 6, enhet: "ml" }],
-        hint: ["15 mg for hvert kg. Hun veier 75 kg: 75 · 15.", "Tre doser: del på 3.", "Hver ml har 6 mg. Hvor mange ml trengs? Del på 6."],
-        losning: "75 · 15 = 1125 mg per døgn<br>1125 ÷ 3 = 375 mg per dose<br>375 ÷ 6 = 62,5 ml",
-        svarsetning: "Pasienten skal ha 62,5 ml medisin i hver dose." },
-      { nivaa: 3, tittel: "Sparing (Eksamen vår 2024, Del 1, oppgave 2 – med kalkulator)",
-        tekst: "Ada har <b>f(x) = 20 000 · 1,0485<sup>x</sup></b> kroner i banken etter x år.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mye har hun etter 1 år?", svar: 20000 * 1.0485, enhet: "kr", toleranse: 1 },
-          { type: "tall", tekst: "b) Hvor mye har hun etter 10 år? (Rund av til hele kroner)", svar: 20000 * Math.pow(1.0485, 10), enhet: "kr", toleranse: 2 }],
-        hint: ["Bytt ut x med 1: 20 000 · 1,0485", "Bytt ut x med 10: 20 000 · 1,0485<sup>10</sup>. På kalkulatoren: 20000 × 1,0485 ^ 10"],
-        losning: "f(1) = 20 000 · 1,0485 = 20 970<br>f(10) = 20 000 · 1,0485<sup>10</sup> ≈ " + norsk(Math.round(20000 * Math.pow(1.0485, 10))),
-        svarsetning: "Etter 10 år har Ada omtrent " + norsk(Math.round(20000 * Math.pow(1.0485, 10))) + " kr i banken." }
-    ]
   }
 ];
 
@@ -458,13 +757,15 @@ function markerFerdig(tema, i) {
 
 // ---------- Visning ----------
 let aktivtTema = null, aktivIndeks = 0, riktige = [], visteHint = 0;
-const nivaaTekst = { 1: ["n1", "🟢 Lett"], 2: ["n2", "🟡 Som på prøve"], 3: ["n3", "🔴 Eksamensoppgave"] };
+const nivaaTekst = { 1: ["n1", "🟢 Lett"], 2: ["n2", "🟡 Som på prøven"], 3: ["n3", "🔴 Utfordring"] };
 
 function visForside() {
   document.getElementById("temaside").classList.add("skjult");
   document.getElementById("forside").classList.remove("skjult");
   const liste = document.getElementById("temaliste");
+  const ekstraliste = document.getElementById("ekstraliste");
   liste.innerHTML = "";
+  ekstraliste.innerHTML = "";
   temaer.forEach(tema => {
     const antallFerdig = tema.oppgaver.filter((_, i) => erFerdig(tema, i)).length;
     const knapp = document.createElement("button");
@@ -472,7 +773,7 @@ function visForside() {
     knapp.innerHTML = `<span class="ikon">${tema.ikon}</span><span class="navn">${tema.navn}</span>
       <span class="teller">${antallFerdig === tema.oppgaver.length ? "✅" : antallFerdig + " / " + tema.oppgaver.length}</span>`;
     knapp.onclick = () => aapneTema(tema);
-    liste.appendChild(knapp);
+    (tema.ekstra ? ekstraliste : liste).appendChild(knapp);
   });
   window.scrollTo({ top: 0 });
 }
