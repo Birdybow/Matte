@@ -2,937 +2,1201 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cd6">
 <title>Tentamen 1P – øving mot en 2-er</title>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
     background: #f4f1fb; color: #2b2340; font-size: 18px;
+    -webkit-text-size-adjust: 100%;
   }
-  .ramme { max-width: 520px; margin: 0 auto; padding: 14px 14px 50px; }
+  .ramme { max-width: 520px; margin: 0 auto; padding: 12px 12px 60px; }
   .kort {
-    background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px;
-    box-shadow: 0 2px 10px rgba(60, 40, 120, .08);
+    background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(60, 40, 120, .08); overflow-wrap: anywhere;
   }
-  h1 { font-size: 22px; margin: 0 0 6px; }
+  .metode { background: #eef9f2; }
+  .metode h2 { color: #1f8a56; }
+  .idag { border: 3px solid #7c5cd6; }
+  h1 { font-size: 21px; margin: 0 0 6px; }
   h2 { font-size: 18px; margin: 0 0 10px; color: #7c5cd6; }
   p { line-height: 1.45; margin: 6px 0; }
   .liten { font-size: 14px; color: #6b5e8a; }
-  .tema {
-    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-    background: #fff; border: none; border-radius: 16px; padding: 14px; margin-bottom: 10px;
-    box-shadow: 0 2px 10px rgba(60, 40, 120, .08); font-size: 18px; color: #2b2340; cursor: pointer;
+  .rad {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; min-height: 56px;
+    background: #fff; border: none; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(60, 40, 120, .08); font-size: 17px; color: #2b2340; cursor: pointer;
   }
-  .tema .ikon { font-size: 30px; width: 40px; text-align: center; }
-  .tema .navn { flex: 1; font-weight: 600; }
-  .tema .teller { font-size: 14px; color: #6b5e8a; }
-  .tema.alleFerdig { background: #e6f7ee; }
-  .regel { background: #efeaf9; border-radius: 12px; padding: 10px 12px; line-height: 1.55; }
-  .fremdrift { display: flex; gap: 6px; justify-content: center; margin: 4px 0 12px; flex-wrap: wrap; }
-  .prikk {
-    width: 30px; height: 30px; border-radius: 50%; background: #ddd6ee; border: none;
-    display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6b5e8a; padding: 0;
-  }
-  .prikk.aktiv { background: #7c5cd6; color: #fff; }
-  .prikk.ferdig { background: #2eaa6e; color: #fff; }
-  .nivaa { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
-  .n1 { background: #e6f7ee; color: #1f8a56; }
-  .n2 { background: #fff3d6; color: #9a6a00; }
-  .n3 { background: #fde4e4; color: #b03a33; }
-  .oppgavetekst { line-height: 1.5; }
-  .sporsmal { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid #eee; line-height: 1.4; }
-  .svarlinje { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .kort .rad { box-shadow: none; border: 2px solid #ece7f7; }
+  .rad .ikon { font-size: 24px; width: 34px; text-align: center; flex-shrink: 0; }
+  .rad .navn { flex: 1; font-weight: 600; }
+  .rad .teller { font-size: 14px; color: #6b5e8a; text-align: right; flex-shrink: 0; }
+  .rad.klar { background: #e6f7ee; border-color: #c9ecd8; }
+  .rad.last { opacity: .5; }
+  .rad.rep { background: #7c5cd6; color: #fff; border: none; }
+  .rad.rep .teller { color: #e9e2ff; }
+  .rad.prove { background: #f08c00; color: #fff; border: none; }
+  .rad.prove .teller { color: #fff3dd; }
+  .sti { font-size: 14px; color: #6b5e8a; margin-bottom: 4px; }
+  .stjerner { display: flex; gap: 4px; margin: 6px 0 2px; }
+  .stjerne { flex: 1; height: 10px; border-radius: 5px; background: #ddd6ee; }
+  .stjerne.full { background: #2eaa6e; }
+  .oppgavetekst { line-height: 1.55; font-size: 19px; }
+  .stort { font-size: 25px; font-weight: 700; text-align: center; margin: 12px 0; line-height: 1.4; }
+  .svarlinje { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   input {
-    width: 120px; font-size: 22px; padding: 8px; text-align: center;
-    border: 2px solid #cfc5e8; border-radius: 10px; outline: none;
+    width: 140px; font-size: 24px; padding: 10px 8px; text-align: center;
+    border: 2px solid #cfc5e8; border-radius: 12px; outline: none; -webkit-appearance: none;
   }
-  input.smal { width: 70px; }
+  input.smal { width: 84px; }
   input:focus { border-color: #7c5cd6; }
   input.riktig, .valg.riktig { border-color: #2eaa6e; background: #e6f7ee; }
   input.feil, .valg.feil { border-color: #e0534a; background: #fdecea; }
+  .valg.valgt { border-color: #7c5cd6; background: #efeaf9; }
   button {
-    font-size: 17px; padding: 10px 14px; border: none; border-radius: 10px;
-    background: #efeaf9; color: #5a3fb8; font-weight: 600; cursor: pointer;
+    font-size: 17px; padding: 12px 16px; border: none; border-radius: 12px; min-height: 48px;
+    background: #efeaf9; color: #5a3fb8; font-weight: 600; cursor: pointer; font-family: inherit;
   }
-  button.stor { width: 100%; background: #7c5cd6; color: #fff; font-size: 20px; padding: 14px; margin-top: 8px; }
-  button.tilbake { background: none; padding: 4px 0; margin-bottom: 8px; }
+  button.stor { width: 100%; background: #7c5cd6; color: #fff; font-size: 20px; padding: 14px; margin-top: 10px; }
+  button.gronnknapp { background: #2eaa6e; }
+  button.oransje { background: #f08c00; }
+  button.tilbake { background: none; padding: 6px 0; margin-bottom: 4px; min-height: 40px; }
+  button.pm { font-size: 22px; padding: 10px 16px; }
   .valg {
-    display: block; width: 100%; text-align: left; margin: 6px 0; padding: 12px;
-    background: #fff; border: 2px solid #cfc5e8; color: #2b2340; font-weight: 500;
+    display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px;
+    background: #fff; border: 2px solid #cfc5e8; color: #2b2340; font-weight: 500; line-height: 1.4; font-size: 18px;
   }
-  .tilbakemelding { min-height: 22px; margin-top: 6px; font-weight: 600; }
+  .tilbakemelding { min-height: 24px; margin-top: 10px; font-weight: 600; }
   .gronn { color: #1f8a56; }
   .rod { color: #c43d35; }
-  .hintboks { margin-top: 12px; }
-  .hint { background: #fff8e1; border-radius: 12px; padding: 10px 12px; margin-top: 8px; line-height: 1.55; }
-  .losning { background: #e6f7ee; border-radius: 12px; padding: 12px; margin-top: 12px; line-height: 1.6; }
+  .losning { background: #fff8e1; border-radius: 12px; padding: 12px; margin-top: 12px; line-height: 1.75; font-size: 19px; }
+  .losning.ok { background: #e6f7ee; }
   .svarsetning { margin-top: 8px; padding: 8px 10px; background: #fff; border-left: 4px solid #2eaa6e; border-radius: 6px; }
-  .knapperad { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .skjult { display: none; }
-  summary { cursor: pointer; font-size: 18px; }
   .feiring { text-align: center; font-size: 40px; }
-  table.data { border-collapse: collapse; margin: 8px auto; }
-  table.data td, table.data th { border: 1px solid #cfc5e8; padding: 6px 12px; text-align: center; }
+  table.data { border-collapse: collapse; margin: 8px auto; font-size: 16px; }
+  table.data td, table.data th { border: 1px solid #cfc5e8; padding: 6px 10px; text-align: center; }
   table.data th { background: #efeaf9; }
-  svg { width: 100%; height: auto; display: block; }
-  ol, ul { padding-left: 22px; line-height: 1.55; margin: 6px 0; }
-  .pot { font-size: 22px; font-weight: 600; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  ol, ul { padding-left: 22px; line-height: 1.6; margin: 6px 0; }
+  .pot { font-size: 24px; font-weight: 600; }
+  .fot { text-align: center; margin-top: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .fot button { background: none; color: #6b5e8a; font-size: 15px; font-weight: 400; text-decoration: underline; }
+  details summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  .dag { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 16px; }
+  .resultat td { padding: 4px 8px; }
+  .resultat td:last-child { white-space: nowrap; }
+  textarea { width: 100%; height: 200px; font-size: 13px; border-radius: 10px; border: 2px solid #cfc5e8; padding: 8px; }
 </style>
 </head>
 <body>
-<div class="ramme">
-
-  <!-- FORSIDE -->
-  <div id="forside">
-    <div class="kort">
-      <h1>🎯 Tentamen 1P – mot en 2-er</h1>
-      <p>Temaene er de samme som på målarket fra læreren. De viktigste står øverst.</p>
-      <p>Hvert tema starter lett 🟢, blir som på prøven 🟡, og slutter med en litt vanskeligere oppgave 🔴.</p>
-      <p class="liten">Fremgangen lagres på denne telefonen.</p>
-    </div>
-    <div id="temaliste"></div>
-    <details class="kort">
-      <summary><b>Ekstra</b> <span class="liten">(står ikke på lista, men kan komme)</span></summary>
-      <div id="ekstraliste" style="margin-top:10px"></div>
-    </details>
-    <div class="kort">
-      <h2>⭐ Slik får du poeng på tentamen</h2>
-      <ol>
-        <li><b>Skriv utregningen</b>, ikke bare svaret. Du får poeng for riktig fremgangsmåte selv om svaret blir feil.</li>
-        <li><b>Husk benevning</b>: kr, kg, %, meter …</li>
-        <li><b>Skriv en svarsetning</b>: «Prisen på vare B øker mest.»</li>
-        <li>Står det <b>«begrunn»</b> eller <b>«argumenter»</b>? Skriv én setning med <i>fordi …</i></li>
-        <li><b>Aldri levér blankt.</b> Skriv det du får til. Blankt gir 0 poeng.</li>
-        <li>Del 1 er <b>uten kalkulator</b>. Start med oppgavene du kan.</li>
-      </ol>
-    </div>
-  </div>
-
-  <!-- TEMASIDE -->
-  <div id="temaside" class="skjult">
-    <button class="tilbake" onclick="visForside()">← Alle temaer</button>
-    <div class="kort">
-      <h1 id="temaTittel"></h1>
-      <div class="regel" id="temaRegel"></div>
-    </div>
-    <div class="fremdrift" id="fremdrift"></div>
-    <div class="kort" id="oppgavekort"></div>
-  </div>
-
-</div>
+<div class="ramme" id="app"></div>
 
 <script>
-// ---------- Hjelpefunksjoner for tall ----------
+// =====================================================================
+// Hjelpefunksjoner
+// =====================================================================
+const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const velg = liste => liste[r(0, liste.length - 1)];
+function bland(liste) {
+  const kopi = liste.slice();
+  for (let i = kopi.length - 1; i > 0; i--) { const j = r(0, i); [kopi[i], kopi[j]] = [kopi[j], kopi[i]]; }
+  return kopi;
+}
+function rund(t) { return Math.round(t * 1e9) / 1e9; }
+// Norsk tallformat: 1234.5 -> "1 234,5", -3 -> "−3"
+function n(tall) {
+  tall = rund(tall);
+  if (tall < 0) return "−" + n(-tall);
+  const [heltall, desimal] = String(tall).split(".");
+  const medMellomrom = heltall.length > 4 ? heltall.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : heltall;
+  return desimal ? medMellomrom + "," + desimal : medMellomrom;
+}
+const p = t => (t < 0 ? `(${n(t)})` : n(t));
+function fak(v) {
+  let s = n(v);
+  if (!s.includes(",")) s += ",00";
+  else if (s.split(",")[1].length < 2) s += "0";
+  return s;
+}
+const pot = (g, e) => `${g}<sup>${n(e)}</sup>`;
+const std = (a, e) => `${n(a)} · 10<sup>${n(e)}</sup>`;
 function lesTall(tekst) {
-  const renset = String(tekst).replace(/\s/g, "").replace(/−/g, "-").replace(",", ".").replace(/[^0-9.\-]/g, "");
+  const renset = String(tekst).replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".").replace(/[^0-9.\-]/g, "");
   if (renset === "" || renset === "-" || renset === ".") return NaN;
   return Number(renset);
 }
-function norsk(tall) {
-  // 1234.5 -> "1 234,5"
-  const [heltall, desimal] = String(Math.round(tall * 10000) / 10000).split(".");
-  const medMellomrom = heltall.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return desimal ? medMellomrom + "," + desimal : medMellomrom;
-}
 function erLik(svar, fasit, toleranse) {
-  const tol = toleranse !== undefined ? toleranse : Math.max(0.001, Math.abs(fasit) * 0.002);
+  const tol = toleranse !== undefined ? toleranse : Math.max(1e-9, Math.abs(fasit) * 1e-9);
   return Math.abs(svar - fasit) <= tol;
 }
-
-// ---------- Små grafer for proporsjonalitet ----------
-function miniGraf(bokstav, sti) {
-  return `<svg viewBox="0 0 110 110">
-    <line x1="15" y1="95" x2="105" y2="95" stroke="#888" stroke-width="1.5"/>
-    <line x1="15" y1="95" x2="15" y2="5" stroke="#888" stroke-width="1.5"/>
-    <text x="8" y="105" font-size="10" fill="#888">0</text>
-    <path d="${sti}" fill="none" stroke="#7c5cd6" stroke-width="3"/>
-    <text x="85" y="20" font-size="18" font-weight="bold" fill="#2b2340">${bokstav}</text>
-  </svg>`;
+function lagValg(riktig, feil) {
+  const andre = [];
+  feil.forEach(f => { if (f !== riktig && !andre.includes(f)) andre.push(f); });
+  const stokket = bland([riktig, ...bland(andre).slice(0, 3)]);
+  return { alternativer: stokket, riktig: stokket.indexOf(riktig) };
 }
-function hyperbel() {
-  let d = "";
-  for (let x = 1; x <= 9; x += 0.25) {
-    const y = 9 / x;
-    d += (d ? " L " : "M ") + (15 + x * 10).toFixed(1) + " " + (95 - y * 9.5).toFixed(1);
-  }
-  return d;
+function desimalStreng(a, e) {
+  const sifre = Number.isInteger(a) ? String(a) : String(Math.round(a * 10));
+  const etterKomma = "0".repeat(e - 1) + sifre;
+  return "0," + etterKomma.replace(/(\d{3})(?=\d)/g, "$1 ");
 }
-const treGrafer = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-  ${miniGraf("A", "M 15 95 L 100 15")}
-  ${miniGraf("B", "M 15 65 L 100 20")}
-  ${miniGraf("C", hyperbel())}
-</div>`;
+function renTekst(html) {
+  return String(html || "").replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<br\s*\/?>/g, " / ")
+    .replace(/<\/(td|th)>/g, " ").replace(/<\/tr>/g, " | ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
 
-// ---------- Oppgavene ----------
-// ---------- Graf for lineære funksjoner ----------
-// a = stigningstall, b = konstantledd. Tegner fra x = 0 til xMaks.
-function linjeGraf(a, b, xMaks, yMaks, ySteg, xTekst, yTekst) {
-  const V = 46, H = 330, T = 14, B = 250;
-  const px = x => V + x * (H - V) / xMaks;
-  const py = y => B - y * (B - T) / yMaks;
-  let s = `<svg viewBox="0 0 345 285">`;
-  for (let x = 0; x <= xMaks; x++) {
-    s += `<line x1="${px(x)}" y1="${T}" x2="${px(x)}" y2="${B}" stroke="#e4def3"/>`;
-    s += `<text x="${px(x)}" y="${B + 15}" font-size="11" text-anchor="middle" fill="#555">${x}</text>`;
+// =====================================================================
+// Graf for lineære funksjoner
+// =====================================================================
+function grafSvg(g, hjelp) {
+  const V = 52, H = 330, T = 16, B = 262;
+  const px = x => V + x * (H - V) / g.xMaks;
+  const py = y => B - y * (B - T) / g.yMaks;
+  let s = `<svg viewBox="0 0 345 300">`;
+  const hver = Math.round(g.etikettSteg / g.ySteg);
+  for (let k = 0; k * g.ySteg <= g.yMaks + 1e-9; k++) {
+    const y = k * g.ySteg, etikett = k % hver === 0;
+    s += `<line x1="${V}" y1="${py(y)}" x2="${H}" y2="${py(y)}" stroke="${etikett ? "#d9d2ec" : "#efebf7"}"/>`;
+    if (etikett) s += `<text x="${V - 6}" y="${py(y) + 4}" font-size="12" text-anchor="end" fill="#555">${n(y)}</text>`;
   }
-  for (let y = 0; y <= yMaks; y += ySteg) {
-    s += `<line x1="${V}" y1="${py(y)}" x2="${H}" y2="${py(y)}" stroke="#e4def3"/>`;
-    s += `<text x="${V - 5}" y="${py(y) + 4}" font-size="11" text-anchor="end" fill="#555">${y}</text>`;
+  for (let x = 0; x <= g.xMaks; x++) {
+    s += `<line x1="${px(x)}" y1="${T}" x2="${px(x)}" y2="${B}" stroke="#d9d2ec"/>`;
+    s += `<text x="${px(x)}" y="${B + 16}" font-size="12" text-anchor="middle" fill="#555">${x}</text>`;
   }
-  s += `<line x1="${V}" y1="${B}" x2="${H}" y2="${B}" stroke="#555" stroke-width="1.5"/>`;
-  s += `<line x1="${V}" y1="${B}" x2="${V}" y2="${T}" stroke="#555" stroke-width="1.5"/>`;
-  const xSlutt = a < 0 ? Math.min(xMaks, -b / a) : Math.min(xMaks, (yMaks - b) / a);
-  s += `<line x1="${px(0)}" y1="${py(b)}" x2="${px(xSlutt)}" y2="${py(a * xSlutt + b)}" stroke="#7c5cd6" stroke-width="3"/>`;
-  s += `<text x="${(V + H) / 2}" y="${B + 32}" font-size="12" text-anchor="middle" fill="#2b2340">${xTekst}</text>`;
-  s += `<text x="12" y="${(T + B) / 2}" font-size="12" text-anchor="middle" fill="#2b2340" transform="rotate(-90 12 ${(T + B) / 2})">${yTekst}</text>`;
+  s += `<line x1="${V}" y1="${B}" x2="${H}" y2="${B}" stroke="#2b2340" stroke-width="2"/>`;
+  s += `<line x1="${V}" y1="${B}" x2="${V}" y2="${T}" stroke="#2b2340" stroke-width="2"/>`;
+  const xSlutt = Math.min(g.xMaks, (g.yMaks - g.b) / g.a);
+  s += `<line x1="${px(0)}" y1="${py(g.b)}" x2="${px(xSlutt)}" y2="${py(g.a * xSlutt + g.b)}" stroke="#7c5cd6" stroke-width="3"/>`;
+  if (hjelp) {
+    const hx = px(hjelp.x), hy = py(hjelp.y);
+    s += `<line x1="${hx}" y1="${B}" x2="${hx}" y2="${hy}" stroke="#f08c00" stroke-width="3" stroke-dasharray="6 5"/>`;
+    s += `<line x1="${V}" y1="${hy}" x2="${hx}" y2="${hy}" stroke="#f08c00" stroke-width="3" stroke-dasharray="6 5"/>`;
+    s += `<circle cx="${hx}" cy="${hy}" r="8" fill="none" stroke="#f08c00" stroke-width="3"/>`;
+    s += `<text x="${V + 4}" y="${hy - 6}" font-size="14" fill="#f08c00" font-weight="bold">${n(hjelp.y)}</text>`;
+  }
+  s += `<text x="${(V + H) / 2}" y="${B + 34}" font-size="13" text-anchor="middle" fill="#2b2340">${g.xTekst}</text>`;
+  s += `<text x="13" y="${(T + B) / 2}" font-size="13" text-anchor="middle" fill="#2b2340" transform="rotate(-90 13 ${(T + B) / 2})">${g.yTekst}</text>`;
   return s + `</svg>`;
 }
 
-const PROSENTVALG = ["0,25", "1,25", "0,75", "1,025"];
-
-const temaer = [
-  // ===================== PROSENT =====================
-  {
-    id: "prosent", navn: "Prosent: av, øker, minker", ikon: "🏷️",
-    regel: `<b>Prosent → desimaltall:</b> del på 100 (kommaet <b>2</b> plasser til venstre).<br>
-            12 % = <b>0,12</b> &nbsp; 5 % = <b>0,05</b> &nbsp; 50 % = <b>0,5</b> &nbsp; <span class="rod">(12 % er IKKE 0,012)</span><br><br>
-            <b>Tre ulike ting – se på ordet!</b><br>
-            «25 % <b>av</b> 400» → 0,25 · 400<br>
-            «<b>øker</b> med 25 %» → 1,25 · 400<br>
-            «<b>minker</b> med 25 %» → 0,75 · 400`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Prosent til desimaltall",
-        tekst: "Skriv som desimaltall. Del på 100: flytt kommaet <b>to</b> plasser til venstre.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 12 % =", svar: 0.12 },
-          { type: "tall", tekst: "b) 5 % =", svar: 0.05 },
-          { type: "tall", tekst: "c) 40 % =", svar: 0.4 },
-          { type: "tall", tekst: "d) 3,5 % =", svar: 0.035 }],
-        hint: ["12 % betyr 12 hundredeler: 12 ÷ 100.", "12 → 1,2 → 0,12 (to hopp med kommaet).", "5 % → 0,05. Husk nullen! 5 ÷ 100 = 0,05.", "3,5 % → 0,35 → 0,035"],
-        losning: "12 % = 0,12<br>5 % = 0,05<br>40 % = 0,4<br>3,5 % = 0,035", svarsetning: "" },
-      { nivaa: 1, tittel: "Av, øker eller minker?",
-        tekst: "Hvilket tall skal du gange med? Les ordet nøye.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Finn 25 % <b>av</b> 400 kr", alternativer: PROSENTVALG, riktig: 0 },
-          { type: "valg", tekst: "b) 400 kr <b>øker</b> med 25 %", alternativer: PROSENTVALG, riktig: 1 },
-          { type: "valg", tekst: "c) 400 kr <b>settes ned</b> med 25 %", alternativer: PROSENTVALG, riktig: 2 }],
-        hint: ["«av» = bare en del. 25 % = 0,25.", "«øker» = 100 % + 25 % = 125 % = 1,25.", "«ned» = 100 % − 25 % = 75 % = 0,75.", "1,025 er feil i alle tre! Det er 2,5 % økning."],
-        losning: "25 % av 400 → 0,25 · 400 = 100 kr<br>Øker 25 % → 1,25 · 400 = 500 kr<br>Ned 25 % → 0,75 · 400 = 300 kr", svarsetning: "" },
-      { nivaa: 1, tittel: "Finn prosenten av",
-        tekst: "Regn ut uten kalkulator. Tips: 10 % er lett – flytt kommaet én plass.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 10 % av 600 kr", svar: 60, enhet: "kr" },
-          { type: "tall", tekst: "b) 25 % av 400 kr", svar: 100, enhet: "kr" },
-          { type: "tall", tekst: "c) 20 % av 350 kr", svar: 70, enhet: "kr" }],
-        hint: ["10 % av 600 = 600 ÷ 10 = 60.", "25 % er en fjerdedel: 400 ÷ 4.", "20 % = 2 · 10 %. 10 % av 350 = 35. 2 · 35 = ?"],
-        losning: "10 % av 600 = 60 kr<br>25 % av 400 = 0,25 · 400 = 100 kr<br>20 % av 350 = 2 · 35 = 70 kr", svarsetning: "20 % av 350 kr er 70 kr." },
-      { nivaa: 2, tittel: "Hvor mange prosent?",
-        tekst: "<b>Del ÷ hele · 100</b>",
-        sporsmal: [
-          { type: "tall", tekst: "a) 12 av 24 elever har hund. Hvor mange prosent?", svar: 50, enhet: "%" },
-          { type: "tall", tekst: "b) 9 av 36 elever sykler. Hvor mange prosent?", svar: 25, enhet: "%" },
-          { type: "tall", tekst: "c) 120 av 150 elever vil på tur (kalkulator). Hvor mange prosent?", svar: 80, enhet: "%" }],
-        hint: ["12 ÷ 24 = 0,5. 0,5 · 100 = ?", "9 ÷ 36 = 1 ÷ 4 = 0,25.", "120 ÷ 150 = 0,8."],
-        losning: "12 ÷ 24 · 100 = 50 %<br>9 ÷ 36 · 100 = 25 %<br>120 ÷ 150 · 100 = 80 %", svarsetning: "80 % av elevene vil på tur." },
-      { nivaa: 2, tittel: "Prosent eller prosentpoeng?",
-        tekst: "Renten i banken går opp fra <b>3 %</b> til <b>5 %</b>.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange prosentpoeng har renten økt?", svar: 2, enhet: "prosentpoeng" },
-          { type: "valg", tekst: "b) Hvilken setning er riktig?", alternativer: ["Renten har økt med 2 %", "Renten har økt med 2 prosentpoeng", "Renten har økt med 5 %"], riktig: 1 }],
-        hint: ["Prosentpoeng = forskjellen mellom to prosenttall: 5 − 3.", "Når du trekker to prosenttall fra hverandre, heter svaret <b>prosentpoeng</b>."],
-        losning: "5 % − 3 % = 2 prosentpoeng", svarsetning: "Renten har økt med 2 prosentpoeng." },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 1",
-        tekst: "Prisen for en vare A øker fra 120 kroner til 180 kroner.<br>Prisen for en vare B øker fra 16 kroner til 26 kroner.<br><b>Hvilken pris øker prosentvis mest?</b> Husk å begrunne svaret ditt.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange prosent øker vare A?", svar: 50, enhet: "%" },
-          { type: "tall", tekst: "b) Hvor mange prosent øker vare B?", svar: 62.5, enhet: "%" },
-          { type: "valg", tekst: "c) Hvilken øker prosentvis mest?", alternativer: ["Vare A", "Vare B", "Like mye"], riktig: 1 }],
-        hint: ["Vare A: endring = 180 − 120 = 60. Prosent = 60 ÷ 120.", "60 ÷ 120 = en halv = 50 %.", "Vare B: endring = 26 − 16 = 10. Prosent = 10 ÷ 16.", "Halvparten av 16 er 8. 10 er <b>mer</b> enn 8 → mer enn 50 %. (Nøyaktig: 62,5 %)"],
-        losning: "A: (180 − 120) ÷ 120 = 60 ÷ 120 = 0,5 = 50 %<br>B: (26 − 16) ÷ 16 = 10 ÷ 16 = 0,625 = 62,5 %",
-        svarsetning: "Prisen på vare B øker prosentvis mest, fordi den øker med 62,5 % og vare A bare med 50 %." }
-    ]
-  },
-  // ===================== VEKSTFAKTOR =====================
-  {
-    id: "vekstfaktor", navn: "Vekstfaktor og renter", ikon: "📈",
-    regel: `<b>Øker</b> med p % → 1 + p/100 &nbsp; (22 % opp → <b>1,22</b>)<br>
-            <b>Minker</b> med p % → 1 − p/100 &nbsp; (10 % ned → <b>0,90</b>)<br>
-            <b>Ny verdi = gammel verdi · vekstfaktor</b><br>
-            <b>Flere år på rad:</b> 5000 · 1,08<sup>3</sup> → 5000 er start, 1,08 er 8 % økning, 3 er antall år.`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Finn vekstfaktoren",
-        tekst: "Velg riktig vekstfaktor.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Øker med 22 %", alternativer: ["0,22", "1,022", "1,22", "0,78"], riktig: 2 },
-          { type: "valg", tekst: "b) Minker med 30 %", alternativer: ["1,30", "0,70", "0,30", "1,030"], riktig: 1 },
-          { type: "valg", tekst: "c) Minker med 10 %", alternativer: ["1,010", "0,10", "1,10", "0,90"], riktig: 3 },
-          { type: "valg", tekst: "d) Øker med 5 %", alternativer: ["1,5", "1,05", "0,95", "1,005"], riktig: 1 }],
-        hint: ["Start alltid med 1 (= 100 %).", "Øker 22 %: 1 + 0,22 = 1,22.", "Minker 10 %: 1 − 0,10 = 0,90.", "5 % = 0,05 → 1 + 0,05 = 1,05 (ikke 1,5!)."],
-        losning: "22 % opp → 1,22<br>30 % ned → 0,70<br>10 % ned → 0,90<br>5 % opp → 1,05", svarsetning: "" },
-      { nivaa: 1, tittel: "Ny pris",
-        tekst: "En sykkel koster 500 kr. Prisen øker med 20 %.",
-        sporsmal: [{ type: "tall", tekst: "Hva er den nye prisen?", svar: 600, enhet: "kr" }],
-        hint: ["Vekstfaktor: 1,20.", "500 · 1,20 = ?", "500 · 1 = 500 og 500 · 0,2 = 100. Legg sammen."],
-        losning: "500 · 1,20 = 600", svarsetning: "Den nye prisen er 600 kr." },
-      { nivaa: 2, tittel: "Salg",
-        tekst: "En jakke koster 800 kr. Den settes ned med 25 %.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Hva er vekstfaktoren?", alternativer: ["1,25", "0,25", "0,75", "1,025"], riktig: 2 },
-          { type: "tall", tekst: "b) Hva er den nye prisen?", svar: 600, enhet: "kr" }],
-        hint: ["Ned 25 % → 1 − 0,25 = 0,75.", "800 · 0,75 = ?", "Tips: 25 % av 800 er 200. 800 − 200 = ?"],
-        losning: "800 · 0,75 = 600", svarsetning: "Jakken koster 600 kr etter salget." },
-      { nivaa: 2, tittel: "Opp og ned – blir det likt?",
-        tekst: "Et par bukser koster 200 kr. Prisen øker med 50 %, og etterpå settes den ned med 50 %. Sara mener buksene koster 200 kr igjen.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Pris etter at den øker med 50 %", svar: 300, enhet: "kr" },
-          { type: "tall", tekst: "b) Pris etter at den så settes ned med 50 %", svar: 150, enhet: "kr" },
-          { type: "valg", tekst: "c) Har Sara rett?", alternativer: ["Ja", "Nei"], riktig: 1 }],
-        hint: ["200 · 1,5 = 300.", "Nå er det 300 kr som settes ned: 300 · 0,5.", "Nedgangen regnes av et <b>større</b> tall enn økningen. Derfor blir det ikke likt."],
-        losning: "200 · 1,5 = 300 kr<br>300 · 0,5 = 150 kr<br>Eller: 1,5 · 0,5 = 0,75 → prisen er 25 % lavere enn før.",
-        svarsetning: "Sara har ikke rett. Buksene koster 150 kr, fordi de 50 % i nedgangen regnes av 300 kr, ikke av 200 kr." },
-      { nivaa: 2, tittel: "Hva betyr tallene?",
-        tekst: "En by har 8000 innbyggere. Vi regner ut folketallet med <b>8000 · 1,04<sup>5</sup></b>.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Hva forteller 1,04?", alternativer: ["Folketallet øker med 1,04 % per år", "Folketallet øker med 4 % per år", "Folketallet øker med 40 % per år"], riktig: 1 },
-          { type: "valg", tekst: "b) Hva forteller 5?", alternativer: ["Folketallet øker med 5 %", "Det går 5 år", "Det kommer 5 nye innbyggere"], riktig: 1 }],
-        hint: ["1,04 = 1 + 0,04. 0,04 = 4 %.", "Eksponenten (det lille tallet oppe) forteller hvor mange ganger vi ganger med 1,04 – altså antall år."],
-        losning: "1,04 er vekstfaktoren: 4 % økning hvert år. 5 er antall år.",
-        svarsetning: "1,04 betyr at folketallet øker med 4 % hvert år, og 5 betyr at det går 5 år." },
-      { nivaa: 2, tittel: "Renter flere år (kalkulator)",
-        tekst: "Du setter 10 000 kr i banken med 5 % rente per år. Pengene står i 3 år.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Hvilket regnestykke er riktig?", alternativer: ["10 000 · 1,05 · 3", "10 000 · 1,05<sup>3</sup>", "10 000 · 1,15"], riktig: 1 },
-          { type: "tall", tekst: "b) Hvor mye har du etter 3 år? (Rund av til hele kroner)", svar: 10000 * Math.pow(1.05, 3), enhet: "kr", toleranse: 1 },
-          { type: "valg", tekst: "c) Har pengene økt med 15 %?", alternativer: ["Ja, 3 · 5 % = 15 %", "Nei, de har økt litt mer enn 15 %"], riktig: 1 }],
-        hint: ["Hvert år ganger du med 1,05. Tre år → 1,05 · 1,05 · 1,05 = 1,05<sup>3</sup>.", "Kalkulator: 10000 × 1,05 ^ 3", "1,05<sup>3</sup> ≈ 1,158 → 15,8 % økning, ikke 15 %. Renten regnes også av rentene."],
-        losning: "10 000 · 1,05<sup>3</sup> = 11 576,25 ≈ 11 576 kr<br>1,05<sup>3</sup> ≈ 1,158 → økt med ca. 15,8 %",
-        svarsetning: "Etter 3 år har jeg 11 576 kr. Det er mer enn 15 % økning, fordi jeg også får rente på rentene." },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 2, oppgave 3 (kalkulator)",
-        tekst: "Prisen for en vare ble satt opp med 10 % i juni og med 20 % i august. I oktober ble prisen satt ned med 30 %.<br><b>Vil varen nå koste mer, mindre eller like mye som før?</b> Husk å begrunne svaret.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Samlet vekstfaktor (gang de tre sammen)", svar: 1.1 * 1.2 * 0.7, toleranse: 0.0005 },
-          { type: "valg", tekst: "b) Koster varen nå …", alternativer: ["mer enn før", "mindre enn før", "like mye som før"], riktig: 1 }],
-        hint: ["Opp 10 % → 1,10. Opp 20 % → 1,20. Ned 30 % → 0,70.", "1,10 · 1,20 · 0,70 = ? (kalkulator)", "Svaret er mindre enn 1 → prisen har gått <b>ned</b>.", "Prøv med 100 kr: 100 · 0,924 = 92,40 kr."],
-        losning: "1,10 · 1,20 · 0,70 = 0,924<br>0,924 er mindre enn 1. Prisen er 7,6 % lavere enn før.",
-        svarsetning: "Varen koster nå mindre enn før, fordi den samlede vekstfaktoren er 0,924, som er mindre enn 1." }
-    ]
-  },
-  // ===================== FUNKSJONER =====================
-  {
-    id: "funksjoner", navn: "Lineære funksjoner", ikon: "📊",
-    regel: `<b>f(x) = ax + b</b><br>
-            <b>a = stigningstall</b> (tallet foran x): hvor mye det øker for hver ekstra x.<br>
-            <b>b = konstantledd</b> (tallet alene): startverdien / fast pris.<br>
-            <b>Finn f(4):</b> sett inn 4 for x. Graf: gå bort til 4, opp til linjen, så bort til y-aksen.<br>
-            <b>Løs f(x) = 230:</b> finn x. Graf: start på 230 på y-aksen, bort til linjen, ned.<br>
-            <b>Definisjonsområde:</b> hvilke x-verdier som gir mening (f.eks. 0 ≤ x ≤ 10).<br>
-            <b>Svarsetning:</b> skriv hva tallet betyr, med enhet!`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Sykkelutleie – hva betyr tallene?",
-        tekst: "Prisen for å leie en el-sykkel er <b>f(x) = 30x + 50</b>.<br>x er antall timer. f(x) er samlet pris i kroner.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hva er stigningstallet?", svar: 30 },
-          { type: "tall", tekst: "b) Hva er konstantleddet?", svar: 50 },
-          { type: "valg", tekst: "c) Hva forteller 50?", alternativer: ["Det koster 50 kr per time", "Du betaler 50 kr i fast pris, uansett hvor lenge du sykler", "Du kan sykle i 50 timer"], riktig: 1 },
-          { type: "valg", tekst: "d) Hva forteller 30?", alternativer: ["Prisen øker med 30 kr for hver ekstra time", "Det koster 30 kr i fast pris", "Du sykler 30 km"], riktig: 0 }],
-        hint: ["Stigningstallet står foran x.", "Konstantleddet står alene, uten x.", "Det som står alene betaler du uansett – det er startprisen.", "Tallet foran x ganges med antall timer → pris per time."],
-        losning: "Stigningstall 30: 30 kr per time.<br>Konstantledd 50: fast pris 50 kr.",
-        svarsetning: "50 betyr at det koster 50 kr i fast pris. 30 betyr at prisen øker med 30 kr for hver time." },
-      { nivaa: 2, tittel: "Sykkelutleie – bruk grafen",
-        tekst: "Grafen viser <b>f(x) = 30x + 50</b>. x er timer, f(x) er pris i kroner." + linjeGraf(30, 50, 10, 350, 50, "Antall timer", "Pris (kr)"),
-        sporsmal: [
-          { type: "tall", tekst: "a) Finn f(4) ved hjelp av grafen.", svar: 170, enhet: "kr" },
-          { type: "valg", tekst: "b) Hvilken setning er best om svaret i a)?", alternativer: ["170", "f(4) = 170", "Det koster 170 kr å leie sykkelen i 4 timer", "Han sykler 170 km på 4 timer"], riktig: 2 },
-          { type: "tall", tekst: "c) Finn f(10) ved regning.", svar: 350, enhet: "kr" },
-          { type: "tall", tekst: "d) Løs f(x) = 230 ved hjelp av grafen. x =", svar: 6, enhet: "timer" },
-          { type: "valg", tekst: "e) Hvilken setning er best om svaret i d)?", alternativer: ["x = 6", "Hvis du betaler 230 kr, har du leid sykkelen i 6 timer", "Det koster 6 kr"], riktig: 1 }],
-        hint: ["a) Gå bort til 4 på x-aksen, rett opp til linjen, så bort til y-aksen.", "Sjekk med regning: 30 · 4 + 50 = 120 + 50.", "c) 30 · 10 + 50 = 300 + 50.", "d) Start på 230 på y-aksen, gå bort til linjen, så rett ned.", "En god setning har <b>tall + enhet + hva det betyr</b>."],
-        losning: "f(4) = 30 · 4 + 50 = 170<br>f(10) = 30 · 10 + 50 = 350<br>f(x) = 230 → x = 6 (sjekk: 30 · 6 + 50 = 230)",
-        svarsetning: "Det koster 170 kr å leie sykkelen i 4 timer. Betaler du 230 kr, har du leid den i 6 timer." },
-      { nivaa: 2, tittel: "Løs ved regning",
-        tekst: "Samme funksjon: <b>f(x) = 30x + 50</b>.<br>Løs f(x) = 290 ved regning:<br>30x + 50 = 290",
-        sporsmal: [
-          { type: "tall", tekst: "a) Trekk fra 50 på begge sider: 30x =", svar: 240 },
-          { type: "tall", tekst: "b) Del på 30: x =", svar: 8, enhet: "timer" }],
-        hint: ["290 − 50 = 240.", "240 ÷ 30 = 24 ÷ 3."],
-        losning: "30x + 50 = 290<br>30x = 240<br>x = 8", svarsetning: "Betaler du 290 kr, har du leid sykkelen i 8 timer." },
-      { nivaa: 2, tittel: "Fra tekst til funksjon",
-        tekst: "Et basseng har 200 liter vann. Det fylles på med 50 liter hvert minutt.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Hvilket funksjonsuttrykk passer? (x = minutter)", alternativer: ["f(x) = 200x + 50", "f(x) = 50x + 200", "f(x) = 250x"], riktig: 1 },
-          { type: "tall", tekst: "b) Fyll ut tabellen: f(1) =", svar: 250, enhet: "liter" },
-          { type: "tall", tekst: "c) f(2) =", svar: 300, enhet: "liter" },
-          { type: "tall", tekst: "d) f(6) =", svar: 500, enhet: "liter" }],
-        hint: ["Det som skjer <b>hvert minutt</b> står foran x. Det som er der fra start står alene.", "f(1) = 50 · 1 + 200", "f(6) = 50 · 6 + 200 = 300 + 200"],
-        losning: "f(x) = 50x + 200<br>f(1) = 250, f(2) = 300, f(6) = 500", svarsetning: "Etter 6 minutter er det 500 liter vann i bassenget." },
-      { nivaa: 3, tittel: "Fra tabell til funksjon",
-        tekst: `Et treningssenter har innmeldingsavgift og en fast pris per måned.
-          <table class="data"><tr><th>x (måneder)</th><td>1</td><td>2</td><td>4</td></tr><tr><th>f(x) (kr totalt)</th><td>650</td><td>950</td><td>1550</td></tr></table>`,
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mye koster det per måned?", svar: 300, enhet: "kr" },
-          { type: "tall", tekst: "b) Hvor stor er innmeldingsavgiften (fastbeløpet)?", svar: 350, enhet: "kr" },
-          { type: "valg", tekst: "c) Hvilket funksjonsuttrykk passer?", alternativer: ["f(x) = 350x + 300", "f(x) = 300x + 350", "f(x) = 650x"], riktig: 1 },
-          { type: "tall", tekst: "d) Løs f(x) = 2150. Hvor mange måneder?", svar: 6, enhet: "måneder" }],
-        hint: ["Fra 1 til 2 måneder øker prisen fra 650 til 950. Forskjellen er prisen per måned.", "Fastbeløp: 650 − 300 = ? (trekk fra én måned)", "f(x) = (per måned) · x + (fast)", "300x + 350 = 2150 → 300x = 1800 → x = ?"],
-        losning: "Per måned: 950 − 650 = 300 kr<br>Fast: 650 − 300 = 350 kr<br>f(x) = 300x + 350<br>300x + 350 = 2150 → 300x = 1800 → x = 6",
-        svarsetning: "Det koster 300 kr per måned og 350 kr i innmelding. Betaler du 2150 kr til sammen, har du trent i 6 måneder." },
-      { nivaa: 3, tittel: "Vanntanken – synkende linje",
-        tekst: "En tank har 4000 liter vann. En pumpe tar ut 250 liter vann hvert minutt." + linjeGraf(-250, 4000, 16, 4000, 500, "Minutter", "Liter i tanken"),
-        sporsmal: [
-          { type: "valg", tekst: "a) Hvilket funksjonsuttrykk passer?", alternativer: ["f(x) = 250x + 4000", "f(x) = −250x + 4000", "f(x) = 4000x − 250"], riktig: 1 },
-          { type: "tall", tekst: "b) Hvor mye vann er det igjen etter 6 minutter?", svar: 2500, enhet: "liter" },
-          { type: "tall", tekst: "c) Løs f(x) = 0. Når er tanken tom?", svar: 16, enhet: "minutter" },
-          { type: "tall", tekst: "d) Hva er stigningstallet?", svar: -250 },
-          { type: "valg", tekst: "e) Hva er definisjonsområdet?", alternativer: ["0 ≤ x ≤ 16", "0 ≤ x ≤ 4000", "x kan være alle tall"], riktig: 0 }],
-        hint: ["Vannet <b>minker</b> → stigningstallet er negativt.", "f(6) = −250 · 6 + 4000 = −1500 + 4000", "Tanken er tom når 250 · x = 4000. 4000 ÷ 250 = 16.", "Definisjonsområdet er x-verdiene som gir mening: fra start (0) til tanken er tom."],
-        losning: "f(x) = −250x + 4000<br>f(6) = 2500 liter<br>Tom: 4000 ÷ 250 = 16 minutter<br>Stigningstall: −250<br>Definisjonsområde: 0 ≤ x ≤ 16",
-        svarsetning: "Etter 6 minutter er det 2500 liter igjen. Tanken er tom etter 16 minutter, så definisjonsområdet er 0 ≤ x ≤ 16." }
-    ]
-  },
-  // ===================== MÅLEENHETER =====================
-  {
-    id: "enheter", navn: "Måleenheter", ikon: "📏",
-    regel: `<b>k · h · da · [m / g / L] · d · c · m</b><br>
-            Hvert steg er <b>· 10</b>. Til mindre enhet: gang. Til større enhet: del.<br>
-            1 km = 1000 m &nbsp; 1 m = 100 cm &nbsp; 1 L = 100 cl = 1000 ml &nbsp; <b>1 L = 1 dm³</b><br>
-            <b>Volum av boks:</b> V = lengde · bredde · høyde (<b>gange</b>, ikke pluss!)<br>
-            <b>Fart:</b> km/h = km ÷ timer. &nbsp; m/s → km/h: <b>gang med 3,6</b><br>
-            <b>Strøm:</b> W → kW (del på 1000) · timer = kWh · pris per kWh<br>
-            <b>Gå veien om 1:</b> finn først hva <b>én</b> koster/trenger.`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Gjør om",
-        tekst: "Gjør om til enheten bak streken.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 4500 m =", svar: 4.5, enhet: "km" },
-          { type: "tall", tekst: "b) 60 cl =", svar: 600, enhet: "ml" },
-          { type: "tall", tekst: "c) 2,3 m =", svar: 230, enhet: "cm" },
-          { type: "tall", tekst: "d) 1500 g =", svar: 1.5, enhet: "kg" },
-          { type: "tall", tekst: "e) 3,5 L =", svar: 3.5, enhet: "dm³" }],
-        hint: ["m → km: 3 steg til større enhet → del på 1000.", "cl → ml: 1 steg til mindre enhet → gang med 10.", "m → cm: 2 steg → gang med 100.", "g → kg: del på 1000.", "1 L er nøyaktig 1 dm³."],
-        losning: "4500 m = 4,5 km<br>60 cl = 600 ml<br>2,3 m = 230 cm<br>1500 g = 1,5 kg<br>3,5 L = 3,5 dm³", svarsetning: "" },
-      { nivaa: 1, tittel: "Tid",
-        tekst: "1 time = 60 minutter.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 2 timer og 15 minutter =", svar: 135, enhet: "minutter" },
-          { type: "tall", tekst: "b) 90 minutter =", svar: 1.5, enhet: "timer" },
-          { type: "tall", tekst: "c) 30 minutter =", svar: 0.5, enhet: "timer" }],
-        hint: ["2 timer = 120 min. 120 + 15 = ?", "90 min = 60 + 30 = 1 time og en halv.", "En halv time = 0,5."],
-        losning: "2 t 15 min = 135 min<br>90 min = 1,5 t<br>30 min = 0,5 t", svarsetning: "" },
-      { nivaa: 2, tittel: "Gå veien om 1",
-        tekst: "Finn først hva <b>én</b> trenger eller koster.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 800 g kjøttdeig holder til 4 personer. Hvor mye trenger 1 person?", svar: 200, enhet: "g" },
-          { type: "tall", tekst: "b) Hvor mye trenger 6 personer?", svar: 1200, enhet: "g" },
-          { type: "tall", tekst: "c) 250 g druer koster 10 kr. Hva koster 1 kg?", svar: 40, enhet: "kr" },
-          { type: "tall", tekst: "d) Hva koster 3 kg druer?", svar: 120, enhet: "kr" }],
-        hint: ["800 ÷ 4 = 200 g per person.", "200 · 6 = ?", "1 kg = 1000 g = 4 · 250 g. Så 1 kg koster 4 · 10 kr.", "3 · 40 = ?"],
-        losning: "800 ÷ 4 = 200 g → 6 · 200 = 1200 g<br>1 kg = 4 · 250 g → 4 · 10 = 40 kr → 3 kg = 120 kr",
-        svarsetning: "6 personer trenger 1200 g kjøttdeig. 3 kg druer koster 120 kr." },
-      { nivaa: 2, tittel: "Volum av en boks",
-        tekst: "En boks er 5 dm lang, 2 dm bred og 3 dm høy.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Volum =", svar: 30, enhet: "dm³" },
-          { type: "tall", tekst: "b) Hvor mange liter er det?", svar: 30, enhet: "L" }],
-        hint: ["V = lengde · bredde · høyde. <b>Gange</b>, ikke pluss!", "5 · 2 · 3 = 10 · 3", "1 dm³ = 1 L."],
-        losning: "V = 5 · 2 · 3 = 30 dm³ = 30 L", svarsetning: "Boksen har et volum på 30 liter." },
-      { nivaa: 2, tittel: "Fart",
-        tekst: "Fart = strekning ÷ tid.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Du sykler 6 km på 30 minutter. Farten er", svar: 12, enhet: "km/h" },
-          { type: "tall", tekst: "b) 5 m/s = ? km/h (gang med 3,6)", svar: 18, enhet: "km/h" },
-          { type: "valg", tekst: "c) Ola sykler 20 km/h. Per sykler 5 m/s. Hvem sykler fortest?", alternativer: ["Ola", "Per", "Like fort"], riktig: 0 }],
-        hint: ["30 minutter = 0,5 time. 6 ÷ 0,5 = 12. (Eller: på en hel time rekker du dobbelt så langt.)", "5 · 3,6 = 18.", "Gjør om til samme enhet: Per = 18 km/h. Ola = 20 km/h."],
-        losning: "6 km ÷ 0,5 t = 12 km/h<br>5 m/s · 3,6 = 18 km/h<br>20 km/h > 18 km/h",
-        svarsetning: "Ola sykler fortest, fordi 5 m/s er 18 km/h, og det er mindre enn 20 km/h." },
-      { nivaa: 3, tittel: "Strømpris (kalkulator)",
-        tekst: "En panelovn på <b>1000 W</b> står på i <b>4 timer</b> hver dag i <b>30 dager</b>. Strømmen koster <b>1,20 kr per kWh</b>.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 1000 W = ? kW", svar: 1, enhet: "kW" },
-          { type: "tall", tekst: "b) Hvor mange timer står ovnen på til sammen?", svar: 120, enhet: "timer" },
-          { type: "tall", tekst: "c) Hvor mange kWh bruker ovnen?", svar: 120, enhet: "kWh" },
-          { type: "tall", tekst: "d) Hva koster strømmen?", svar: 144, enhet: "kr" }],
-        hint: ["1000 W = 1 kW (del på 1000).", "4 timer · 30 dager = 120 timer.", "kW · timer = kWh → 1 · 120.", "120 kWh · 1,20 kr = ?"],
-        losning: "1000 W = 1 kW<br>4 · 30 = 120 timer<br>1 kW · 120 t = 120 kWh<br>120 · 1,20 = 144 kr",
-        svarsetning: "Strømmen til ovnen koster 144 kr på 30 dager." },
-      { nivaa: 3, tittel: "Lagringsplass (enheter og prosent)",
-        tekst: "En sky-konto har 20 GB gratis plass. Du har brukt 75 % av plassen. 1 GB = 1000 MB.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange GB har du brukt?", svar: 15, enhet: "GB" },
-          { type: "tall", tekst: "b) Hvor mange GB er ledig?", svar: 5, enhet: "GB" },
-          { type: "tall", tekst: "c) Hvor mange MB er ledig?", svar: 5000, enhet: "MB" }],
-        hint: ["75 % av 20 = 0,75 · 20.", "20 − 15 = ?", "5 GB · 1000 = ? MB"],
-        losning: "0,75 · 20 = 15 GB brukt<br>20 − 15 = 5 GB ledig = 5000 MB", svarsetning: "Jeg kan lagre 5000 MB til før kontoen er full." }
-    ]
-  },
-  // ===================== REGNEREKKEFØLGE =====================
-  {
-    id: "regning", navn: "Regnerekkefølge og negative tall", ikon: "➖",
-    regel: `<b>Rekkefølge:</b> 1) Parenteser &nbsp; 2) Potenser &nbsp; 3) Gange og dele &nbsp; 4) Pluss og minus<br>
-            <b>Negative tall:</b> tenk tallinje. −8 − 3 → gå 3 til venstre → −11<br>
-            <b>(−3)² = (−3) · (−3) = 9</b> &nbsp; (minus · minus = pluss)<br>
-            Skriv <b>én linje per steg</b>.`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Negative tall",
-        tekst: "Tenk deg en tallinje (eller et termometer).",
-        sporsmal: [
-          { type: "tall", tekst: "a) −6 − 4 =", svar: -10 },
-          { type: "tall", tekst: "b) −5 + 8 =", svar: 3 },
-          { type: "tall", tekst: "c) 3 − 9 =", svar: -6 },
-          { type: "tall", tekst: "d) −7 − 2 − 4 + 3 =", svar: -10 }],
-        hint: ["Det er −6 grader og det blir 4 grader kaldere.", "Det er −5 grader og det blir 8 grader varmere.", "d) Ta alle minusene først: −7 − 2 − 4 = −13. Så + 3."],
-        losning: "−6 − 4 = −10<br>−5 + 8 = 3<br>3 − 9 = −6<br>−7 − 2 − 4 + 3 = −13 + 3 = −10", svarsetning: "" },
-      { nivaa: 1, tittel: "Gange før pluss",
-        tekst: "Gange og dele kommer <b>før</b> pluss og minus.",
-        sporsmal: [
-          { type: "tall", tekst: "a) 2 + 3 · 4 =", svar: 14 },
-          { type: "tall", tekst: "b) 20 − 12 : 4 =", svar: 17 },
-          { type: "tall", tekst: "c) 18 : 3 − 4 · 2 =", svar: -2 }],
-        hint: ["3 · 4 = 12 først. Så 2 + 12.", "12 : 4 = 3 først. Så 20 − 3.", "18 : 3 = 6 og 4 · 2 = 8. Så 6 − 8."],
-        losning: "2 + 12 = 14<br>20 − 3 = 17<br>6 − 8 = −2", svarsetning: "" },
-      { nivaa: 2, tittel: "Potenser og parenteser",
-        tekst: "Husk: x² = x · x.",
-        sporsmal: [
-          { type: "tall", tekst: "a) (−3)² =", svar: 9 },
-          { type: "tall", tekst: "b) 4² + (−3)² =", svar: 25 },
-          { type: "tall", tekst: "c) 3 · (2 + 1)² =", svar: 27 },
-          { type: "tall", tekst: "d) (−5)² − 2³ =", svar: 17 }],
-        hint: ["(−3) · (−3): minus · minus = pluss → 9.", "16 + 9", "Parentes først: (3)² = 9. Så 3 · 9.", "(−5)² = 25. 2³ = 2 · 2 · 2 = 8. 25 − 8."],
-        losning: "(−3)² = 9<br>16 + 9 = 25<br>3 · 3² = 3 · 9 = 27<br>25 − 8 = 17", svarsetning: "" },
-      { nivaa: 3, tittel: "Som på prøven – steg for steg",
-        tekst: "Regn ut: <b>2(4 + 1)² − (3 − 2 · 4) + 2³</b>",
-        sporsmal: [
-          { type: "tall", tekst: "a) (4 + 1)² =", svar: 25 },
-          { type: "tall", tekst: "b) 2 · 25 =", svar: 50 },
-          { type: "tall", tekst: "c) (3 − 2 · 4) =", svar: -5 },
-          { type: "tall", tekst: "d) 2³ =", svar: 8 },
-          { type: "tall", tekst: "e) Svar: 50 − (−5) + 8 =", svar: 63 }],
-        hint: ["Parentes: 4 + 1 = 5. 5² = 25.", "Inni den andre parentesen: gange først. 2 · 4 = 8. 3 − 8 = −5.", "Minus minus blir pluss: 50 − (−5) = 50 + 5."],
-        losning: "2 · 5² − (3 − 8) + 8<br>= 2 · 25 − (−5) + 8<br>= 50 + 5 + 8 = 63", svarsetning: "" }
-    ]
-  },
-  // ===================== POTENSER OG RØTTER =====================
-  {
-    id: "potenser", navn: "Potenser og kvadratrøtter", ikon: "²",
-    regel: `2³ = 2 · 2 · 2 = 8 &nbsp; 10⁰ = 1 (alt opphøyd i 0 er 1)<br>
-            <b>Gange:</b> 2³ · 2⁴ = 2<sup>3+4</sup> = 2⁷ &nbsp; <b>Dele:</b> a⁸ / a⁵ = a<sup>8−5</sup> = a³<br>
-            <span class="rod">Pluss har ingen regel!</span> 2³ + 2³ = 8 + 8 = 16 (ikke 2⁶)<br>
-            <b>√9 = 3</b> fordi 3 · 3 = 9. &nbsp; <b>∛8 = 2</b> fordi 2 · 2 · 2 = 8`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Regn ut",
-        tekst: "",
-        sporsmal: [
-          { type: "tall", tekst: "a) 2³ =", svar: 8 },
-          { type: "tall", tekst: "b) 10² =", svar: 100 },
-          { type: "tall", tekst: "c) 10⁰ =", svar: 1 },
-          { type: "tall", tekst: "d) √25 =", svar: 5 },
-          { type: "tall", tekst: "e) √49 =", svar: 7 }],
-        hint: ["2 · 2 · 2", "10 · 10", "Alt opphøyd i 0 er 1.", "Hvilket tall ganger seg selv blir 25?"],
-        losning: "2³ = 8, 10² = 100, 10⁰ = 1, √25 = 5, √49 = 7", svarsetning: "" },
-      { nivaa: 2, tittel: "Potensregler",
-        tekst: "Skriv bare eksponenten (det lille tallet).",
-        sporsmal: [
-          { type: "tall", tekst: "a) 2³ · 2⁴ = 2^?", svar: 7 },
-          { type: "tall", tekst: "b) 5² · 5⁶ · 5¹ = 5^?", svar: 9 },
-          { type: "tall", tekst: "c) a⁸ / a⁵ = a^?", svar: 3 },
-          { type: "tall", tekst: "d) 10⁵ · 10⁻³ = 10^?", svar: 2 }],
-        hint: ["Gange → legg sammen: 3 + 4.", "2 + 6 + 1", "Dele → trekk fra: 8 − 5.", "5 + (−3) = 5 − 3."],
-        losning: "2⁷, 5⁹, a³, 10²", svarsetning: "" },
-      { nivaa: 2, tittel: "Har Ola rett?",
-        tekst: "Ola regner slik: <b>3² + 3² = 3⁴</b>. Han sier: «Samme grunntall, da legger vi sammen eksponentene.»",
-        sporsmal: [
-          { type: "tall", tekst: "a) 3² + 3² =", svar: 18 },
-          { type: "tall", tekst: "b) 3⁴ =", svar: 81 },
-          { type: "valg", tekst: "c) Har Ola rett?", alternativer: ["Ja", "Nei – regelen gjelder bare ganging, ikke pluss"], riktig: 1 }],
-        hint: ["3² = 9. 9 + 9 = ?", "3 · 3 · 3 · 3 = 9 · 9", "18 og 81 er ikke like."],
-        losning: "3² + 3² = 9 + 9 = 18<br>3⁴ = 81<br>Regelen gjelder bare når vi ganger: 3² · 3² = 3⁴.",
-        svarsetning: "Ola har ikke rett. Regelen om å legge sammen eksponentene gjelder bare ganging. 3² + 3² = 18, mens 3⁴ = 81." },
-      { nivaa: 2, tittel: "Røtter og sortering",
-        tekst: "",
-        sporsmal: [
-          { type: "tall", tekst: "a) ∛8 =", svar: 2 },
-          { type: "tall", tekst: "b) √(4²) =", svar: 4 },
-          { type: "tall", tekst: "c) 2 · 10⁻² = (skriv som desimaltall)", svar: 0.02 },
-          { type: "valg", tekst: "d) Hvilket tall er minst?", alternativer: ["10⁰", "−3", "∛8", "2 · 10⁻²"], riktig: 1 }],
-        hint: ["2 · 2 · 2 = 8", "4² = 16, √16 = 4", "10⁻² = 0,01. 2 · 0,01 = 0,02", "Negative tall er alltid mindre enn positive."],
-        losning: "∛8 = 2, √(4²) = 4, 2 · 10⁻² = 0,02<br>Minst til størst: −3, 0,02, 1, 2, 4", svarsetning: "" }
-    ]
-  },
-  // ===================== STANDARDFORM =====================
-  {
-    id: "standardform", navn: "Standardform", ikon: "🔢",
-    regel: `<b>a · 10<sup>n</sup></b>, der a er mellom 1 og 10.<br>
-            hundre = 10² &nbsp; tusen = 10³ &nbsp; million = 10⁶ &nbsp; milliard = 10⁹<br>
-            <b>Store tall:</b> 45 000 → 4,5 · 10⁴ (kommaet flyttes 4 plasser til venstre → pluss)<br>
-            <b>Små tall:</b> 0,003 → 3 · 10⁻³ (kommaet flyttes 3 plasser til høyre → <b>minus</b>)<br>
-            <b>Gange:</b> (3 · 10⁴) · (2 · 10³) = 6 · 10⁷ (gang tallene, legg sammen eksponentene)`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Ord og tierpotenser",
-        tekst: "Skriv som tierpotens. Skriv bare eksponenten.",
-        sporsmal: [
-          { type: "tall", tekst: "a) hundre = 10^?", svar: 2 },
-          { type: "tall", tekst: "b) tusen = 10^?", svar: 3 },
-          { type: "tall", tekst: "c) en million = 10^?", svar: 6 },
-          { type: "tall", tekst: "d) en milliard = 10^?", svar: 9 }],
-        hint: ["Tell nullene! 100 har 2 nuller.", "1 000 000 har 6 nuller.", "1 000 000 000 har 9 nuller."],
-        losning: "100 = 10², 1000 = 10³, 1 000 000 = 10⁶, 1 000 000 000 = 10⁹", svarsetning: "" },
-      { nivaa: 1, tittel: "Store tall",
-        tekst: "Skriv på standardform.",
-        sporsmal: [
-          { type: "std", tekst: "a) 3000", a: 3, n: 3 },
-          { type: "std", tekst: "b) 45 000", a: 4.5, n: 4 },
-          { type: "std", tekst: "c) 720 000 000", a: 7.2, n: 8 }],
-        hint: ["3000 = 3 · 1000 = 3 · 10³.", "Sett kommaet etter første siffer: 4,5. Tell hvor mange plasser du flyttet.", "720 000 000 → 7,2. Etter 7 kommer 8 sifre."],
-        losning: "3 · 10³<br>4,5 · 10⁴<br>7,2 · 10⁸", svarsetning: "" },
-      { nivaa: 2, tittel: "Små tall – minus i eksponenten",
-        tekst: "Når tallet er <b>mindre enn 1</b>, blir eksponenten <b>negativ</b>.",
-        sporsmal: [
-          { type: "std", tekst: "a) 0,003", a: 3, n: -3 },
-          { type: "std", tekst: "b) 0,000 05", a: 5, n: -5 },
-          { type: "std", tekst: "c) 0,000 000 051", a: 5.1, n: -8 },
-          { type: "tall", tekst: "d) Skriv 10⁻³ som desimaltall:", svar: 0.001 }],
-        hint: ["0,003 → 3: kommaet flyttes 3 plasser til <b>høyre</b> → −3.", "0,000 05: tell plassene til du kommer forbi 5: 5 plasser.", "Lite tall → <b>minus</b>. 0,000 000 051 → 5,1 er 8 plasser.", "10⁻³ = 1 ÷ 1000 = 0,001"],
-        losning: "3 · 10⁻³<br>5 · 10⁻⁵<br>5,1 · 10⁻⁸<br>10⁻³ = 0,001", svarsetning: "" },
-      { nivaa: 2, tittel: "Mennesker på jorda",
-        tekst: "Det er omtrent 8 milliarder mennesker på jorda.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange millioner er det?", svar: 8000, enhet: "millioner" },
-          { type: "std", tekst: "b) Skriv 8 milliarder på standardform:", a: 8, n: 9 }],
-        hint: ["1 milliard = 1000 millioner.", "8 · 1000 = 8000 millioner.", "Milliard = 10⁹."],
-        losning: "8 milliarder = 8000 millioner = 8 · 10⁹", svarsetning: "Det er omtrent 8000 millioner, altså 8 · 10⁹, mennesker på jorda." },
-      { nivaa: 3, tittel: "Regn ut på standardform",
-        tekst: "Gang (eller del) tallene foran. Legg sammen (eller trekk fra) eksponentene.",
-        sporsmal: [
-          { type: "std", tekst: "a) 3 · 10⁴ · 2 · 10³ =", a: 6, n: 7 },
-          { type: "std", tekst: "b) (8 · 10⁸) / (4 · 10⁴) =", a: 2, n: 4 },
-          { type: "std", tekst: "c) 30 000 000 · 200 =", a: 6, n: 9 }],
-        hint: ["3 · 2 = 6. 4 + 3 = 7.", "8 / 4 = 2. 8 − 4 = 4.", "30 000 000 = 3 · 10⁷. 200 = 2 · 10². 3 · 2 = 6, 7 + 2 = 9."],
-        losning: "6 · 10⁷<br>2 · 10⁴<br>3 · 10⁷ · 2 · 10² = 6 · 10⁹", svarsetning: "" },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 2a",
-        tekst: "Forskere har kommet fram til at det er omtrent 20 billiarder maur på jorden. En billiard er tusen millioner millioner.<br><b>Skriv 20 billiarder på standardform.</b>",
-        sporsmal: [{ type: "std", tekst: "20 billiarder =", a: 2, n: 16 }],
-        hint: ["Tusen = 10³. Million = 10⁶.", "Billiard = 10³ · 10⁶ · 10⁶ = 10¹⁵.", "20 = 2 · 10¹. Så 20 billiarder = 2 · 10¹ · 10¹⁵."],
-        losning: "1 billiard = 10¹⁵<br>20 billiarder = 2 · 10 · 10¹⁵ = 2 · 10¹⁶", svarsetning: "20 billiarder = 2 · 10¹⁶" }
-    ]
-  },
-  // ===================== PROMILLE =====================
-  {
-    id: "promille", navn: "Promille", ikon: "‰",
-    regel: `<b>Prosent</b> = av hundre. <b>Promille (‰)</b> = av tusen.<br>
-            5 ‰ av 2000 → 5 ÷ 1000 · 2000 = 10<br>
-            Lurt triks: finn først hva <b>1 ‰</b> er.`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Promille av 2000",
-        tekst: "En fabrikk lager 2000 mobiler. 3 ‰ av dem er ødelagt.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange mobiler er ødelagt?", svar: 6, enhet: "mobiler" }],
-        hint: ["1 ‰ av 2000 = 2000 ÷ 1000 = 2.", "3 ‰ er tre ganger så mye: 3 · 2 = ?"],
-        losning: "1 ‰ av 2000 = 2. 3 ‰ = 3 · 2 = 6", svarsetning: "6 mobiler er ødelagt." },
-      { nivaa: 2, tittel: "Hvor mange promille?",
-        tekst: "4 av 2000 lodd er vinnerlodd.",
-        sporsmal: [{ type: "tall", tekst: "Hvor mange promille er vinnerlodd?", svar: 2, enhet: "‰" }],
-        hint: ["Del ÷ hele · 1000.", "4 ÷ 2000 · 1000 = 4 ÷ 2"],
-        losning: "4 ÷ 2000 · 1000 = 2 ‰", svarsetning: "2 ‰ av loddene er vinnerlodd." },
-      { nivaa: 3, tittel: "Eksamen vår 2024 – Del 1, oppgave 1",
-        tekst: "Anta at det på et tidspunkt vil bo 18 millioner mennesker i et land, og at dette vil tilsvare 2 promille av verdens befolkning.<br><b>Hvor stor vil verdens befolkning være?</b>",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange millioner er 1 ‰?", svar: 9, enhet: "millioner" },
-          { type: "tall", tekst: "b) Hvor mange millioner er 1000 ‰ (hele verden)?", svar: 9000, enhet: "millioner" },
-          { type: "tall", tekst: "c) Skriv svaret i milliarder:", svar: 9, enhet: "milliarder" }],
-        hint: ["2 ‰ = 18 millioner. Del på 2 for å finne 1 ‰.", "1 ‰ = 9 millioner. Hele verden er 1000 ‰.", "9 millioner · 1000 = 9000 millioner.", "1000 millioner = 1 milliard."],
-        losning: "2 ‰ → 18 millioner<br>1 ‰ → 9 millioner<br>1000 ‰ → 9000 millioner = 9 milliarder",
-        svarsetning: "Verdens befolkning vil være 9 milliarder mennesker." }
-    ]
-  },
-  // ===================== EKSTRA (ikke på lærerens liste) =====================
-  {
-    id: "formler", ekstra: true, navn: "Sette inn i formler", ikon: "🧮",
-    regel: `<b>Bytt ut bokstaven med tallet</b>, og regn ut.<br>
-            Rekkefølge: 1) potens (x²) &nbsp; 2) gange og dele &nbsp; 3) pluss og minus<br>
-            x² betyr x · x. &nbsp; 7² = 7 · 7 = 49`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Areal",
-        tekst: "Arealet av et rektangel: <b>A = l · b</b>",
-        sporsmal: [{ type: "tall", tekst: "Finn A når l = 6 m og b = 4 m.", svar: 24, enhet: "m²" }],
-        hint: ["Bytt ut l med 6 og b med 4.", "A = 6 · 4"],
-        losning: "A = 6 · 4 = 24", svarsetning: "Arealet er 24 m²." },
-      { nivaa: 1, tittel: "Taxi",
-        tekst: "Prisen for en taxitur er <b>P = 15 · x + 50</b>, der x er antall kilometer.",
-        sporsmal: [{ type: "tall", tekst: "Hva koster en tur på 10 km?", svar: 15 * 10 + 50, enhet: "kr" }],
-        hint: ["Bytt ut x med 10: P = 15 · 10 + 50", "Gange først: 15 · 10 = 150. Så pluss 50."],
-        losning: "P = 15 · 10 + 50 = 150 + 50 = 200", svarsetning: "Turen koster 200 kr." },
-      { nivaa: 2, tittel: "Temperatur",
-        tekst: "Formelen <b>F = 1,8 · C + 32</b> gjør om grader celsius (C) til grader fahrenheit (F).",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hvor mange °F er 20 °C?", svar: 1.8 * 20 + 32, enhet: "°F" },
-          { type: "tall", tekst: "b) Hvor mange °F er 100 °C?", svar: 1.8 * 100 + 32, enhet: "°F" }],
-        hint: ["Bytt ut C med 20: F = 1,8 · 20 + 32", "1,8 · 20 = 36. 36 + 32 = ?", "1,8 · 100 = 180. 180 + 32 = ?"],
-        losning: "F = 1,8 · 20 + 32 = 36 + 32 = 68<br>F = 1,8 · 100 + 32 = 180 + 32 = 212", svarsetning: "20 °C er 68 °F, og 100 °C er 212 °F." },
-      { nivaa: 3, tittel: "Eksamen vår 2024 – Del 1, oppgave 4a",
-        tekst: "For å regne ut bremselengder på sommerføre kan vi bruke formelen <b>B = x² / 2</b>.<br>B er bremselengden i meter, og x er farten (km/h) <b>delt på 10</b>.<br>En bil som kjører i 70 km/h har en bremselengde på 24,5 meter. <b>Vis hvordan dette kan regnes ut.</b>",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hva er x når farten er 70 km/h?", svar: 7 },
-          { type: "tall", tekst: "b) Hva er x²?", svar: 49 },
-          { type: "tall", tekst: "c) Hva er B?", svar: 24.5, enhet: "m" }],
-        hint: ["x = 70 ÷ 10", "x² = 7 · 7", "B = 49 ÷ 2"],
-        losning: "x = 70 ÷ 10 = 7<br>B = 7² ÷ 2 = 49 ÷ 2 = 24,5", svarsetning: "Bremselengden er 24,5 meter." },
-      { nivaa: 3, tittel: "Eksamen vår 2024 – Del 1, oppgave 4b",
-        tekst: "Samme formel: <b>B = x² / 2</b>, der x er farten delt på 10.<br><b>Hvor fort kjører en bil som har en bremselengde på 40,5 meter?</b>",
-        sporsmal: [
-          { type: "tall", tekst: "a) x² ÷ 2 = 40,5. Hva er x²?", svar: 81 },
-          { type: "tall", tekst: "b) Hva er x?", svar: 9 },
-          { type: "tall", tekst: "c) Hva er farten?", svar: 90, enhet: "km/h" }],
-        hint: ["Gjør motsatt: gang 40,5 med 2.", "Hvilket tall ganger seg selv blir 81?", "x er farten delt på 10. Så farten = x · 10."],
-        losning: "x² = 40,5 · 2 = 81<br>x = 9 (fordi 9 · 9 = 81)<br>Farten = 9 · 10 = 90 km/h", svarsetning: "Bilen kjører i 90 km/h." },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 5",
-        tekst: "Det er en lineær sammenheng mellom grader celsius og grader fahrenheit. Punktene (0, 32), (100, 212) og (−40, −40) ligger på linjen.",
-        sporsmal: [
-          { type: "valg", tekst: "a) Hvilken formel passer med punktene?", alternativer: ["F = 32 · C + 1,8", "F = 1,8 · C + 32", "F = 2 · C + 32"], riktig: 1 },
-          { type: "tall", tekst: "b) Hvor mange grader celsius tilsvarer 68 °F?", svar: 20, enhet: "°C" }],
-        hint: ["Test med C = 0: formelen må gi F = 32.", "Test med C = 100: formelen må gi F = 212. Hvilken gjør det?", "68 = 1,8 · C + 32. Trekk fra 32 → 36 = 1,8 · C.", "36 ÷ 1,8 = 20. (Sjekk: 1,8 · 20 = 36 ✔)"],
-        losning: "Stigning: (212 − 32) ÷ (100 − 0) = 180 ÷ 100 = 1,8. Starter på 32.<br>F = 1,8 · C + 32<br>68 = 1,8 · C + 32 → 36 = 1,8 · C → C = 20",
-        svarsetning: "68 °F tilsvarer 20 °C." }
-    ]
-  },
-  {
-    id: "proporsjonal", ekstra: true, navn: "Proporsjonalitet", ikon: "⚖️",
-    regel: `<b>Proporsjonale:</b> dobbelt så mye x → dobbelt så mye y.<br>
-            y ÷ x er alltid det samme. Graf: rett linje <b>gjennom (0, 0)</b>.<br>
-            <b>Omvendt proporsjonale:</b> dobbelt så mye x → <b>halvparten</b> så mye y.<br>
-            x · y er alltid det samme. Graf: krum, nærmer seg aksene.<br>
-            <b>Verken eller:</b> alt annet (f.eks. rett linje som <i>ikke</i> går gjennom 0).`,
-    oppgaver: [
-      { nivaa: 1, tittel: "Epler",
-        tekst: "Epler koster 30 kr per kg.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hva koster 2 kg?", svar: 60, enhet: "kr" },
-          { type: "valg", tekst: "b) Antall kg og prisen er …", alternativer: ["proporsjonale", "omvendt proporsjonale", "verken eller"], riktig: 0 }],
-        hint: ["2 · 30 = ?", "Dobbelt så mange kg → dobbelt så høy pris. Hva kalles det?"],
-        losning: "2 · 30 = 60 kr. Dobbelt så mye epler → dobbelt så høy pris.", svarsetning: "Antall kg og pris er proporsjonale, fordi prisen dobles når mengden dobles." },
-      { nivaa: 1, tittel: "Pizza",
-        tekst: "En pizza koster 200 kr. Prisen deles likt på alle som spiser.",
-        sporsmal: [
-          { type: "tall", tekst: "a) Hva betaler hver hvis dere er 4?", svar: 50, enhet: "kr" },
-          { type: "valg", tekst: "b) Antall personer og pris per person er …", alternativer: ["proporsjonale", "omvendt proporsjonale", "verken eller"], riktig: 1 }],
-        hint: ["200 ÷ 4 = ?", "Flere personer → hver betaler <b>mindre</b>. Dobbelt så mange → halvparten hver."],
-        losning: "200 ÷ 4 = 50 kr. Personer · pris er alltid 200.", svarsetning: "De er omvendt proporsjonale, fordi antall personer · pris per person alltid er 200 kr." },
-      { nivaa: 2, tittel: "Tabell",
-        tekst: `<table class="data"><tr><th>x</th><td>1</td><td>2</td><td>4</td><td>6</td></tr><tr><th>y</th><td>12</td><td>6</td><td>3</td><td>2</td></tr></table>`,
-        sporsmal: [
-          { type: "tall", tekst: "a) Regn ut x · y for den første ruta (1 · 12).", svar: 12 },
-          { type: "valg", tekst: "b) x og y er …", alternativer: ["proporsjonale", "omvendt proporsjonale", "verken eller"], riktig: 1 }],
-        hint: ["Sjekk de andre også: 2 · 6, 4 · 3, 6 · 2.", "Alle blir 12. Når x · y alltid er likt, er de omvendt proporsjonale."],
-        losning: "1 · 12 = 2 · 6 = 4 · 3 = 6 · 2 = 12", svarsetning: "x og y er omvendt proporsjonale, fordi x · y alltid er 12." },
-      { nivaa: 3, tittel: "Som eksamen vår 2024 – Del 1, oppgave 3",
-        tekst: "Her er tre grafer." + treGrafer,
-        sporsmal: [
-          { type: "valg", tekst: "a) Hvilken graf viser proporsjonale størrelser?", alternativer: ["A", "B", "C"], riktig: 0 },
-          { type: "valg", tekst: "b) Hvilken graf viser omvendt proporsjonale størrelser?", alternativer: ["A", "B", "C"], riktig: 2 }],
-        hint: ["Proporsjonal: rett linje som starter i (0, 0).", "B er en rett linje, men starter <b>ikke</b> i 0. Da er den verken eller.", "Omvendt proporsjonal: krum graf som går nedover og nærmer seg aksene."],
-        losning: "A: rett linje gjennom origo → proporsjonal.<br>B: rett linje, men ikke gjennom origo → verken eller.<br>C: krum, x · y er konstant → omvendt proporsjonal.",
-        svarsetning: "Graf A viser proporsjonale størrelser fordi den er en rett linje gjennom origo. Graf C viser omvendt proporsjonale størrelser." },
-      { nivaa: 3, tittel: "Eksamen høst 2024 – Del 1, oppgave 3",
-        tekst: "Fullfør setningene med <i>proporsjonale</i>, <i>omvendt proporsjonale</i> eller <i>verken eller</i>. Husk å argumentere.",
-        sporsmal: [
-          { type: "valg", tekst: "A) Det koster 2200 kr å leie en badstue. Antall personer som deler på leien, og prisen per person, er …", alternativer: ["proporsjonale", "omvendt proporsjonale", "verken eller"], riktig: 1 },
-          { type: "valg", tekst: "B) Når du kjøper brus kan du ta 3 flasker og betale for 2. Antall flasker og prisen for alle flaskene er …", alternativer: ["proporsjonale", "omvendt proporsjonale", "verken eller"], riktig: 2 },
-          { type: "valg", tekst: "C) Antall porsjoner vaffelrøre og mengden mel du trenger er …", alternativer: ["proporsjonale", "omvendt proporsjonale", "verken eller"], riktig: 0 }],
-        hint: ["Badstue: dobbelt så mange personer → hver betaler halvparten.", "Brus: 1 flaske koster 1 pris, men 3 flasker koster bare 2 priser. Prisen dobles ikke jevnt.", "Vaffel: dobbelt så mange porsjoner → dobbelt så mye mel."],
-        losning: "A: personer · pris = 2200 hele tiden → omvendt proporsjonale.<br>B: 3 flasker koster det samme som 2 → prisen følger ikke antallet jevnt → verken eller.<br>C: dobbelt porsjon → dobbelt mel → proporsjonale.",
-        svarsetning: "A er omvendt proporsjonale fordi personer · pris alltid er 2200 kr. B er verken eller fordi den tredje flasken er gratis. C er proporsjonale fordi dobbelt så mange porsjoner trenger dobbelt så mye mel." }
-    ]
-  }
+// =====================================================================
+// Situasjoner for funksjoner
+// =====================================================================
+const SITUASJONER = [
+  { aListe: [10, 20, 25, 30], mListe: [2, 3, 4], xTekst: "Antall km", yTekst: "Pris (kr)", xEnh: "km", yEnh: "kr",
+    intro: (a, b) => `En taxitur koster <b>${b} kr</b> i startpris og <b>${a} kr per km</b>.<br>x er antall km. f(x) er prisen i kroner.`,
+    setning: (x, y) => `Det koster ${n(y)} kr å kjøre ${n(x)} km med taxi.`,
+    fast: "Startprisen du betaler uansett hvor langt du kjører", per: "Hvor mye prisen øker for hver km" },
+  { aListe: [20, 25, 30, 40, 50], mListe: [1, 2, 3], xTekst: "Antall timer", yTekst: "Pris (kr)", xEnh: "timer", yEnh: "kr",
+    intro: (a, b) => `Å leie en el-sykkel koster <b>${b} kr</b> i fast pris og <b>${a} kr per time</b>.<br>x er antall timer. f(x) er prisen i kroner.`,
+    setning: (x, y) => `Det koster ${n(y)} kr å leie sykkelen i ${n(x)} timer.`,
+    fast: "Fast pris du betaler uansett hvor lenge du sykler", per: "Hvor mye prisen øker for hver time" },
+  { aListe: [100, 200, 250, 300], mListe: [1, 2, 3], xTekst: "Antall måneder", yTekst: "Pris (kr)", xEnh: "måneder", yEnh: "kr",
+    intro: (a, b) => `Et treningssenter koster <b>${b} kr</b> i innmelding og <b>${a} kr per måned</b>.<br>x er antall måneder. f(x) er prisen i kroner.`,
+    setning: (x, y) => `Det koster ${n(y)} kr å trene i ${n(x)} måneder.`,
+    fast: "Innmeldingsavgiften du betaler én gang", per: "Hvor mye prisen øker for hver måned" },
+  { aListe: [2, 3, 4, 5], mListe: [3, 4, 5, 6, 8], xTekst: "Antall uker", yTekst: "Høyde (cm)", xEnh: "uker", yEnh: "cm",
+    intro: (a, b) => `En plante er <b>${b} cm</b> høy når du kjøper den. Den vokser <b>${a} cm hver uke</b>.<br>x er antall uker. f(x) er høyden i cm.`,
+    setning: (x, y) => `Etter ${n(x)} uker er planten ${n(y)} cm høy.`,
+    fast: "Hvor høy planten er når du kjøper den", per: "Hvor mange cm planten vokser hver uke" },
+  { aListe: [50, 100, 200], mListe: [1, 2, 4, 5], xTekst: "Antall uker", yTekst: "Penger (kr)", xEnh: "uker", yEnh: "kr",
+    intro: (a, b) => `Det er <b>${b} kr</b> i sparegrisen. Du sparer <b>${a} kr hver uke</b>.<br>x er antall uker. f(x) er pengene i sparegrisen.`,
+    setning: (x, y) => `Etter ${n(x)} uker er det ${n(y)} kr i sparegrisen.`,
+    fast: "Pengene som er i sparegrisen fra start", per: "Hvor mye du sparer hver uke" }
 ];
-
-// ---------- Lagring ----------
-const lagringsnokkel = "tentamen1P_ferdig";
-let ferdig = {};
-try { ferdig = JSON.parse(localStorage.getItem(lagringsnokkel)) || {}; } catch (e) { ferdig = {}; }
-function lagre() { try { localStorage.setItem(lagringsnokkel, JSON.stringify(ferdig)); } catch (e) {} }
-function erFerdig(tema, i) { return (ferdig[tema.id] || []).includes(i); }
-function markerFerdig(tema, i) {
-  ferdig[tema.id] = ferdig[tema.id] || [];
-  if (!ferdig[tema.id].includes(i)) ferdig[tema.id].push(i);
-  lagre();
+function lagFunksjon() {
+  const sit = velg(SITUASJONER);
+  const a = velg(sit.aListe), b = a * velg(sit.mListe);
+  const yMaks = a * 10 + b;
+  const etikettSteg = a * Math.ceil((yMaks / a) / 8);
+  return { sit, a, b, f: x => a * x + b, uttrykk: `f(x) = ${n(a)}x + ${n(b)}`,
+    graf: { a, b, xMaks: 10, yMaks, ySteg: a, etikettSteg, xTekst: sit.xTekst, yTekst: sit.yTekst } };
 }
 
-// ---------- Visning ----------
-let aktivtTema = null, aktivIndeks = 0, riktige = [], visteHint = 0;
-const nivaaTekst = { 1: ["n1", "🟢 Lett"], 2: ["n2", "🟡 Som på prøven"], 3: ["n3", "🔴 Utfordring"] };
+// Felles generator for enhetsomgjøring. trapp = alle trinn, bruk = enheter vi spør om
+function enhetOppgave(trapp, bruk) {
+  let fra, til;
+  do { fra = velg(bruk); til = velg(bruk); } while (fra === til);
+  const steg = trapp.indexOf(til) - trapp.indexOf(fra);
+  const faktor = 10 ** Math.abs(steg);
+  const verdi = velg([r(2, 9), r(11, 99), r(1, 9) * 100, r(11, 99) / 10, r(1, 9) * 1000]);
+  const svar = rund(steg > 0 ? verdi * faktor : verdi / faktor);
+  // Uten kalkulator: maks 3 steg, og svar med høyst 2 desimaler mellom 0,01 og 100 000
+  if (Math.abs(steg) > 3 || svar < 0.01 || svar > 100000 || Math.abs(svar * 100 - Math.round(svar * 100)) > 1e-6) return enhetOppgave(trapp, bruk);
+  return { tekst: `Gjør om:`, stort: `${n(verdi)} ${fra} = ? ${til}`, svar, enhet: til,
+    losning: `${fra} → ${til}: ${Math.abs(steg)} steg ${steg > 0 ? "til mindre enhet → <b>gang</b>" : "til større enhet → <b>del</b>"} med ${n(faktor)}<br>${n(verdi)} ${steg > 0 ? "·" : ":"} ${n(faktor)} = <b>${n(svar)} ${til}</b>` };
+}
+
+// =====================================================================
+// TEMAER OG TRINN – hvert trinn lager nye oppgaver med nye tall
+// =====================================================================
+const MAAL = 8;
+
+const temaer = [
+// ---------------------------------------------------------------- PROSENT
+{ id: "prosent", navn: "Prosent", ikon: "🏷️", trinn: [
+  { id: "p1", navn: "Prosent → desimaltall", metode:
+    `<b>Del på 100:</b> flytt kommaet <b>2</b> plasser til venstre.<br>12 % → 0,12 &nbsp; 5 % → 0,05 &nbsp; 40 % → 0,4<br><span class="rod">12 % er IKKE 0,012</span>`,
+    lag() {
+      const pr = velg([12, 5, 40, 25, 8, 15, 30, 50, 75, 3, 60, 20, 35, 7, 90, 2]);
+      if (Math.random() < 0.75) return { tekst: `Skriv som desimaltall:`, stort: `${pr} % =`, svar: pr / 100,
+        losning: `${pr} % = ${pr} ÷ 100 = <b>${n(pr / 100)}</b><br>Kommaet flyttes 2 plasser til venstre.` };
+      return { tekst: `Skriv som prosent:`, stort: `${n(pr / 100)} =`, svar: pr, enhet: "%",
+        losning: `${n(pr / 100)} · 100 = <b>${pr} %</b><br>Kommaet flyttes 2 plasser til høyre.` };
+    } },
+  { id: "p2", navn: "10 % av", metode:
+    `<b>10 % = del på 10.</b> Flytt kommaet <b>én</b> plass til venstre.<br>10 % av 340 kr = 34 kr`,
+    lag() {
+      const h = velg([r(2, 99) * 10, r(1, 20) * 100, r(11, 99)]);
+      return { tekst: `Finn 10 % av ${n(h)} kr.`, svar: h / 10, enhet: "kr",
+        losning: `10 % av ${n(h)} = ${n(h)} ÷ 10 = <b>${n(h / 10)} kr</b>`, svarsetning: `10 % av ${n(h)} kr er ${n(h / 10)} kr.` };
+    } },
+  { id: "p3", navn: "50 %, 25 %, 20 %, 30 % og 5 % av", metode:
+    `<b>50 %</b> = halvparten (÷ 2)<br><b>25 %</b> = en fjerdedel (÷ 4)<br><b>20 %</b> = 10 % · 2 &nbsp; <b>30 %</b> = 10 % · 3<br><b>5 %</b> = 10 % ÷ 2`,
+    lag() {
+      const pr = velg([50, 25, 20, 5, 30]);
+      const h = velg([r(1, 25) * 40, r(1, 10) * 100]);
+      const svar = h * pr / 100;
+      const steg = { 50: `50 % er halvparten: ${n(h)} ÷ 2 = <b>${n(svar)}</b>`,
+        25: `25 % er en fjerdedel: ${n(h)} ÷ 4 = <b>${n(svar)}</b>`,
+        20: `10 % av ${n(h)} = ${n(h / 10)}<br>20 % = 2 · ${n(h / 10)} = <b>${n(svar)}</b>`,
+        5: `10 % av ${n(h)} = ${n(h / 10)}<br>5 % = halvparten: ${n(h / 10)} ÷ 2 = <b>${n(svar)}</b>`,
+        30: `10 % av ${n(h)} = ${n(h / 10)}<br>30 % = 3 · ${n(h / 10)} = <b>${n(svar)}</b>` };
+      return { tekst: `Finn ${pr} % av ${n(h)} kr.`, svar, enhet: "kr", losning: steg[pr] + " kr",
+        svarsetning: `${pr} % av ${n(h)} kr er ${n(svar)} kr.` };
+    } },
+  { id: "p4", navn: "Av, øker eller minker?", metode:
+    `Se på <b>ordet</b>:<br>«25 % <b>av</b>» → 0,25<br>«<b>øker</b> med 25 %» → 1 + 0,25 = 1,25<br>«<b>settes ned</b> med 25 %» → 1 − 0,25 = 0,75`,
+    lag() {
+      const pr = velg([5, 10, 15, 20, 25, 30, 40]);
+      const pris = r(2, 9) * 100;
+      const type = velg(["av", "øker", "minker"]);
+      const v = { av: pr / 100, øker: 1 + pr / 100, minker: 1 - pr / 100 };
+      const tekster = { av: `Du skal finne ${pr} % <b>av</b> ${pris} kr.`, øker: `${pris} kr <b>øker</b> med ${pr} %.`, minker: `${pris} kr <b>settes ned</b> med ${pr} %.` };
+      const forkl = { av: `«av» → bare prosenten: ${pr} % = <b>${fak(v.av)}</b>`, øker: `«øker» → 1 + ${fak(pr / 100)} = <b>${fak(v.øker)}</b>`, minker: `«ned» → 1 − ${fak(pr / 100)} = <b>${fak(v.minker)}</b>` };
+      return { tekst: tekster[type] + `<br>Hvilket tall skal du gange ${pris} med?`,
+        valg: lagValg(fak(v[type]), [fak(v.av), fak(v.øker), fak(v.minker), fak(1 + pr / 1000)]),
+        losning: forkl[type] + `<br>${pris} · ${fak(v[type])} = ${n(pris * v[type])} kr` };
+    } },
+  { id: "p5", navn: "Ny pris når prisen øker", metode:
+    `1) Finn prosenten av prisen.<br>2) <b>Legg til.</b><br>Eller: pris · vekstfaktor (10 % opp → · 1,10)`,
+    lag() {
+      const pr = velg([10, 20, 50, 25, 5]);
+      const pris = pr === 25 ? r(1, 12) * 40 : r(2, 15) * 100;
+      const okning = pris * pr / 100;
+      return { tekst: `En vare koster ${n(pris)} kr. Prisen <b>øker</b> med ${pr} %.<br>Hva er den nye prisen?`, svar: pris + okning, enhet: "kr",
+        losning: `${pr} % av ${n(pris)} = ${n(okning)}<br>${n(pris)} + ${n(okning)} = <b>${n(pris + okning)} kr</b><br><span class="liten">Med vekstfaktor: ${n(pris)} · ${fak(1 + pr / 100)} = ${n(pris + okning)}</span>`,
+        svarsetning: `Den nye prisen er ${n(pris + okning)} kr.` };
+    } },
+  { id: "p6", navn: "Ny pris når prisen settes ned", metode:
+    `1) Finn prosenten av prisen.<br>2) <b>Trekk fra.</b><br>Eller: pris · vekstfaktor (20 % ned → · 0,80)`,
+    lag() {
+      const pr = velg([10, 20, 50, 25, 30]);
+      const pris = pr === 25 ? r(1, 12) * 40 : r(2, 15) * 100;
+      const ned = pris * pr / 100;
+      return { tekst: `En jakke koster ${n(pris)} kr. Prisen <b>settes ned</b> med ${pr} %.<br>Hva er den nye prisen?`, svar: pris - ned, enhet: "kr",
+        losning: `${pr} % av ${n(pris)} = ${n(ned)}<br>${n(pris)} − ${n(ned)} = <b>${n(pris - ned)} kr</b><br><span class="liten">Med vekstfaktor: ${n(pris)} · ${fak(1 - pr / 100)} = ${n(pris - ned)}</span>`,
+        svarsetning: `Jakken koster ${n(pris - ned)} kr etter salget.` };
+    } },
+  { id: "p7", navn: "Hvor mange prosent?", metode:
+    `<b>del ÷ hele · 100</b><br>15 av 60 → 15 ÷ 60 = 0,25 = 25 %<br>Tips: forkort brøken. 15/60 = 1/4`,
+    lag() {
+      const [t, nv] = velg([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [1, 10], [3, 10], [1, 20]]);
+      const k = r(2, 12);
+      const hele = nv * k, del = t * k;
+      const ting = velg(["elever har katt", "elever sykler til skolen", "elever vil på tur", "elever har bursdag i desember"]);
+      return { tekst: `${del} av ${hele} ${ting}. Hvor mange prosent er det?`, svar: t / nv * 100, enhet: "%",
+        losning: `${del} ÷ ${hele} = ${t}/${nv} = ${n(t / nv)}<br>${n(t / nv)} · 100 = <b>${n(t / nv * 100)} %</b>`,
+        svarsetning: `${n(t / nv * 100)} % av elevene.` };
+    } },
+  { id: "p8", navn: "Prosentpoeng", metode:
+    `<b>Prosentpoeng</b> = forskjellen mellom to prosenttall.<br>Fra 3 % til 5 % → økt med <b>2 prosentpoeng</b>`,
+    lag() {
+      const a = r(4, 30), b = a + velg([-3, -2, -1, 1, 2, 3, 4, 5, 6]);
+      const ting = velg(["Renten", "Oppslutningen om et parti", "Andelen elever som sykler"]);
+      return { tekst: `${ting} går fra ${a} % til ${b} %. Hvor mange prosentpoeng har den ${b > a ? "økt" : "gått ned"}?`, svar: Math.abs(b - a), enhet: "prosentpoeng",
+        losning: `${Math.max(a, b)} − ${Math.min(a, b)} = <b>${Math.abs(b - a)} prosentpoeng</b>`,
+        svarsetning: `${ting} har ${b > a ? "økt" : "gått ned"} med ${Math.abs(b - a)} prosentpoeng.` };
+    } }
+] },
+// ---------------------------------------------------------------- VEKSTFAKTOR
+{ id: "vekst", navn: "Vekstfaktor", ikon: "📈", trinn: [
+  { id: "v1", navn: "Finn vekstfaktoren", metode:
+    `Start med <b>1</b>.<br><b>Øker</b> p % → 1 + p/100 &nbsp; (22 % → 1,22)<br><b>Minker</b> p % → 1 − p/100 &nbsp; (15 % → 0,85)<br>Husk nullen: 5 % → 1,05 (ikke 1,5)`,
+    lag() {
+      const pr = velg([r(1, 9), r(10, 60)]);
+      const opp = Math.random() < 0.5;
+      const v = opp ? 1 + pr / 100 : 1 - pr / 100;
+      return { tekst: `Finn vekstfaktoren når noe <b>${opp ? "øker" : "minker"}</b> med ${pr} %.`, svar: v,
+        losning: `${pr} % = ${fak(pr / 100)}<br>1 ${opp ? "+" : "−"} ${fak(pr / 100)} = <b>${fak(v)}</b>` };
+    } },
+  { id: "v2", navn: "Hva betyr vekstfaktoren?", metode:
+    `Større enn 1 → <b>øker</b>. Mindre enn 1 → <b>minker</b>.<br>1,15 → 1 + 0,15 → øker 15 %<br>0,85 → 1 − 0,15 → minker 15 %`,
+    lag() {
+      const pr = velg([r(2, 9), r(11, 45)]);
+      const opp = Math.random() < 0.5;
+      const v = opp ? 1 + pr / 100 : 1 - pr / 100;
+      const riktig = `${opp ? "Øker" : "Minker"} med ${pr} %`;
+      return { tekst: `Vekstfaktoren er <b>${fak(v)}</b>. Hva betyr det?`,
+        valg: lagValg(riktig, [`${opp ? "Minker" : "Øker"} med ${pr} %`, `Øker med ${fak(v)} %`, `${opp ? "Øker" : "Minker"} med ${n(Math.round(v * 100))} %`]),
+        losning: opp ? `${fak(v)} er større enn 1 → øker.<br>${fak(v)} − 1 = ${fak(pr / 100)} = <b>${pr} %</b>` : `${fak(v)} er mindre enn 1 → minker.<br>1 − ${fak(v)} = ${fak(pr / 100)} = <b>${pr} %</b>` };
+    } },
+  { id: "v3", navn: "Ny verdi med vekstfaktor", metode:
+    `<b>Ny verdi = gammel verdi · vekstfaktor</b><br>Uten kalkulator: 400 · 1,20 = 400 + 400 · 0,20 = 400 + 80 = 480`,
+    lag() {
+      const v = velg([1.1, 1.2, 1.5, 0.9, 0.8, 0.5, 1.25, 0.75]);
+      const g = v === 1.25 || v === 0.75 ? r(1, 15) * 40 : r(1, 20) * 100;
+      const ny = rund(g * v), del = rund(g * Math.abs(v - 1));
+      return { tekst: `Regn ut:`, stort: `${n(g)} · ${fak(v)} =`, svar: ny,
+        losning: v > 1 ? `${n(g)} · ${fak(v)} = ${n(g)} + ${n(g)} · ${fak(v - 1)} = ${n(g)} + ${n(del)} = <b>${n(ny)}</b>`
+          : `${n(g)} · ${fak(v)} = ${n(g)} − ${n(g)} · ${fak(1 - v)} = ${n(g)} − ${n(del)} = <b>${n(ny)}</b>` };
+    } },
+  { id: "v4", navn: "Opp og så ned", metode:
+    `Regn <b>ett steg om gangen</b>.<br>Den andre endringen regnes av den <b>nye</b> prisen.<br>100 opp 10 % → 110. 110 ned 10 % → 99 (ikke 100!)`,
+    lag() {
+      const pr = velg([10, 20, 50]);
+      const start = velg([100, 200, 1000]);
+      const opp = start * (1 + pr / 100), ned = rund(opp * (1 - pr / 100));
+      return { tekst: `En vare koster ${n(start)} kr. Prisen øker med ${pr} %. Etterpå settes den ned med ${pr} %.<br>Hva koster varen nå?`, svar: ned, enhet: "kr",
+        losning: `Opp: ${pr} % av ${n(start)} = ${n(start * pr / 100)} → ${n(start)} + ${n(start * pr / 100)} = ${n(opp)}<br>Ned: ${pr} % av ${n(opp)} = ${n(opp * pr / 100)} → ${n(opp)} − ${n(opp * pr / 100)} = <b>${n(ned)} kr</b>`,
+        svarsetning: `Varen koster ${n(ned)} kr. Den blir ikke ${n(start)} kr igjen, fordi nedgangen regnes av ${n(opp)} kr.` };
+    } },
+  { id: "v5", navn: "Hva betyr tallene i 5000 · 1,08³?", metode:
+    `<b>start · vekstfaktor<sup>antall år</sup></b><br>5000 → startverdien<br>1,08 → øker med 8 % hvert år<br>³ → antall år`,
+    lag() {
+      const start = velg([5000, 8000, 12000, 20000, 3000]);
+      const pr = velg([2, 3, 4, 5, 8, 10]);
+      const ar = r(2, 9);
+      const hva = velg(["start", "faktor", "ar"]);
+      const uttrykk = `${n(start)} · ${fak(1 + pr / 100)}<sup>${ar}</sup>`;
+      const svar = { start: `Startverdien – det vi har fra begynnelsen`, faktor: `Det øker med ${pr} % hvert år`, ar: `Det går ${ar} år` };
+      const sporsmal = { start: `Hva forteller ${n(start)}?`, faktor: `Hva forteller ${fak(1 + pr / 100)}?`, ar: `Hva forteller ${ar}?` };
+      return { tekst: `Vi regner ut <b>${uttrykk}</b>.<br>${sporsmal[hva]}`,
+        valg: lagValg(svar[hva], Object.values(svar).concat([`Det øker med ${fak(1 + pr / 100)} % hvert år`, `Det øker med ${ar} %`])),
+        losning: `${n(start)} = startverdien<br>${fak(1 + pr / 100)} = 1 + ${fak(pr / 100)} → øker <b>${pr} %</b> per år<br>${ar} = antall år` };
+    } },
+  { id: "v6", navn: "🧮 Renter flere år (kalkulator)", kalkulator: true, metode:
+    `<b>Kalkulator!</b> start · vekstfaktor ^ år<br>10 000 kr, 5 % rente, 3 år → 10000 × 1,05 ^ 3 = 11 576,25`,
+    lag() {
+      const start = velg([10000, 18000, 5000, 20000, 25000]);
+      const pr = velg([2, 3, 4, 5, 6]);
+      const ar = r(2, 10);
+      const svar = Math.round(start * Math.pow(1 + pr / 100, ar));
+      return { tekst: `Du setter ${n(start)} kr i banken med ${pr} % rente per år. Hvor mye har du etter ${ar} år? (Rund av til hele kroner)`, svar, enhet: "kr", toleranse: 1,
+        losning: `Vekstfaktor: 1 + ${fak(pr / 100)} = ${fak(1 + pr / 100)}<br>${n(start)} · ${fak(1 + pr / 100)}<sup>${ar}</sup> ≈ <b>${n(svar)} kr</b>`,
+        svarsetning: `Etter ${ar} år har jeg ${n(svar)} kr i banken.` };
+    } }
+] },
+// ---------------------------------------------------------------- FUNKSJONER
+{ id: "funk", navn: "Lineære funksjoner", ikon: "📊", trinn: [
+  { id: "f1", navn: "Stigningstall og konstantledd", metode:
+    `<b>f(x) = ax + b</b><br>Tallet <b>foran x</b> = stigningstall<br>Tallet <b>alene</b> = konstantledd`,
+    lag() {
+      const a = velg([2, 3, 4, 5, 10, 20, 25, 30, 50]), b = velg([10, 20, 40, 50, 60, 80, 100, 150, 200]);
+      const uttrykk = Math.random() < 0.6 ? `f(x) = ${a}x + ${b}` : `f(x) = ${b} + ${a}x`;
+      const hva = velg(["stigningstallet", "konstantleddet"]);
+      return { tekst: `<b>${uttrykk}</b><br>Hva er ${hva}?`, svar: hva === "stigningstallet" ? a : b,
+        losning: `Tallet foran x er stigningstallet: <b>${a}</b><br>Tallet alene er konstantleddet: <b>${b}</b>` };
+    } },
+  { id: "f2", navn: "Hva betyr tallene?", metode:
+    `<b>Konstantledd</b> = start / fast pris (det du har eller betaler uansett)<br><b>Stigningstall</b> = hvor mye det øker for hver x`,
+    lag() {
+      const F = lagFunksjon();
+      const hva = velg(["a", "b"]);
+      return { tekst: `${F.sit.intro(F.a, F.b)}<br><b>${F.uttrykk}</b><br>Hva forteller tallet <b>${hva === "a" ? F.a : F.b}</b>?`,
+        valg: lagValg(hva === "a" ? F.sit.per : F.sit.fast, [F.sit.per, F.sit.fast, `Hvor mange ${F.sit.xEnh} det er til sammen`]),
+        losning: `${F.b} står alene → konstantledd → ${F.sit.fast.toLowerCase()}.<br>${F.a} står foran x → stigningstall → ${F.sit.per.toLowerCase()}.` };
+    } },
+  { id: "f3", navn: "Finn f(x) ved regning", metode:
+    `<b>Bytt ut x med tallet.</b> Gange først, så pluss.<br>f(4) = 30 · 4 + 50 = 120 + 50 = 170`,
+    lag() {
+      const F = lagFunksjon(); const x = r(1, 12);
+      return { tekst: `<b>${F.uttrykk}</b><br>Finn f(${x}) ved regning.`, svar: F.f(x),
+        losning: `f(${x}) = ${F.a} · ${x} + ${F.b} = ${n(F.a * x)} + ${F.b} = <b>${n(F.f(x))}</b>` };
+    } },
+  { id: "f4", navn: "Finn f(x) ved hjelp av grafen", metode:
+    `Start på <b>x</b> nede på x-aksen.<br>Gå rett <b>opp</b> til linjen.<br>Gå <b>bort</b> til y-aksen og les av.`,
+    lag() {
+      const F = lagFunksjon(); const x = r(1, 9);
+      return { tekst: `${F.sit.intro(F.a, F.b)}<br>Finn f(${x}) ved hjelp av grafen.`, graf: F.graf, hjelp: { x, y: F.f(x) },
+        svar: F.f(x), enhet: F.sit.yEnh,
+        losning: `Start på ${x} på x-aksen → opp til linjen → bort: <b>${n(F.f(x))}</b><br><span class="liten">Sjekk: ${F.a} · ${x} + ${F.b} = ${n(F.f(x))}</span>`,
+        svarsetning: F.sit.setning(x, F.f(x)) };
+    } },
+  { id: "f5", navn: "Løs f(x) = tall ved hjelp av grafen", metode:
+    `Nå vet du <b>y</b> og skal finne <b>x</b>.<br>Start på tallet på <b>y-aksen</b>.<br>Gå <b>bort</b> til linjen, så rett <b>ned</b>.`,
+    lag() {
+      const F = lagFunksjon(); const x = r(1, 9), y = F.f(x);
+      return { tekst: `${F.sit.intro(F.a, F.b)}<br>Løs <b>f(x) = ${n(y)}</b> ved hjelp av grafen. x = ?`, graf: F.graf, hjelp: { x, y },
+        svar: x, enhet: F.sit.xEnh,
+        losning: `Start på ${n(y)} på y-aksen → bort til linjen → ned: <b>x = ${x}</b><br><span class="liten">Sjekk: ${F.a} · ${x} + ${F.b} = ${n(y)}</span>`,
+        svarsetning: F.sit.setning(x, y) };
+    } },
+  { id: "f6", navn: "Løs f(x) = tall ved regning", metode:
+    `ax + b = tall<br>1) Trekk fra b på begge sider.<br>2) Del på a.<br>30x + 50 = 230 → 30x = 180 → x = 6`,
+    lag() {
+      const F = lagFunksjon(); const x = r(1, 12), c = F.f(x);
+      return { tekst: `<b>${F.uttrykk}</b><br>Løs f(x) = ${n(c)} ved regning. x = ?`, svar: x,
+        losning: `${F.a}x + ${F.b} = ${n(c)}<br>${F.a}x = ${n(c)} − ${F.b} = ${n(c - F.b)}<br>x = ${n(c - F.b)} : ${F.a} = <b>${x}</b>` };
+    } },
+  { id: "f7", navn: "Fra tekst til funksjonsuttrykk", metode:
+    `Det som skjer <b>for hver</b> (per km, per time, hver uke) står <b>foran x</b>.<br>Det som er der <b>fra start</b> står <b>alene</b>.`,
+    lag() {
+      const F = lagFunksjon();
+      return { tekst: `${F.sit.intro(F.a, F.b)}<br>Hvilket funksjonsuttrykk passer?`,
+        valg: lagValg(`f(x) = ${F.a}x + ${F.b}`, [`f(x) = ${F.b}x + ${F.a}`, `f(x) = ${F.a + F.b}x`, `f(x) = ${F.a}x − ${F.b}`]),
+        losning: `«per» / «hver» → ${F.a} foran x. Start → ${F.b} alene.<br><b>${F.uttrykk}</b>` };
+    } },
+  { id: "f8", navn: "Skriv en god svarsetning", metode:
+    `En god svarsetning har <b>tallet + enhet + hva det betyr</b>.<br>Ikke bare «170» eller «f(4) = 170».`,
+    lag() {
+      const F = lagFunksjon(); const x = r(2, 9), y = F.f(x);
+      return { tekst: `${F.sit.intro(F.a, F.b)}<br>Du har funnet at <b>f(${x}) = ${n(y)}</b>.<br>Hvilken svarsetning er best?`,
+        valg: lagValg(F.sit.setning(x, y), [`${n(y)}`, `f(${x}) = ${n(y)}`, F.sit.setning(y, x)]),
+        losning: `x = ${x} ${F.sit.xEnh}, f(x) = ${n(y)} ${F.sit.yEnh}.<br><b>${F.sit.setning(x, y)}</b>` };
+    } },
+  { id: "f9", navn: "Definisjonsområde", metode:
+    `Definisjonsområdet = de <b>x-verdiene som gir mening</b>.<br>Skrives slik: <b>0 ≤ x ≤ 16</b> (x fra 0 til 16).`,
+    lag() {
+      if (Math.random() < 0.5) {
+        const pr = velg([50, 100, 200, 250, 500]), min = r(4, 20), start = pr * min;
+        return { tekst: `En tank har ${n(start)} liter vann. En pumpe tar ut ${pr} liter hvert minutt.<br>f(x) = ${n(start)} − ${pr}x, der x er minutter.<br>Hva er definisjonsområdet?`,
+          valg: lagValg(`0 ≤ x ≤ ${min}`, [`0 ≤ x ≤ ${n(start)}`, `0 ≤ x ≤ ${pr}`, `x kan være alle tall`]),
+          losning: `Tanken er tom når ${pr} · x = ${n(start)} → x = ${n(start)} : ${pr} = ${min}.<br>x går fra 0 til ${min}: <b>0 ≤ x ≤ ${min}</b>`,
+          svarsetning: `Definisjonsområdet er 0 ≤ x ≤ ${min}, fordi tanken er tom etter ${min} minutter.` };
+      }
+      const maks = r(10, 40), pris = velg([10, 15, 20, 25]);
+      return { tekst: `En kafé selger boller til ${pris} kr. Den har bare <b>${maks} boller</b> per dag.<br>f(x) = ${pris}x er inntekten når de selger x boller.<br>Hva er definisjonsområdet?`,
+        valg: lagValg(`0 ≤ x ≤ ${maks}`, [`0 ≤ x ≤ ${pris}`, `0 ≤ x ≤ ${pris * maks}`, `x kan være alle tall`]),
+        losning: `De kan selge fra 0 til ${maks} boller: <b>0 ≤ x ≤ ${maks}</b>`,
+        svarsetning: `Definisjonsområdet er 0 ≤ x ≤ ${maks}, fordi kaféen har ${maks} boller.` };
+    } }
+] },
+// ---------------------------------------------------------------- MÅLEENHETER
+{ id: "enheter", navn: "Måleenheter", ikon: "📏", trinn: [
+  { id: "e1", navn: "Lengde: km, m, dm, cm, mm", metode:
+    `<b>km · hm · dam · m · dm · cm · mm</b><br>Hvert steg = · 10.<br><b>Til mindre enhet: gang.</b> Til større enhet: del.<br>1 km = 1000 m &nbsp; 1 m = 100 cm`,
+    lag() { return enhetOppgave(["km", "hm", "dam", "m", "dm", "cm", "mm"], ["km", "m", "dm", "cm", "mm"]); } },
+  { id: "e2", navn: "Volum: L, dl, cl, ml og dm³", metode:
+    `<b>L · dl · cl · ml</b> – hvert steg = · 10<br>1 L = 10 dl = 100 cl = 1000 ml<br><b>1 L = 1 dm³</b>`,
+    lag() {
+      if (Math.random() < 0.25) { const v = velg([2, 3.5, 1.5, 4, 12, 0.5]); return { tekst: `Gjør om:`, stort: `${n(v)} L = ? dm³`, svar: v, enhet: "dm³", losning: `1 L = 1 dm³, så ${n(v)} L = <b>${n(v)} dm³</b>` }; }
+      return enhetOppgave(["L", "dl", "cl", "ml"], ["L", "dl", "cl", "ml"]);
+    } },
+  { id: "e3", navn: "Vekt: kg, g, mg", metode:
+    `<b>kg · hg · dag · g · dg · cg · mg</b><br>1 kg = 1000 g &nbsp; 1 g = 1000 mg<br>Til mindre enhet: gang. Til større: del.`,
+    lag() { return enhetOppgave(["kg", "hg", "dag", "g", "dg", "cg", "mg"], ["kg", "g", "mg"]); } },
+  { id: "e4", navn: "Tid", metode:
+    `1 time = 60 minutter<br>30 min = 0,5 time &nbsp; 15 min = 0,25 time &nbsp; 45 min = 0,75 time`,
+    lag() {
+      const t = r(1, 4), m = velg([0, 15, 30, 45, 10, 20]);
+      if (Math.random() < 0.5) return { tekst: `Gjør om til minutter:`, stort: `${t} timer og ${m} minutter`, svar: t * 60 + m, enhet: "minutter",
+        losning: `${t} timer = ${t} · 60 = ${t * 60} min<br>${t * 60} + ${m} = <b>${t * 60 + m} minutter</b>` };
+      const mm = velg([15, 30, 45]);
+      return { tekst: `Gjør om til timer (desimaltall):`, stort: `${t * 60 + mm} minutter`, svar: t + mm / 60, enhet: "timer",
+        losning: `${t * 60 + mm} min = ${t * 60} min + ${mm} min = ${t} t + ${n(mm / 60)} t = <b>${n(t + mm / 60)} timer</b>` };
+    } },
+  { id: "e5", navn: "Gå veien om 1", metode:
+    `1) Finn hva <b>én</b> trenger eller koster (del).<br>2) Gang med antallet du skal ha.<br>4 boller koster 60 kr → 1 bolle = 15 kr → 7 boller = 105 kr`,
+    lag() {
+      if (Math.random() < 0.5) {
+        const per = velg([100, 150, 200, 250]), a = r(2, 6), b = r(2, 9);
+        return { tekst: `${n(per * a)} g kjøttdeig holder til ${a} personer. Hvor mye trenger ${b} personer?`, svar: per * b, enhet: "g",
+          losning: `1 person: ${n(per * a)} : ${a} = ${per} g<br>${b} personer: ${per} · ${b} = <b>${n(per * b)} g</b>`, svarsetning: `${b} personer trenger ${n(per * b)} g kjøttdeig.` };
+      }
+      const pris = velg([5, 10, 12, 15, 20, 25]), a = r(2, 6), b = r(2, 9);
+      const ting = velg(["boller", "brus", "epler", "billetter"]);
+      return { tekst: `${a} ${ting} koster ${pris * a} kr. Hva koster ${b} ${ting}?`, svar: pris * b, enhet: "kr",
+        losning: `1 stk: ${pris * a} : ${a} = ${pris} kr<br>${b} stk: ${pris} · ${b} = <b>${pris * b} kr</b>`, svarsetning: `${b} ${ting} koster ${pris * b} kr.` };
+    } },
+  { id: "e6", navn: "Volum av en boks", metode:
+    `<b>V = lengde · bredde · høyde</b><br><span class="rod">Gange, ikke pluss!</span><br>Mål i dm → svar i dm³ = liter`,
+    lag() {
+      const l = r(2, 9), b = r(1, 6), h = r(1, 5);
+      return { tekst: `En boks er ${l} dm lang, ${b} dm bred og ${h} dm høy. Hvor mange liter rommer den?`, svar: l * b * h, enhet: "L",
+        losning: `V = ${l} · ${b} · ${h} = ${l * b} · ${h} = <b>${l * b * h} dm³ = ${l * b * h} L</b>`, svarsetning: `Boksen rommer ${l * b * h} liter.` };
+    } },
+  { id: "e7", navn: "Fart", metode:
+    `<b>Fart = strekning ÷ tid</b> (km ÷ timer = km/h)<br>30 min = 0,5 t → dobbelt så langt på en hel time<br><b>m/s → km/h: gang med 3,6</b>`,
+    lag() {
+      const type = velg(["30", "15", "ms"]);
+      if (type === "ms") { const ms = velg([5, 10, 15, 20, 25, 30]); return { tekst: `Gjør om ${ms} m/s til km/h.`, svar: rund(ms * 3.6), enhet: "km/h",
+        losning: `${ms} · 3,6 = <b>${n(ms * 3.6)} km/h</b><br><span class="liten">Uten kalkulator: ${ms} · 3 = ${ms * 3} og ${ms} · 0,6 = ${n(ms * 0.6)}. Legg sammen.</span>` }; }
+      const km = r(2, 15);
+      if (type === "30") return { tekst: `Du sykler ${km} km på 30 minutter. Hva er farten i km/h?`, svar: km * 2, enhet: "km/h",
+        losning: `30 min = 0,5 time. På en hel time rekker du dobbelt så langt.<br>${km} · 2 = <b>${km * 2} km/h</b>`, svarsetning: `Farten er ${km * 2} km/h.` };
+      return { tekst: `Du løper ${km} km på 15 minutter. Hva er farten i km/h?`, svar: km * 4, enhet: "km/h",
+        losning: `15 min = en fjerdedel av en time. På en hel time rekker du 4 ganger så langt.<br>${km} · 4 = <b>${km * 4} km/h</b>`, svarsetning: `Farten er ${km * 4} km/h.` };
+    } },
+  { id: "e8", navn: "Strømpris", metode:
+    `1) W → kW: del på 1000 (1500 W = 1,5 kW)<br>2) kW · timer = kWh<br>3) kWh · pris per kWh = kroner`,
+    lag() {
+      const w = velg([500, 1000, 1500, 2000, 2500]), t = velg([2, 4, 5, 10, 20, 100]), pris = velg([1, 2, 0.5]);
+      const kwh = rund(w / 1000 * t);
+      return { tekst: `En ovn på ${n(w)} W står på i ${t} timer. Strømmen koster ${n(pris)} kr per kWh. Hva koster strømmen?`, svar: rund(kwh * pris), enhet: "kr",
+        losning: `${n(w)} W = ${n(w / 1000)} kW<br>${n(w / 1000)} kW · ${t} t = ${n(kwh)} kWh<br>${n(kwh)} · ${n(pris)} kr = <b>${n(kwh * pris)} kr</b>`, svarsetning: `Strømmen koster ${n(kwh * pris)} kr.` };
+    } }
+] },
+// ---------------------------------------------------------------- REGNING
+{ id: "regning", navn: "Negative tall og regnerekkefølge", ikon: "➖", trinn: [
+  { id: "r1", navn: "Pluss og minus med negative tall", negativ: true, metode:
+    `Tenk på et <b>termometer</b>.<br>−6 − 4 → 4 grader kaldere → −10<br>−5 + 8 → 8 grader varmere → 3<br>Svar med minus? Trykk <b>±</b>.`,
+    lag() {
+      const a = velg([r(-12, -1), r(1, 9)]), b = r(1, 12), opp = Math.random() < 0.5;
+      const svar = opp ? a + b : a - b;
+      return { tekst: `Regn ut:`, stort: `${n(a)} ${opp ? "+" : "−"} ${b} =`, svar,
+        losning: `Start på ${n(a)}. Gå ${b} ${opp ? "opp (varmere)" : "ned (kaldere)"}.<br>${n(a)} ${opp ? "+" : "−"} ${b} = <b>${n(svar)}</b>` };
+    } },
+  { id: "r2", navn: "Flere ledd", negativ: true, metode:
+    `Ta <b>ett ledd om gangen</b>, fra venstre.<br>−8 − 3 − 5 + 2<br>= −11 − 5 + 2 = −16 + 2 = −14`,
+    lag() {
+      const ledd = [-r(2, 12), -r(1, 9), velg([-1, 1]) * r(1, 9), r(1, 9)];
+      let tekst = n(ledd[0]), sum = ledd[0];
+      const steg = [n(sum)];
+      for (let i = 1; i < ledd.length; i++) {
+        tekst += ` ${ledd[i] < 0 ? "−" : "+"} ${Math.abs(ledd[i])}`;
+        sum += ledd[i]; steg.push(n(sum));
+      }
+      return { tekst: `Regn ut:`, stort: `${tekst} =`, svar: sum, losning: `Ett ledd om gangen:<br>${steg.join(" → ")}<br>Svar: <b>${n(sum)}</b>` };
+    } },
+  { id: "r3", navn: "Gange og dele med negative tall", negativ: true, metode:
+    `<b>Like fortegn → pluss</b>: (−3) · (−4) = 12<br><b>Ulike fortegn → minus</b>: (−3) · 4 = −12<br>Samme regel for deling.`,
+    lag() {
+      let a, b;
+      do { a = r(2, 9) * velg([-1, 1]); b = r(2, 9) * velg([-1, 1]); } while (a > 0 && b > 0);
+      if (Math.random() < 0.6) return { tekst: `Regn ut:`, stort: `${p(a)} · ${p(b)} =`, svar: a * b,
+        losning: `${Math.abs(a)} · ${Math.abs(b)} = ${Math.abs(a * b)}<br>${(a < 0) === (b < 0) ? "Like fortegn → pluss" : "Ulike fortegn → minus"}: <b>${n(a * b)}</b>` };
+      return { tekst: `Regn ut:`, stort: `${p(a * b)} : ${p(b)} =`, svar: a,
+        losning: `${Math.abs(a * b)} : ${Math.abs(b)} = ${Math.abs(a)}<br>${(a * b < 0) === (b < 0) ? "Like fortegn → pluss" : "Ulike fortegn → minus"}: <b>${n(a)}</b>` };
+    } },
+  { id: "r4", navn: "Gange og dele før pluss og minus", negativ: true, metode:
+    `<b>Rekkefølge:</b> 1) parenteser 2) potenser <b>3) gange og dele</b> 4) pluss og minus<br>2 + 3 · 4 = 2 + 12 = 14`,
+    lag() {
+      const a = r(1, 20), b = r(2, 9), c = r(2, 9);
+      const type = velg([1, 2, 3]);
+      if (type === 1) return { tekst: `Regn ut:`, stort: `${a} + ${b} · ${c} =`, svar: a + b * c, losning: `Gange først: ${b} · ${c} = ${b * c}<br>${a} + ${b * c} = <b>${a + b * c}</b>` };
+      if (type === 2) return { tekst: `Regn ut:`, stort: `${a} − ${b * c} : ${c} =`, svar: a - b, losning: `Dele først: ${b * c} : ${c} = ${b}<br>${a} − ${b} = <b>${n(a - b)}</b>` };
+      const d = r(2, 6), e = r(2, 6);
+      return { tekst: `Regn ut:`, stort: `${b * c} : ${c} − ${d} · ${e} =`, svar: b - d * e, losning: `${b * c} : ${c} = ${b} og ${d} · ${e} = ${d * e}<br>${b} − ${d * e} = <b>${n(b - d * e)}</b>` };
+    } },
+  { id: "r5", navn: "Potenser i regnestykket", negativ: true, metode:
+    `<b>x² = x · x</b> &nbsp; 2³ = 2 · 2 · 2 = 8<br><b>(−3)² = (−3) · (−3) = 9</b><br>Parentes før potens: 3 · (2 + 1)² = 3 · 3² = 3 · 9 = 27`,
+    lag() {
+      const type = velg([1, 2, 3, 4]);
+      const a = r(2, 9), b = r(2, 6);
+      if (type === 1) return { tekst: `Regn ut:`, stort: `(−${a})² =`, svar: a * a, losning: `(−${a}) · (−${a}) = <b>${a * a}</b> (minus · minus = pluss)` };
+      if (type === 2) return { tekst: `Regn ut:`, stort: `${a}² + (−${b})² =`, svar: a * a + b * b, losning: `${a}² = ${a * a} og (−${b})² = ${b * b}<br>${a * a} + ${b * b} = <b>${a * a + b * b}</b>` };
+      if (type === 3) { const c = r(2, 4), x = r(1, 3), y = r(1, 2); return { tekst: `Regn ut:`, stort: `${c} · (${x} + ${y})² =`, svar: c * (x + y) ** 2,
+        losning: `Parentes: ${x} + ${y} = ${x + y}<br>Potens: ${x + y}² = ${(x + y) ** 2}<br>Gange: ${c} · ${(x + y) ** 2} = <b>${c * (x + y) ** 2}</b>` }; }
+      const e = velg([2, 3]);
+      return { tekst: `Regn ut:`, stort: `(−${a})² − 2${e === 2 ? "²" : "³"} =`, svar: a * a - 2 ** e, losning: `(−${a})² = ${a * a} og 2${e === 2 ? "²" : "³"} = ${2 ** e}<br>${a * a} − ${2 ** e} = <b>${n(a * a - 2 ** e)}</b>` };
+    } },
+  { id: "r6", navn: "Alt sammen – steg for steg", negativ: true, metode:
+    `1) Regn ut <b>inni parentesene</b> (gange før minus der også)<br>2) Potenser 3) Gange 4) Pluss og minus<br>Minus minus blir pluss: 50 − (−5) = 50 + 5`,
+    lag() {
+      const c = r(2, 3), x = r(1, 3), y = r(1, 2), d = r(1, 6), e = r(2, 3), f = r(2, 5), g = velg([2, 3]);
+      const p1 = (x + y) ** 2, inni = d - e * f, svar = c * p1 - inni + 2 ** g;
+      return { tekst: `Regn ut steg for steg:`, stort: `${c}(${x} + ${y})² − (${d} − ${e} · ${f}) + 2${g === 2 ? "²" : "³"}`, svar,
+        losning: `(${x} + ${y})² = ${x + y}² = ${p1}<br>(${d} − ${e} · ${f}) = ${d} − ${e * f} = ${n(inni)}<br>2${g === 2 ? "²" : "³"} = ${2 ** g}<br>${c} · ${p1} − ${p(inni)} + ${2 ** g}<br>= ${c * p1} ${inni < 0 ? "+ " + n(-inni) : "− " + n(inni)} + ${2 ** g} = <b>${n(svar)}</b>` };
+    } }
+] },
+// ---------------------------------------------------------------- POTENSER OG STANDARDFORM
+{ id: "potens", navn: "Potenser og standardform", ikon: "🔢", trinn: [
+  { id: "s1", navn: "Regn ut potenser og røtter", metode:
+    `2³ = 2 · 2 · 2 = 8 &nbsp; 10⁰ = 1 (alt opphøyd i 0 er 1)<br><b>√25 = 5</b> fordi 5 · 5 = 25<br><b>∛8 = 2</b> fordi 2 · 2 · 2 = 8`,
+    lag() {
+      const type = velg([1, 1, 2, 3, 4]);
+      if (type === 1) { const g = r(2, 5), e = g <= 3 ? r(2, 4) : 2; return { tekst: `Regn ut:`, stort: `${pot(g, e)} =`, svar: g ** e, losning: `${Array(e).fill(g).join(" · ")} = <b>${g ** e}</b>` }; }
+      if (type === 2) { const g = velg([10, 2, 5, 7, 100]); return { tekst: `Regn ut:`, stort: `${pot(g, 0)} =`, svar: 1, losning: `Alt opphøyd i 0 er <b>1</b>.` }; }
+      if (type === 3) { const k = r(2, 10); return { tekst: `Regn ut:`, stort: `√${k * k} =`, svar: k, losning: `${k} · ${k} = ${k * k}, så √${k * k} = <b>${k}</b>` }; }
+      const k = r(2, 4); return { tekst: `Regn ut:`, stort: `∛${k ** 3} =`, svar: k, losning: `${k} · ${k} · ${k} = ${k ** 3}, så ∛${k ** 3} = <b>${k}</b>` };
+    } },
+  { id: "s2", navn: "Potensregler", negativ: true, metode:
+    `<b>Gange → legg sammen</b> eksponentene: 2³ · 2⁴ = 2⁷<br><b>Dele → trekk fra</b>: a⁸ / a⁵ = a³<br><span class="rod">Pluss har ingen regel:</span> 2³ + 2³ = 8 + 8 = 16`,
+    lag() {
+      const g = velg(["2", "3", "a", "10", "5"]), x = r(2, 9), y = velg([r(2, 7), -r(1, 4)]);
+      if (Math.random() < 0.5) return { tekst: `Skriv som én potens. Hva blir eksponenten?`, stort: `${pot(g, x)} · ${pot(g, y)} = ${g}<sup>?</sup>`, svar: x + y,
+        losning: `Gange → legg sammen: ${x} + ${p(y)} = <b>${n(x + y)}</b><br>${pot(g, x + y)}` };
+      return { tekst: `Skriv som én potens. Hva blir eksponenten?`, stort: `${pot(g, x)} / ${pot(g, y)} = ${g}<sup>?</sup>`, svar: x - y,
+        losning: `Dele → trekk fra: ${x} − ${p(y)} = <b>${n(x - y)}</b><br>${pot(g, x - y)}` };
+    } },
+  { id: "s3", navn: "Hundre, tusen, million, milliard", metode:
+    `Tell nullene!<br>hundre = 100 = 10² &nbsp; tusen = 1000 = 10³<br>million = 10⁶ &nbsp; milliard = 10⁹ = 1000 millioner`,
+    lag() {
+      const ord = velg([["hundre", 2], ["tusen", 3], ["en million", 6], ["en milliard", 9], ["ti tusen", 4], ["hundre tusen", 5]]);
+      if (Math.random() < 0.6) return { tekst: `Skriv som tierpotens. Hva blir eksponenten?`, stort: `${ord[0]} = 10<sup>?</sup>`, svar: ord[1],
+        losning: `${ord[0]} = ${n(10 ** ord[1])} → ${ord[1]} nuller → <b>10<sup>${ord[1]}</sup></b>` };
+      const tall = velg([2, 3, 5, 8]);
+      return { tekst: `Hvor mange millioner er ${tall} milliarder?`, svar: tall * 1000, enhet: "millioner",
+        losning: `1 milliard = 1000 millioner<br>${tall} · 1000 = <b>${n(tall * 1000)} millioner</b>` };
+    } },
+  { id: "s4", navn: "Store tall på standardform", metode:
+    `<b>a · 10<sup>n</sup></b>, der a er mellom 1 og 10.<br>45 000 → sett komma etter første siffer: 4,5<br>Tell plassene kommaet flyttet: 4 → <b>4,5 · 10⁴</b>`,
+    lag() {
+      const a = velg([r(1, 9), r(11, 99) / 10]), e = r(3, 9);
+      return { tekst: `Skriv på standardform:`, stort: n(a * 10 ** e), std: { a, e },
+        losning: `${n(a * 10 ** e)} → ${n(a)}<br>Kommaet flyttes ${e} plasser → <b>${std(a, e)}</b>` };
+    } },
+  { id: "s5", navn: "Små tall på standardform", metode:
+    `Tall <b>mindre enn 1</b> → <b>minus</b> i eksponenten.<br>0,003 → 3: kommaet flyttes 3 plasser til høyre → <b>3 · 10⁻³</b><br>Trykk <b>±</b> for minus.`,
+    lag() {
+      const a = velg([r(1, 9), r(11, 99) / 10]), e = r(2, 8);
+      return { tekst: `Skriv på standardform:`, stort: desimalStreng(a, e), std: { a, e: -e },
+        losning: `${desimalStreng(a, e)} → ${n(a)}<br>Kommaet flyttes ${e} plasser til <b>høyre</b> → minus<br><b>${std(a, -e)}</b>` };
+    } },
+  { id: "s6", navn: "Standardform → vanlig tall", metode:
+    `<b>Pluss</b>-eksponent: flytt kommaet til <b>høyre</b> (stort tall).<br><b>Minus</b>-eksponent: flytt kommaet til <b>venstre</b> (lite tall).<br>3 · 10⁻² = 0,03`,
+    lag() {
+      const a = r(1, 9);
+      if (Math.random() < 0.5) { const e = r(2, 6); return { tekst: `Skriv som vanlig tall:`, stort: `${std(a, e)} =`, svar: a * 10 ** e,
+        losning: `Flytt kommaet ${e} plasser til høyre: <b>${n(a * 10 ** e)}</b>` }; }
+      const e = r(1, 3);
+      return { tekst: `Skriv som vanlig tall:`, stort: `${std(a, -e)} =`, svar: rund(a / 10 ** e),
+        losning: `Flytt kommaet ${e} plasser til venstre: <b>${desimalStreng(a, e)}</b>` };
+    } },
+  { id: "s7", navn: "Gange og dele på standardform", metode:
+    `<b>Gange:</b> gang tallene foran, <b>legg sammen</b> eksponentene.<br>(3 · 10⁴) · (2 · 10³) = 6 · 10⁷<br><b>Dele:</b> del tallene foran, <b>trekk fra</b> eksponentene.`,
+    lag() {
+      const x = r(1, 4), y = r(1, 2), m = r(2, 8), k = r(1, 6);
+      if (Math.random() < 0.5) return { tekst: `Regn ut og skriv på standardform:`, stort: `(${std(x, m)}) · (${std(y, k)})`, std: { a: x * y, e: m + k },
+        losning: `${x} · ${y} = ${x * y}<br>${m} + ${k} = ${m + k}<br><b>${std(x * y, m + k)}</b>` };
+      return { tekst: `Regn ut og skriv på standardform:`, stort: `(${std(x * y * 2, m + k)}) : (${std(y * 2, k)})`, std: { a: x, e: m },
+        losning: `${x * y * 2} : ${y * 2} = ${x}<br>${m + k} − ${k} = ${m}<br><b>${std(x, m)}</b>` };
+    } }
+] },
+// ---------------------------------------------------------------- PROMILLE
+{ id: "promille", navn: "Promille", ikon: "‰", trinn: [
+  { id: "m1", navn: "Promille → desimaltall", metode:
+    `Prosent = av hundre (÷ 100). <b>Promille = av tusen (÷ 1000)</b>.<br>5 ‰ = 5 ÷ 1000 = 0,005`,
+    lag() {
+      const pm = velg([1, 2, 3, 5, 8, 15, 20, 50]);
+      return { tekst: `Skriv som desimaltall:`, stort: `${pm} ‰ =`, svar: pm / 1000,
+        losning: `${pm} ÷ 1000 = <b>${n(pm / 1000)}</b> (kommaet 3 plasser til venstre)` };
+    } },
+  { id: "m2", navn: "Promille av", metode:
+    `Finn først <b>1 ‰</b>: del på 1000.<br>Gang så med antall promille.<br>3 ‰ av 2000 → 1 ‰ = 2 → 3 ‰ = 6`,
+    lag() {
+      const pm = r(1, 9), h = r(1, 9) * 1000;
+      return { tekst: `Finn ${pm} ‰ av ${n(h)}.`, svar: pm * h / 1000,
+        losning: `1 ‰ av ${n(h)} = ${n(h)} ÷ 1000 = ${h / 1000}<br>${pm} ‰ = ${pm} · ${h / 1000} = <b>${n(pm * h / 1000)}</b>` };
+    } },
+  { id: "m3", navn: "Hvor mange promille?", metode:
+    `<b>del ÷ hele · 1000</b><br>4 av 2000 → 4 ÷ 2000 · 1000 = 2 ‰`,
+    lag() {
+      const pm = r(1, 9), h = r(1, 5) * 1000, del = pm * h / 1000;
+      return { tekst: `${del} av ${n(h)} lodd vinner. Hvor mange promille er det?`, svar: pm, enhet: "‰",
+        losning: `${del} ÷ ${n(h)} · 1000 = ${del} · 1000 ÷ ${n(h)} = <b>${pm} ‰</b>` };
+    } }
+] }
+];
+
+// Oppslag: trinn-id -> { tema, ti, i, trinn }
+const TRINN = {};
+temaer.forEach((tema, ti) => tema.trinn.forEach((t, i) => { TRINN[t.id] = { tema, ti, i, trinn: t }; }));
+
+// =====================================================================
+// DAGSPLAN fram til tentamen 14. desember
+// =====================================================================
+const PLAN = [
+  { dato: "2026-12-04", tittel: "Prosent – grunnmuren", trinn: ["p1", "p2", "p3", "p4"] },
+  { dato: "2026-12-05", tittel: "Prosent og start på funksjoner", trinn: ["p5", "p6", "p7", "p8", "f1", "f2"] },
+  { dato: "2026-12-06", tittel: "Funksjoner", trinn: ["f3", "f4", "f5", "f6", "f7", "f8"] },
+  { dato: "2026-12-07", tittel: "Vekstfaktor", trinn: ["f9", "v1", "v2", "v3", "v4", "v5"] },
+  { dato: "2026-12-08", tittel: "Måleenheter", trinn: ["v6", "e1", "e2", "e3", "e4", "e5"] },
+  { dato: "2026-12-09", tittel: "Enheter og negative tall", trinn: ["e6", "e7", "e8", "r1", "r2", "r3"] },
+  { dato: "2026-12-10", tittel: "Regnerekkefølge og potenser", trinn: ["r4", "r5", "r6", "s1", "s2", "s3"] },
+  { dato: "2026-12-11", tittel: "Standardform og promille", trinn: ["s4", "s5", "s6", "s7", "m1", "m2", "m3"] },
+  { dato: "2026-12-12", tittel: "PRØVEEKSAMEN", prove: true },
+  { dato: "2026-12-13", tittel: "Siste repetisjon – det du bommet mest på", svake: true },
+  { dato: "2026-12-14", tittel: "TENTAMEN – lykke til! 🍀", tentamen: true }
+];
+const UKEDAG = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
+function datoTekst(iso) { const d = new Date(iso + "T12:00:00"); return `${UKEDAG[d.getDay()]} ${d.getDate()}. des`; }
+function idagIso() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function dagensPlanIndeks() {
+  const i = idagIso();
+  if (i < PLAN[0].dato) return 0;
+  const k = PLAN.findIndex(d => d.dato === i);
+  return k === -1 ? PLAN.length - 1 : k;
+}
+
+// =====================================================================
+// PRØVEEKSAMEN – oppsett
+// =====================================================================
+const PROVE_DEL1 = ["p1", "p3", "p4", "p6", "p7", "v1", "v4", "f1", "f3", "f4", "f5", "f6", "f8", "f9", "e1", "e5", "e6", "r2", "r5", "s5"];
+const PROVE_DEL2 = ["v6", "e8", "v5", "f7", "e2", "s7", "m3", "r6"];
+
+// =====================================================================
+// LAGRING
+// =====================================================================
+const NOKKEL = "tentamen1P_v3";
+let lager = { fremdrift: {}, stat: {}, feillogg: [], prover: [], lastOpp: false };
+try { lager = Object.assign(lager, JSON.parse(localStorage.getItem(NOKKEL)) || {}); } catch (e) {}
+function lagre() { try { localStorage.setItem(NOKKEL, JSON.stringify(lager)); } catch (e) {} }
+const fremdrift = id => lager.fremdrift[id] || 0;
+function erApen(tema, i) { return lager.lastOpp || i === 0 || fremdrift(tema.trinn[i - 1].id) >= MAAL; }
+function registrer(id, forste) {
+  const s = lager.stat[id] || { ok: 0, feil: 0 };
+  if (forste) s.ok++; else s.feil++;
+  lager.stat[id] = s; lagre();
+}
+function fasitTekst(o) {
+  if (o.valg) return renTekst(o.valg.alternativer[o.valg.riktig]);
+  if (o.std) return `${n(o.std.a)} · 10^${n(o.std.e)}`;
+  return n(o.svar) + (o.enhet ? " " + o.enhet : "");
+}
+function oppgaveTekst(o) { return renTekst(o.tekst + (o.stort ? " " + o.stort : "")); }
+
+// =====================================================================
+// VISNING
+// =====================================================================
+const app = document.getElementById("app");
+let modus = null, aktivTema = null, aktivTrinnIndeks = 0, oppg = null, forsteForsok = true, ferdig = false, forrigeTekst = "", feilLogget = false;
+let rep = null, prove = null;
+
+function rad(ikon, navn, teller, onclick, klasse) {
+  return `<button class="rad ${klasse || ""}" ${onclick ? `onclick="${onclick}"` : ""}><span class="ikon">${ikon}</span><span class="navn">${navn}</span><span class="teller">${teller}</span></button>`;
+}
+function trinnRad(id) {
+  const { tema, ti, i, trinn } = TRINN[id];
+  const apen = erApen(tema, i), f = fremdrift(id);
+  return rad(f >= MAAL ? "✅" : apen ? tema.ikon : "🔒", trinn.navn, `${Math.min(f, MAAL)} / ${MAAL}`,
+    apen ? `startTrinn(${ti}, ${i})` : `visLast('${id}')`, (f >= MAAL ? "klar" : "") + (apen ? "" : " last"));
+}
+function visLast(id) {
+  const { tema, i } = TRINN[id];
+  alertBoks(`🔒 «${TRINN[id].trinn.navn}» åpnes når du har ${MAAL} riktige på «${tema.trinn[i - 1].navn}».`);
+}
+function alertBoks(tekst) {
+  const gammel = document.getElementById("melding"); if (gammel) gammel.remove();
+  app.insertAdjacentHTML("afterbegin", `<div class="kort" id="melding" style="background:#fff8e1">${tekst}</div>`);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function svakeTrinn(antall) {
+  const liste = Object.keys(TRINN).filter(id => !TRINN[id].trinn.kalkulator).map(id => {
+    const s = lager.stat[id] || { ok: 0, feil: 0 };
+    return { id, feil: s.feil, andel: s.feil / Math.max(1, s.ok + s.feil) };
+  }).filter(x => x.feil > 0);
+  // Ta også med feil fra siste prøveeksamen
+  const siste = lager.prover[lager.prover.length - 1];
+  if (siste) siste.oppgaver.forEach(o => { if (!o.riktig) { const x = liste.find(y => y.id === o.id); if (x) x.andel += 1; else liste.push({ id: o.id, feil: 1, andel: 1 }); } });
+  return liste.sort((a, b) => b.andel - a.andel).slice(0, antall).map(x => x.id);
+}
 
 function visForside() {
-  document.getElementById("temaside").classList.add("skjult");
-  document.getElementById("forside").classList.remove("skjult");
-  const liste = document.getElementById("temaliste");
-  const ekstraliste = document.getElementById("ekstraliste");
-  liste.innerHTML = "";
-  ekstraliste.innerHTML = "";
-  temaer.forEach(tema => {
-    const antallFerdig = tema.oppgaver.filter((_, i) => erFerdig(tema, i)).length;
-    const knapp = document.createElement("button");
-    knapp.className = "tema" + (antallFerdig === tema.oppgaver.length ? " alleFerdig" : "");
-    knapp.innerHTML = `<span class="ikon">${tema.ikon}</span><span class="navn">${tema.navn}</span>
-      <span class="teller">${antallFerdig === tema.oppgaver.length ? "✅" : antallFerdig + " / " + tema.oppgaver.length}</span>`;
-    knapp.onclick = () => aapneTema(tema);
-    (tema.ekstra ? ekstraliste : liste).appendChild(knapp);
+  modus = null;
+  const di = dagensPlanIndeks(), dag = PLAN[di];
+  let html = `<div class="kort"><h1>🎯 Tentamen 1P – mot en 2-er</h1>
+    <p>Tentamen er <b>mandag 14. desember</b>. Følg planen for dagen. Ca. <b>1–1,5 time</b>.</p></div>`;
+  // Dagens plan
+  html += `<div class="kort idag"><div class="sti">📅 I dag – ${datoTekst(dag.dato)} · dag ${di + 1} av ${PLAN.length}</div><h2>${dag.tittel}</h2>`;
+  if (dag.tentamen) {
+    html += `<p>Ta én rolig runde repetisjon som oppvarming. Husk: skriv utregning, enhet og svarsetning – og aldri levér blankt. Du klarer dette! 💪</p>`;
+    html += rad("🔁", "Oppvarming", "10 oppgaver", "startRepetisjon()", "rep");
+  } else if (dag.prove) {
+    html += `<p>I dag tar du <b>prøveeksamen</b>, som en ekte prøve: Del 1 uten kalkulator, Del 2 med kalkulator. Du ser fasit når du er ferdig.</p>`;
+    html += rad("📝", "Start prøveeksamen", `${PROVE_DEL1.length + PROVE_DEL2.length} oppgaver`, "startProve()", "prove");
+    html += `<p class="liten">Når du er ferdig: trykk «Last ned resultat» og send fila videre på SMS eller e-post.</p>`;
+  } else if (dag.svake) {
+    const svake = svakeTrinn(6);
+    html += `<p>1) Én runde <b>Dagens repetisjon</b>. 2) Øv på trinnene du bommet mest på. 3) Én runde repetisjon til.</p>`;
+    html += rad("🔁", "Dagens repetisjon", "10 oppgaver", "startRepetisjon()", "rep");
+    html += svake.length ? svake.map(id => rad(TRINN[id].tema.ikon, TRINN[id].trinn.navn, "øv 8 til", `startTrinn(${TRINN[id].ti}, ${TRINN[id].i}, true)`)).join("") : `<p class="liten">Ingen feil registrert ennå – bra! Ta repetisjon.</p>`;
+  } else {
+    if (di > 0) html += `<p class="liten">Start med repetisjon (ca. 10 min). Så trinnene under – ca. 10 min hver.</p>` + rad("🔁", "Dagens repetisjon", "10 oppgaver", "startRepetisjon()", "rep");
+    html += dag.trinn.map(trinnRad).join("");
+    const igjen = PLAN.slice(0, di).flatMap(d => d.trinn || []).filter(id => fremdrift(id) < MAAL);
+    if (igjen.length) html += `<details><summary>⏪ Ikke ferdig fra før (${igjen.length})</summary>${igjen.map(trinnRad).join("")}</details>`;
+  }
+  html += `</div>`;
+  // Hele planen
+  html += `<div class="kort"><details><summary>🗓️ Hele planen</summary>`;
+  PLAN.forEach((d, i) => {
+    const klar = d.trinn ? d.trinn.every(id => fremdrift(id) >= MAAL) : (d.prove && lager.prover.length > 0);
+    html += `<div class="dag">${klar ? "✅" : i === di ? "👉" : "▫️"} <b>${datoTekst(d.dato)}</b>: ${d.tittel}${d.trinn ? ` <span class="liten">(${d.trinn.length} trinn)</span>` : ""}</div>`;
+  });
+  html += `</details></div>`;
+  // Alle temaer
+  html += `<div class="kort"><details><summary>📚 Alle temaer (øv fritt)</summary><div style="margin-top:8px">`;
+  temaer.forEach((tema, ti) => {
+    const klare = tema.trinn.filter(t => fremdrift(t.id) >= MAAL).length;
+    html += rad(tema.ikon, tema.navn, klare === tema.trinn.length ? "✅" : `${klare} / ${tema.trinn.length} trinn`, `visTema(${ti})`, klare === tema.trinn.length ? "klar" : "");
+  });
+  html += rad("📝", "Prøveeksamen", lager.prover.length ? `tatt ${lager.prover.length} gang(er)` : "ikke tatt", "startProve()", "prove");
+  html += `</div></details></div>`;
+  html += `<div class="kort"><h2>⭐ Slik får du poeng på tentamen</h2><ol>
+    <li><b>Skriv utregningen</b>, ikke bare svaret.</li>
+    <li><b>Husk enhet</b>: kr, kg, %, km/h …</li>
+    <li><b>Skriv en svarsetning</b> på tekstoppgaver.</li>
+    <li><b>Aldri levér blankt.</b> Skriv det du får til.</li></ol></div>
+    <div class="fot">
+      <button onclick="lastNedRapport()">⬇️ Last ned rapport (øving${lager.prover.length ? " + prøveeksamen" : ""})</button>
+      <button onclick="byttLas()">${lager.lastOpp ? "🔒 Lås trinnene igjen" : "🔓 Lås opp alle trinn (for foreldre)"}</button>
+      <button onclick="nullstill()">Nullstill fremgang</button></div>`;
+  app.innerHTML = html;
+  window.scrollTo({ top: 0 });
+}
+
+function byttLas() { lager.lastOpp = !lager.lastOpp; lagre(); visForside(); }
+function nullstill() {
+  alertBoks(`<p>Vil du slette all fremgang og alle resultater?</p>
+    <button onclick="lager = { fremdrift: {}, stat: {}, feillogg: [], prover: [], lastOpp: false }; lagre(); visForside();">Ja, slett</button> <button onclick="visForside()">Nei</button>`);
+}
+
+function visTema(ti) {
+  modus = null; aktivTema = temaer[ti];
+  let html = `<button class="tilbake" onclick="visForside()">← Forsiden</button>
+    <div class="kort"><h1>${aktivTema.ikon} ${aktivTema.navn}</h1><p class="liten">Få ${MAAL} riktige på første forsøk for å åpne neste trinn. Nye tall hver gang.</p></div>`;
+  aktivTema.trinn.forEach(t => { html += trinnRad(t.id); });
+  app.innerHTML = html;
+  window.scrollTo({ top: 0 });
+}
+
+let ekstraOvelse = false;
+function startTrinn(ti, i, ekstra) {
+  modus = "trinn"; aktivTema = temaer[ti]; aktivTrinnIndeks = i; ekstraOvelse = !!ekstra;
+  nyOppgave();
+}
+
+function startRepetisjon() {
+  const kandidater = [];
+  Object.keys(TRINN).forEach(id => {
+    if (TRINN[id].trinn.kalkulator || fremdrift(id) === 0) return;
+    kandidater.push(id);
+    const s = lager.stat[id]; if (s && s.feil > 0) kandidater.push(id, id); // mer av det hun bommer på
+  });
+  if (kandidater.length < 3) ["p1", "p2", "p3", "p4"].forEach(id => kandidater.push(id));
+  const liste = [];
+  for (let k = 0; k < 10; k++) liste.push(velg(kandidater));
+  rep = { liste, nr: 0, riktige: 0 };
+  modus = "rep";
+  settTrinn(liste[0]);
+  nyOppgave();
+}
+function settTrinn(id) { aktivTema = TRINN[id].tema; aktivTrinnIndeks = TRINN[id].i; }
+function aktivtTrinn() { return aktivTema.trinn[aktivTrinnIndeks]; }
+
+function nyOppgave() {
+  const trinn = aktivtTrinn();
+  let forsok = 0;
+  do { oppg = trinn.lag(); forsok++; } while ((oppg.stort || "") + oppg.tekst === forrigeTekst && forsok < 10);
+  forrigeTekst = (oppg.stort || "") + oppg.tekst;
+  forsteForsok = true; ferdig = false; feilLogget = false;
+  tegnOppgave();
+}
+
+function svarfeltHtml(o, negativ) {
+  if (o.valg) return o.valg.alternativer.map((alt, k) => `<button class="valg" id="valg${k}" onclick="velgSvar(${k})">${alt}</button>`).join("");
+  if (o.std) return `<div class="svarlinje pot"><input id="feltA" class="smal" inputmode="decimal" autocomplete="off" aria-label="tallet foran"><span>· 10</span>
+      <sup><input id="feltN" class="smal" inputmode="decimal" autocomplete="off" aria-label="eksponent" style="font-size:20px;width:70px"></sup>
+      <button class="pm" onclick="plussMinus('feltN')">±</button></div>`;
+  return `<div class="svarlinje"><input id="felt" inputmode="decimal" autocomplete="off" aria-label="svar"><span>${o.enhet || ""}</span>
+      ${negativ ? `<button class="pm" onclick="plussMinus('felt')">±</button>` : ""}</div>`;
+}
+
+function tegnOppgave() {
+  const trinn = aktivtTrinn();
+  const tilbake = modus === "rep" ? `onclick="visForside()">← Avslutt repetisjon` : `onclick="visForside()">← Forsiden`;
+  let topp;
+  if (modus === "rep") {
+    topp = `<div class="sti">🔁 Repetisjon – ${rep.nr + 1} av ${rep.liste.length} · ${aktivTema.navn}</div>`;
+  } else {
+    const f = Math.min(fremdrift(trinn.id), MAAL);
+    let stjerner = ""; for (let i = 0; i < MAAL; i++) stjerner += `<div class="stjerne ${i < f ? "full" : ""}"></div>`;
+    topp = `<div class="sti">${aktivTema.ikon} ${aktivTema.navn} · trinn ${aktivTrinnIndeks + 1} av ${aktivTema.trinn.length}</div>
+      <div class="stjerner">${stjerner}</div><div class="liten">${f} / ${MAAL} riktige på første forsøk</div>`;
+  }
+  app.innerHTML = `<button class="tilbake" ${tilbake}</button>
+    <div class="kort">${topp}<h1 style="margin-top:8px">${trinn.navn}</h1></div>
+    <div class="kort metode"><h2>📋 Fremgangsmåte</h2><div style="line-height:1.6">${trinn.metode}</div>
+      <button style="width:100%;margin-top:12px" onclick="visLosning(false)">📖 Vis løsningen</button></div>
+    <div class="kort">
+      <div class="oppgavetekst">${oppg.tekst}</div>
+      ${oppg.stort ? `<div class="stort">${oppg.stort}</div>` : ""}
+      <div id="grafboks">${oppg.graf ? grafSvg(oppg.graf) : ""}</div>
+      ${oppg.graf && !oppg.valg ? `<button style="margin-top:6px" onclick="visPaGrafen()">Vis på grafen</button>` : ""}
+      ${svarfeltHtml(oppg, trinn.negativ)}
+      ${oppg.valg ? "" : `<button class="stor" id="sjekkknapp" onclick="sjekk()">Sjekk</button>`}
+      <div class="tilbakemelding" id="tilbakemelding"></div>
+      <div id="losning" class="losning skjult"></div>
+      <div id="nesteboks" class="skjult"><button class="stor gronnknapp" onclick="neste()">Neste ➜</button></div>
+    </div>`;
+  ["felt", "feltA", "feltN"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ferdig ? neste() : sjekk(); } });
   });
   window.scrollTo({ top: 0 });
 }
 
-function aapneTema(tema) {
-  aktivtTema = tema;
-  document.getElementById("forside").classList.add("skjult");
-  document.getElementById("temaside").classList.remove("skjult");
-  document.getElementById("temaTittel").textContent = tema.ikon + " " + tema.navn;
-  document.getElementById("temaRegel").innerHTML = "📋 " + tema.regel;
-  const forsteUferdige = tema.oppgaver.findIndex((_, i) => !erFerdig(tema, i));
-  visOppgave(forsteUferdige === -1 ? 0 : forsteUferdige);
+function plussMinus(id) {
+  const el = document.getElementById(id);
+  if (el.disabled) return;
+  const v = el.value.trim();
+  el.value = /^[-−]/.test(v) ? v.replace(/^[-−]\s*/, "") : "−" + v;
 }
 
-function tegnFremdrift() {
-  const boks = document.getElementById("fremdrift");
-  boks.innerHTML = "";
-  aktivtTema.oppgaver.forEach((_, i) => {
-    const prikk = document.createElement("button");
-    prikk.className = "prikk" + (erFerdig(aktivtTema, i) ? " ferdig" : "") + (i === aktivIndeks ? " aktiv" : "");
-    prikk.textContent = erFerdig(aktivtTema, i) && i !== aktivIndeks ? "✓" : i + 1;
-    prikk.onclick = () => visOppgave(i);
-    boks.appendChild(prikk);
-  });
+function visPaGrafen() {
+  document.getElementById("grafboks").innerHTML = grafSvg(oppg.graf, oppg.hjelp);
+  forsteForsok = false;
 }
 
-function visOppgave(i) {
-  aktivIndeks = i;
-  visteHint = 0;
-  const oppg = aktivtTema.oppgaver[i];
-  riktige = oppg.sporsmal.map(() => false);
-  const [klasse, etikett] = nivaaTekst[oppg.nivaa];
-
-  let html = `<span class="nivaa ${klasse}">${etikett}</span>
-    <h2>${oppg.tittel}</h2>
-    <div class="oppgavetekst">${oppg.tekst}</div>`;
-
-  oppg.sporsmal.forEach((s, j) => {
-    html += `<div class="sporsmal"><div>${s.tekst}</div>`;
-    if (s.type === "tall") {
-      html += `<div class="svarlinje"><input id="felt${j}" inputmode="decimal" autocomplete="off">
-        <span>${s.enhet || ""}</span><button onclick="sjekk(${j})">Sjekk</button></div>`;
-    } else if (s.type === "std") {
-      html += `<div class="svarlinje pot"><input id="felt${j}a" class="smal" inputmode="decimal" autocomplete="off">
-        <span>· 10</span><sup><input id="felt${j}n" class="smal" inputmode="text" autocomplete="off" style="font-size:18px;width:60px"></sup>
-        <button onclick="sjekk(${j})">Sjekk</button></div>`;
-    } else {
-      s.alternativer.forEach((alt, k) => {
-        html += `<button class="valg" id="valg${j}_${k}" onclick="velg(${j}, ${k})">${alt}</button>`;
-      });
-    }
-    html += `<div class="tilbakemelding" id="tilbake${j}"></div></div>`;
-  });
-
-  html += `<div class="hintboks" id="hintboks"></div>
-    <div class="knapperad">
-      <button id="hintknapp" onclick="nesteHint()">💡 Hint (${oppg.hint.length})</button>
-      <button onclick="visLosning()">📖 Vis løsning</button>
-    </div>
-    <div id="losning" class="losning skjult"></div>
-    <div id="ferdigboks" class="skjult">
-      <div class="feiring">⭐🎉⭐</div>
-      <button class="stor" onclick="neste()">Neste ➜</button>
-    </div>`;
-
-  document.getElementById("oppgavekort").innerHTML = html;
-  oppg.sporsmal.forEach((s, j) => {
-    ["", "a", "n"].forEach(suffiks => {
-      const felt = document.getElementById("felt" + j + suffiks);
-      if (felt) felt.addEventListener("keydown", e => { if (e.key === "Enter") sjekk(j); });
-    });
-  });
-  tegnFremdrift();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function settResultat(j, ok, feilmelding) {
-  const tilbake = document.getElementById("tilbake" + j);
-  if (ok) {
-    tilbake.textContent = "✔ Riktig!";
-    tilbake.className = "tilbakemelding gronn";
-    riktige[j] = true;
-    sjekkOmFerdig();
-  } else {
-    tilbake.textContent = feilmelding || "Ikke helt. Prøv igjen, eller trykk 💡 Hint.";
-    tilbake.className = "tilbakemelding rod";
-  }
-}
-
-function sjekk(j) {
-  const s = aktivtTema.oppgaver[aktivIndeks].sporsmal[j];
-  if (s.type === "tall") {
-    const felt = document.getElementById("felt" + j);
-    const verdi = lesTall(felt.value);
-    if (isNaN(verdi)) { settResultat(j, false, "Skriv et tall først 🙂"); return; }
-    const ok = erLik(verdi, s.svar, s.toleranse);
-    felt.className = ok ? "riktig" : "feil";
-    settResultat(j, ok);
-  } else if (s.type === "std") {
-    const feltA = document.getElementById("felt" + j + "a"), feltN = document.getElementById("felt" + j + "n");
-    const a = lesTall(feltA.value), n = lesTall(feltN.value);
-    if (isNaN(a) || isNaN(n)) { settResultat(j, false, "Fyll ut begge rutene 🙂"); return; }
-    const okA = erLik(a, s.a, 0.001), okN = n === s.n;
-    feltA.className = "smal " + (okA ? "riktig" : "feil");
-    feltN.className = "smal " + (okN ? "riktig" : "feil");
-    let melding;
-    if (!okA && a * Math.pow(10, n) > 0 && erLik(a * Math.pow(10, n), s.a * Math.pow(10, s.n), Math.abs(s.a * Math.pow(10, s.n)) * 0.0001))
-      melding = "Verdien stemmer, men tallet foran må være mellom 1 og 10.";
-    settResultat(j, okA && okN, melding);
-  }
-}
-
-function velg(j, k) {
-  const s = aktivtTema.oppgaver[aktivIndeks].sporsmal[j];
-  if (riktige[j]) return;
-  const knapp = document.getElementById(`valg${j}_${k}`);
-  const ok = k === s.riktig;
-  knapp.classList.add(ok ? "riktig" : "feil");
-  settResultat(j, ok);
-}
-
-function nesteHint() {
-  const oppg = aktivtTema.oppgaver[aktivIndeks];
-  if (visteHint >= oppg.hint.length) return;
-  const div = document.createElement("div");
-  div.className = "hint";
-  div.innerHTML = `💡 ${oppg.hint[visteHint]}`;
-  document.getElementById("hintboks").appendChild(div);
-  visteHint++;
-  const knapp = document.getElementById("hintknapp");
-  const igjen = oppg.hint.length - visteHint;
-  knapp.textContent = igjen > 0 ? `💡 Neste hint (${igjen})` : "💡 Ingen flere hint";
-  knapp.disabled = igjen === 0;
-}
-
-function losningHtml(oppg) {
-  let html = `<b>Løsning</b><br>${oppg.losning}`;
-  if (oppg.svarsetning) html += `<div class="svarsetning">✍️ <b>Skriv svaret slik:</b><br>${oppg.svarsetning}</div>`;
-  return html;
-}
-
-function visLosning() {
+function visLosning(ok) {
+  if (!ok) forsteForsok = false;
   const boks = document.getElementById("losning");
-  boks.innerHTML = losningHtml(aktivtTema.oppgaver[aktivIndeks]);
-  boks.classList.remove("skjult");
-  boks.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  let h = `<b>${ok ? "✅ Slik regner du:" : "Slik regner du:"}</b><br>${oppg.losning}`;
+  if (oppg.svarsetning) h += `<div class="svarsetning">✍️ <b>Svarsetning:</b> ${oppg.svarsetning}</div>`;
+  if (!ok) h += `<div class="liten" style="margin-top:6px">${oppg.valg ? "Trykk på riktig svar." : "Skriv svaret i ruten og trykk Sjekk."}</div>`;
+  boks.innerHTML = h;
+  boks.className = "losning" + (ok ? " ok" : "");
+  if (oppg.graf && !ok) document.getElementById("grafboks").innerHTML = grafSvg(oppg.graf, oppg.hjelp);
 }
 
-function sjekkOmFerdig() {
-  if (!riktige.every(Boolean)) return;
-  markerFerdig(aktivtTema, aktivIndeks);
-  visLosning();
-  document.getElementById("ferdigboks").classList.remove("skjult");
-  tegnFremdrift();
+function riktigSvar() {
+  ferdig = true;
+  const id = aktivtTrinn().id;
+  registrer(id, forsteForsok);
+  const tb = document.getElementById("tilbakemelding");
+  let nyttKlart = false;
+  if (forsteForsok) {
+    tb.innerHTML = `<span class="gronn">✅ Riktig! ⭐</span>`;
+    const for_ = fremdrift(id);
+    lager.fremdrift[id] = for_ + 1; lagre();
+    if (modus === "rep") rep.riktige++;
+    if (modus === "trinn" && for_ + 1 === MAAL) { nyttKlart = true; tb.innerHTML = `<span class="gronn">🎉 Trinnet er klart!</span>`; }
+  } else {
+    tb.innerHTML = `<span class="gronn">✅ Riktig! Nå får du en ny med andre tall.</span>`;
+  }
+  if (oppg.graf) document.getElementById("grafboks").innerHTML = grafSvg(oppg.graf, oppg.hjelp);
+  visLosning(true);
+  const sk = document.getElementById("sjekkknapp"); if (sk) sk.classList.add("skjult");
+  ["felt", "feltA", "feltN"].forEach(fid => { const el = document.getElementById(fid); if (el) el.disabled = true; });
+  const nb = document.getElementById("nesteboks");
+  if (nyttKlart && !ekstraOvelse) {
+    const di = dagensPlanIndeks(), dagens = PLAN[di].trinn || [];
+    const nesteIdag = dagens.find(t => fremdrift(t) < MAAL);
+    nb.innerHTML = (nesteIdag ? `<button class="stor gronnknapp" onclick="settTrinn('${nesteIdag}'); nyOppgave()">Neste i dag: ${TRINN[nesteIdag].trinn.navn} ➜</button>`
+      : `<button class="stor gronnknapp" onclick="visForside()">Dagens trinn er ferdige! 🎉 Til forsiden</button>`)
+      + `<button class="stor" onclick="neste()">Øv mer på dette trinnet</button>`;
+  }
+  nb.classList.remove("skjult");
+  nb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function feilSvar(sitt) {
+  forsteForsok = false;
+  if (!feilLogget) {
+    feilLogget = true;
+    lager.feillogg.push({ t: new Date().toISOString().slice(0, 16), id: aktivtTrinn().id, oppgave: oppgaveTekst(oppg), svar: sitt, fasit: fasitTekst(oppg) });
+    if (lager.feillogg.length > 400) lager.feillogg.shift();
+    lagre();
+  }
+  document.getElementById("tilbakemelding").innerHTML = `<span class="rod">Ikke helt. Se utregningen under.</span>`;
+  visLosning(false);
+  document.getElementById("losning").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function lesSvar() {
+  if (oppg.std) {
+    const a = lesTall(document.getElementById("feltA").value), e = lesTall(document.getElementById("feltN").value);
+    return { tom: isNaN(a) || isNaN(e), ok: erLik(a, oppg.std.a, 1e-9) && e === oppg.std.e, okA: erLik(a, oppg.std.a, 1e-9), okN: e === oppg.std.e,
+      tekst: `${document.getElementById("feltA").value} · 10^${document.getElementById("feltN").value}` };
+  }
+  const v = lesTall(document.getElementById("felt").value);
+  return { tom: isNaN(v), ok: erLik(v, oppg.svar, oppg.toleranse), tekst: document.getElementById("felt").value };
+}
+
+function sjekk() {
+  if (ferdig) return;
+  const s = lesSvar();
+  if (s.tom) { document.getElementById("tilbakemelding").innerHTML = `<span class="rod">${oppg.std ? "Fyll ut begge rutene 🙂" : "Skriv et tall først 🙂"}</span>`; return; }
+  if (oppg.std) {
+    document.getElementById("feltA").className = "smal " + (s.okA ? "riktig" : "feil");
+    document.getElementById("feltN").className = "smal " + (s.okN ? "riktig" : "feil");
+  } else document.getElementById("felt").className = s.ok ? "riktig" : "feil";
+  s.ok ? riktigSvar() : feilSvar(s.tekst);
+}
+
+function velgSvar(k) {
+  if (ferdig) return;
+  const knapp = document.getElementById("valg" + k);
+  if (k === oppg.valg.riktig) { knapp.classList.add("riktig"); riktigSvar(); }
+  else { knapp.classList.add("feil"); feilSvar(renTekst(oppg.valg.alternativer[k])); }
 }
 
 function neste() {
-  if (aktivIndeks + 1 < aktivtTema.oppgaver.length) visOppgave(aktivIndeks + 1);
-  else visForside();
+  if (modus === "rep") {
+    rep.nr++;
+    if (rep.nr >= rep.liste.length) {
+      app.innerHTML = `<div class="kort"><div class="feiring">⭐🎉⭐</div>
+        <h1 style="text-align:center">Repetisjonen er ferdig!</h1>
+        <p style="text-align:center;font-size:22px"><b>${rep.riktige} av ${rep.liste.length}</b> riktige på første forsøk</p>
+        <button class="stor" onclick="visForside()">Videre til dagens trinn ➜</button>
+        <button class="stor gronnknapp" onclick="startRepetisjon()">Én runde til 🔁</button></div>`;
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    settTrinn(rep.liste[rep.nr]);
+  }
+  nyOppgave();
+}
+
+// =====================================================================
+// PRØVEEKSAMEN
+// =====================================================================
+function startProve() {
+  app.innerHTML = `<button class="tilbake" onclick="visForside()">← Forsiden</button>
+    <div class="kort"><h1>📝 Prøveeksamen</h1>
+    <p><b>Del 1 – uten kalkulator:</b> ${PROVE_DEL1.length} oppgaver<br><b>Del 2 – med kalkulator:</b> ${PROVE_DEL2.length} oppgaver</p>
+    <ul><li>Ha blyant og papir klart. Regn på arket.</li>
+    <li>Du får <b>ikke</b> se fasit før du er ferdig – akkurat som på tentamen.</li>
+    <li>Vet du ikke? <b>Gjett</b> heller enn å hoppe over.</li>
+    <li>Det tar ca. 1 time.</li></ul>
+    <button class="stor oransje" onclick="begynnProve()">Start Del 1 ➜</button></div>`;
+  window.scrollTo({ top: 0 });
+}
+
+function begynnProve() {
+  const oppgaver = [];
+  PROVE_DEL1.forEach(id => oppgaver.push({ id, del: 1, o: TRINN[id].trinn.lag() }));
+  PROVE_DEL2.forEach(id => oppgaver.push({ id, del: 2, o: TRINN[id].trinn.lag() }));
+  prove = { oppgaver, nr: 0, start: Date.now(), valgt: null };
+  modus = "prove";
+  tegnProve();
+}
+
+function tegnProve() {
+  const x = prove.oppgaver[prove.nr], o = x.o, trinn = TRINN[x.id].trinn;
+  oppg = o; prove.valgt = null;
+  const delStart = x.del === 2 && prove.oppgaver[prove.nr - 1] && prove.oppgaver[prove.nr - 1].del === 1;
+  app.innerHTML = `<div class="kort"><div class="sti">📝 Prøveeksamen · Del ${x.del} ${x.del === 1 ? "(uten kalkulator)" : "(med kalkulator)"}</div>
+      <h1>Oppgave ${prove.nr + 1} av ${prove.oppgaver.length}</h1>
+      <div class="stjerner">${prove.oppgaver.map((_, i) => `<div class="stjerne ${i < prove.nr ? "full" : ""}"></div>`).join("")}</div></div>
+    ${delStart ? `<div class="kort" style="background:#fff3dd"><b>Del 2 starter nå.</b> Nå kan du bruke kalkulator. 🧮</div>` : ""}
+    <div class="kort">
+      <div class="oppgavetekst">${o.tekst}</div>
+      ${o.stort ? `<div class="stort">${o.stort}</div>` : ""}
+      ${o.graf ? grafSvg(o.graf) : ""}
+      ${o.valg ? o.valg.alternativer.map((alt, k) => `<button class="valg" id="valg${k}" onclick="proveVelg(${k})">${alt}</button>`).join("") : svarfeltHtml(o, trinn.negativ || x.id === "r6")}
+      <button class="stor oransje" onclick="proveNeste(false)">Lagre svar ➜</button>
+      <button class="stor" style="background:#efeaf9;color:#5a3fb8" onclick="proveNeste(true)">Vet ikke – hopp over</button>
+    </div>`;
+  ["felt", "feltA", "feltN"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); proveNeste(false); } });
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function proveVelg(k) {
+  prove.valgt = k;
+  oppg.valg.alternativer.forEach((_, i) => document.getElementById("valg" + i).classList.toggle("valgt", i === k));
+}
+
+function proveNeste(hopp) {
+  const x = prove.oppgaver[prove.nr];
+  if (hopp) { x.svar = ""; x.riktig = false; x.blank = true; }
+  else if (x.o.valg) {
+    if (prove.valgt === null) { alertBoks("Velg et svar først – eller trykk «Vet ikke»."); return; }
+    x.svar = renTekst(x.o.valg.alternativer[prove.valgt]); x.riktig = prove.valgt === x.o.valg.riktig;
+  } else {
+    const s = lesSvar();
+    if (s.tom) { alertBoks(x.o.std ? "Fyll ut begge rutene – eller trykk «Vet ikke»." : "Skriv et svar – eller trykk «Vet ikke»."); return; }
+    x.svar = s.tekst; x.riktig = s.ok;
+  }
+  prove.nr++;
+  if (prove.nr < prove.oppgaver.length) tegnProve(); else avsluttProve();
+}
+
+function avsluttProve() {
+  const minutter = Math.round((Date.now() - prove.start) / 60000);
+  const resultat = { dato: new Date().toISOString().slice(0, 16).replace("T", " "), minutter,
+    oppgaver: prove.oppgaver.map((x, i) => ({ nr: i + 1, id: x.id, del: x.del, tema: TRINN[x.id].tema.navn, trinn: TRINN[x.id].trinn.navn,
+      oppgave: oppgaveTekst(x.o), svar: x.svar, fasit: fasitTekst(x.o), riktig: x.riktig, blank: !!x.blank, losning: renTekst(x.o.losning) })) };
+  lager.prover.push(resultat); lagre();
+  visProveResultat(resultat, prove.oppgaver);
+}
+
+function visProveResultat(res, medObjekter) {
+  modus = null;
+  const tell = del => res.oppgaver.filter(o => (!del || o.del === del) && o.riktig).length;
+  const antall = del => res.oppgaver.filter(o => !del || o.del === del).length;
+  const perTema = {};
+  res.oppgaver.forEach(o => { perTema[o.tema] = perTema[o.tema] || [0, 0]; perTema[o.tema][1]++; if (o.riktig) perTema[o.tema][0]++; });
+  let html = `<div class="kort"><div class="feiring">📝</div><h1 style="text-align:center">Prøveeksamen ferdig!</h1>
+    <p style="text-align:center;font-size:24px"><b>${tell()} av ${antall()}</b> riktige</p>
+    <p style="text-align:center">Del 1: ${tell(1)} / ${antall(1)} · Del 2: ${tell(2)} / ${antall(2)} · ${res.minutter} min</p>
+    <button class="stor oransje" onclick="lastNedRapport()">⬇️ Last ned resultat</button>
+    <button class="stor" onclick="kopierRapport()">📋 Kopier resultat (lim inn i SMS/e-post)</button>
+    <div id="kopiboks"></div></div>
+    <div class="kort"><h2>Per tema</h2><table class="resultat">${Object.entries(perTema).map(([t, [a, b]]) => `<tr><td>${a === b ? "✅" : a === 0 ? "❌" : "🟡"}</td><td>${t}</td><td><b>${a} / ${b}</b></td></tr>`).join("")}</table></div>
+    <div class="kort"><h2>Gjennomgang</h2>`;
+  res.oppgaver.forEach((o, i) => {
+    const obj = medObjekter ? medObjekter[i].o : null;
+    html += `<div style="border-bottom:1px solid #eee;padding:10px 0">
+      <div>${o.riktig ? "✅" : o.blank ? "⬜" : "❌"} <b>Oppgave ${o.nr}</b> <span class="liten">· ${o.trinn}</span></div>
+      ${o.riktig ? "" : `<div class="liten">Ditt svar: ${o.svar || "(blankt)"} · Riktig: <b>${o.fasit}</b></div>
+      ${obj ? `<div class="losning" style="font-size:16px">${obj.losning}</div>` : ""}`}</div>`;
+  });
+  html += `</div><button class="stor" onclick="visForside()">Til forsiden</button>`;
+  app.innerHTML = html;
+  window.scrollTo({ top: 0 });
+}
+
+// =====================================================================
+// RAPPORT (nedlasting)
+// =====================================================================
+function lagRapport() {
+  const linjer = [];
+  linjer.push("TENTAMENTRENING 1P – RAPPORT");
+  linjer.push("Laget: " + new Date().toISOString().slice(0, 16).replace("T", " "));
+  linjer.push("");
+  lager.prover.forEach((res, k) => {
+    const riktige = res.oppgaver.filter(o => o.riktig).length;
+    linjer.push(`=== PRØVEEKSAMEN ${k + 1} (${res.dato}, ${res.minutter} min) ===`);
+    linjer.push(`Poeng: ${riktige} av ${res.oppgaver.length}  (Del 1: ${res.oppgaver.filter(o => o.del === 1 && o.riktig).length}/${res.oppgaver.filter(o => o.del === 1).length}, Del 2: ${res.oppgaver.filter(o => o.del === 2 && o.riktig).length}/${res.oppgaver.filter(o => o.del === 2).length})`);
+    res.oppgaver.forEach(o => {
+      linjer.push(`${o.riktig ? "RIKTIG" : o.blank ? "BLANK " : "FEIL  "} | Oppg ${o.nr} | Del ${o.del} | ${o.tema} | ${o.id} ${o.trinn}`);
+      linjer.push(`         Oppgave: ${o.oppgave}`);
+      linjer.push(`         Svar: ${o.svar || "(blankt)"}   Fasit: ${o.fasit}`);
+    });
+    linjer.push("");
+  });
+  linjer.push("=== ØVING PER TRINN (riktig på første forsøk / oppgaver med feil) ===");
+  temaer.forEach(tema => {
+    linjer.push(`-- ${tema.navn}`);
+    tema.trinn.forEach(t => {
+      const s = lager.stat[t.id] || { ok: 0, feil: 0 };
+      linjer.push(`   ${t.id.padEnd(3)} ${t.navn.padEnd(40)} riktig: ${String(s.ok).padStart(3)}   feil: ${String(s.feil).padStart(3)}   ${fremdrift(t.id) >= MAAL ? "KLAR" : ""}`);
+    });
+  });
+  linjer.push("");
+  linjer.push(`=== FEIL I ØVINGEN (siste ${Math.min(150, lager.feillogg.length)}) ===`);
+  lager.feillogg.slice(-150).forEach(f => linjer.push(`${f.t} | ${f.id} | ${f.oppgave} | svar: ${f.svar} | fasit: ${f.fasit}`));
+  return linjer.join("\n");
+}
+function lastNedRapport() {
+  const tekst = lagRapport();
+  try {
+    const blob = new Blob([tekst], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `tentamen-rapport-${idagIso()}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { kopierRapport(); }
+}
+function kopierRapport() {
+  const tekst = lagRapport();
+  const vis = () => {
+    const boks = document.getElementById("kopiboks") || (() => { app.insertAdjacentHTML("afterbegin", `<div class="kort" id="kopiboks"></div>`); return document.getElementById("kopiboks"); })();
+    boks.innerHTML = `<p class="liten">Merk alt i boksen og kopier:</p><textarea readonly>${tekst.replace(/</g, "&lt;")}</textarea>`;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(() => alertBoks("📋 Resultatet er kopiert. Lim det inn i en SMS eller e-post videre."), vis);
+  else vis();
 }
 
 visForside();
